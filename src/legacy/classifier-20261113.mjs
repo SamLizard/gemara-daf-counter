@@ -1,0 +1,278 @@
+// Frozen copy of the page classifier at commit c778a44 (13 Nov 2026), the code that produced the first
+// whole-Shas pass (run shas-20261113). Most published pages still come from that pass, so the build replays it
+// with this file. Do not edit it: fixes belong in ../measure-corpus.mjs and are applied by the later retry steps.
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
+
+const archive = "https://raw.githubusercontent.com/Sefaria/Sefaria-Export-Archive/3f1013631fdfe452e953a93a2c5f921319e394ed/";
+const decoder = new TextDecoder("windows-1255");
+export const classifierVersion = 2;
+const definitions = [
+  { slug: "horayos", title: "Horayot", order: "Nezikin", count: 25, mainSize: 12.24, mainPitch: 10.66825, commentaryPitch: 8.69562, tosafotPitch: 6.72 },
+  { slug: "rosh-hashanah", title: "Rosh Hashanah", order: "Moed", count: 67, mainSize: 13.68, mainPitch: 11.88, commentaryPitch: 10.44 },
+];
+
+export function decodePdfText(text) {
+  if (/[\u00c0-\u00fa]/.test(text) && [...text].every((character) => character.charCodeAt(0) < 256)) {
+    return [...decoder.decode(Buffer.from(text, "latin1"))].reverse().join("");
+  }
+  return text;
+}
+
+export function normalizeHebrew(text) {
+  return text.normalize("NFD").replace(/[^\u05d0-\u05ea]/g, "");
+}
+
+export function groupRows(items, tolerance = 0.8) {
+  const rows = [];
+  for (const item of [...items].sort((first, second) => second.transform[5] - first.transform[5])) {
+    let row = rows.find((candidate) => Math.abs(candidate.baseline - item.transform[5]) < tolerance);
+    if (!row) {
+      row = { baseline: item.transform[5], left: Infinity, right: -Infinity, items: [] };
+      rows.push(row);
+    }
+    row.left = Math.min(row.left, item.transform[4]);
+    row.right = Math.max(row.right, item.transform[4] + item.width);
+    row.items.push(item);
+  }
+  return rows;
+}
+
+export function splitRuns(items) {
+  const runs = [];
+  for (const item of items) {
+    let run = runs.at(-1);
+    if (!run || item.transform[5] - run.at(-1).transform[5] > 30) {
+      run = [];
+      runs.push(run);
+    }
+    run.push(item);
+  }
+  return runs;
+}
+
+export function matchScore(items, reference) {
+  if (!reference) return 0;
+  const fragments = items.map((item) => decodePdfText(item.str));
+  const rows = groupRows(items).map((row) => row.items.sort((first, second) => second.transform[4] - first.transform[4]).map((item) => decodePdfText(item.str)).join(" "));
+  return [...fragments, ...rows].reduce((score, fragment) => {
+    const text = normalizeHebrew(fragment);
+    return score + (text.length >= 8 && reference.includes(text) ? text.length : 0);
+  }, 0);
+}
+
+export function matchMainGlyphs(items, reference) {
+  const encoded = [..."\u00ce\u00c8\u0005\u00c2\u201e\u00af\u00cc\u00c1\u00d3\u02d8\u00b7\u00da\u02d9\u00ca\u2030\u2021\u00cf\u00cd\u00d9\u02dc"];
+  const decoded = [..."\u05db\u05d9\u05e0\u05d5\u05d3\u05e8\u05dd\u05d7\u05de\u05e9\u05d1\u05e2\u05ea\u05d6\u05d4\u05d0\u05dc\u05da\u05e4\u05e7"];
+  const glyphs = new Map(encoded.map((character, index) => [character, decoded[index]]));
+  const matches = new Set();
+  for (const item of items) {
+    const text = [...item.str].reverse().map((character) => glyphs.get(character) || (/^[\s.,:;'"()\-]$/.test(character) ? character : "|")).join("");
+    for (const part of text.split("|")) {
+      const fragment = normalizeHebrew(part);
+      if (fragment.length >= 10 && reference.includes(fragment)) matches.add(fragment);
+    }
+  }
+  return { fragments: matches.size, letters: [...matches].reduce((sum, fragment) => sum + fragment.length, 0) };
+}
+
+function lines(items, pitch, kind, tolerance) {
+  return groupRows(items, tolerance).map(({ baseline, left, right, items: fragments }) => ({
+    baseline, left, right, pitch, kind,
+    top: Math.max(baseline + pitch / 2, ...fragments.map((fragment) => fragment.transform[5] + fragment.height)),
+    bottom: Math.min(baseline - pitch / 2, ...fragments.map((fragment) => fragment.transform[5] - fragment.height / 4)),
+    tallFragments: fragments.filter((fragment) => fragment.height > pitch * 1.4).map((fragment) => ({
+      left: fragment.transform[4], right: fragment.transform[4] + fragment.width,
+      top: fragment.transform[5] + fragment.height * 0.65, bottom: fragment.transform[5] - fragment.height / 4,
+    })),
+  }));
+}
+
+function itemsOfSize(items, sizes) {
+  return items.filter((item) => sizes.some((size) => Math.abs(item.height - size) < 0.02));
+}
+
+export function includeStreamFragments(items, run, sizes, start) {
+  const end = items.indexOf(run.at(-1));
+  if (end < start) throw new Error("Commentary stream is not in PDF text order");
+  return [...run, ...itemsOfSize(items.slice(start, end + 1), sizes)];
+}
+
+export function redistributeLeadingFragments(items, previous, current) {
+  const first = items.indexOf(current.run[0]);
+  const leading = current.expanded.filter((item) => items.indexOf(item) < first);
+  const previousRows = groupRows(previous.run, 2);
+  const currentRows = groupRows(current.run, 2);
+  const distance = (fragment, rows) => Math.min(Infinity, ...rows.filter((row) => Math.abs(row.baseline - fragment.baseline) < 2)
+    .map((row) => Math.max(0, row.left - fragment.right, fragment.left - row.right)));
+  for (const fragment of groupRows(leading, 2)) {
+    const previousDistance = distance(fragment, previousRows);
+    if (previousDistance < 20 && previousDistance < distance(fragment, currentRows)) {
+      const moved = new Set(fragment.items);
+      previous.expanded.push(...fragment.items);
+      current.expanded = current.expanded.filter((item) => !moved.has(item));
+    }
+  }
+}
+
+export async function loadTexts(definition, { works = ["Rashi", "Tosafot"] } = {}) {
+  const texts = {};
+  for (const work of works) {
+    const file = `json/Talmud/Bavli/Rishonim on Talmud/${work}/Seder ${definition.order}/${work} on ${definition.title}/Hebrew/merged.json`;
+    const response = await fetch(archive + file.split("/").map(encodeURIComponent).join("/"), { signal: AbortSignal.timeout(60000) });
+    if (!response.ok) throw new Error(`${work} on ${definition.title}: HTTP ${response.status}`);
+    const data = await response.json();
+    if (data.title !== `${work} on ${definition.title}` || !Array.isArray(data.text)) throw new Error(`Unexpected ${work} export`);
+    texts[work.toLowerCase()] = data.text.map((segments) => normalizeHebrew((segments || []).flat(Infinity).join(" ")));
+  }
+  return texts;
+}
+
+export async function loadMainTexts(definition) {
+  const special = {
+    shekalim: ["Jerusalem Talmud Shekalim", "json/Talmud/Yerushalmi/Seder Moed/Jerusalem Talmud Shekalim/Hebrew/Venice Edition.json"],
+    kinim: ["Mishnah Kinnim", "json/Mishnah/Seder Kodashim/Mishnah Kinnim/Hebrew/Mishnah, ed. Romm, Vilna 1913.json"],
+    tamid: ["Tamid", "json/Talmud/Bavli/Seder Kodashim/Tamid/Hebrew/Wikisource Talmud Bavli.json"],
+    middos: ["Mishnah Middot", "json/Mishnah/Seder Kodashim/Mishnah Middot/Hebrew/Mishnah, ed. Romm, Vilna 1913.json"],
+  }[definition.slug];
+  const title = special?.[0] || definition.title;
+  const file = special?.[1] || `json/Talmud/Bavli/Seder ${definition.order}/${definition.title}/Hebrew/merged.json`;
+  const response = await fetch(archive + file.split("/").map(encodeURIComponent).join("/"), { signal: AbortSignal.timeout(60000) });
+  if (!response.ok) throw new Error(`${title}: HTTP ${response.status}`);
+  const data = await response.json();
+  if (data.title !== title || !Array.isArray(data.text)) throw new Error(`Unexpected ${title} export`);
+  return {
+    scope: special ? "tractate" : "page",
+    source: archive + file.split("/").map(encodeURIComponent).join("/"),
+    texts: special ? [normalizeHebrew(data.text.flat(Infinity).join(" "))] : data.text.map((segments) => normalizeHebrew((segments || []).flat(Infinity).join(" "))),
+  };
+}
+
+export async function processMainPage(definition, index, reference, pdfBytes) {
+  const daf = Math.floor(index / 2) + 2;
+  const side = index % 2 ? "b" : "a";
+  const name = `${definition.slug}-${daf}${side}`;
+  const packageUrl = import.meta.resolve("pdfjs-dist/package.json");
+  const task = getDocument({
+    data: new Uint8Array(pdfBytes),
+    standardFontDataUrl: fileURLToPath(new URL("standard_fonts/", packageUrl)).replaceAll("\\", "/"),
+    wasmUrl: fileURLToPath(new URL("wasm/", packageUrl)).replaceAll("\\", "/"),
+  });
+  try {
+    const document = await task.promise;
+    if (document.numPages !== 1) throw new Error(`${name}: expected one page`);
+    const page = await document.getPage(1);
+    const items = (await page.getTextContent()).items.filter((item) => item.str?.trim() && item.width > 0 && item.height > 0);
+    const mainItems = itemsOfSize(items, [definition.mainSize]);
+    const evidence = matchMainGlyphs(mainItems, reference);
+    if (evidence.fragments < 2 || evidence.letters < 30) throw new Error(`${name}: insufficient main-text match`);
+    const frameRows = definition.frameSizes ? lines(itemsOfSize(items, definition.frameSizes), definition.framePitch, "unclassified") : [];
+    return { name, sha256: createHash("sha256").update(pdfBytes).digest("hex"), view: page.view, groups: { main: lines(mainItems, definition.mainPitch, "main"), rashi: [], tosafot: [] }, frameRows, matches: [], mainMatch: evidence };
+  } finally {
+    await task.destroy();
+  }
+}
+
+function identifyRun(run, references, name) {
+  const scores = { rashi: matchScore(run, references.rashi), tosafot: matchScore(run, references.tosafot) };
+  const kind = scores.rashi > scores.tosafot ? "rashi" : "tosafot";
+  const other = kind === "rashi" ? "tosafot" : "rashi";
+  if (scores[kind] < 16 || scores[kind] < 2 * scores[other]) throw new Error(`${name}: ambiguous commentary stream ${JSON.stringify(scores)}`);
+  return { kind, scores };
+}
+
+export async function processPage(definition, index, references, pdfBytes) {
+  const daf = Math.floor(index / 2) + 2;
+  const side = index % 2 ? "b" : "a";
+  const name = `${definition.slug}-${daf}${side}`;
+  const bytes = pdfBytes || await readFile(join("results", "pdfs", `${name}.pdf`));
+  const packageUrl = import.meta.resolve("pdfjs-dist/package.json");
+  const task = getDocument({
+    data: new Uint8Array(bytes),
+    standardFontDataUrl: fileURLToPath(new URL("standard_fonts/", packageUrl)).replaceAll("\\", "/"),
+    wasmUrl: fileURLToPath(new URL("wasm/", packageUrl)).replaceAll("\\", "/"),
+  });
+  try {
+    const document = await task.promise;
+    if (document.numPages !== 1) throw new Error(`${name}: expected one page`);
+    const page = await document.getPage(1);
+    const items = (await page.getTextContent()).items.filter((item) => item.str?.trim() && item.width > 0 && item.height > 0);
+    const main = lines(itemsOfSize(items, [definition.mainSize]), definition.mainPitch, "main");
+    if (!main.length) throw new Error(`${name}: main type not found`);
+    const groups = { main, rashi: [], tosafot: [] };
+    const matches = [];
+    if (definition.slug === "horayos") {
+      const rashiRuns = splitRuns(itemsOfSize(items, [9.84]));
+      if (rashiRuns.length !== 2) throw new Error(`${name}: expected two Rashi runs, found ${rashiRuns.length}`);
+      for (const run of rashiRuns) {
+        const result = identifyRun(run, references, name);
+        if (result.kind !== "rashi") throw new Error(`${name}: side commentary did not match Rashi`);
+        matches.push(result);
+        groups.rashi.push(...lines(run, definition.commentaryPitch, "rashi"));
+      }
+      let tosafot = itemsOfSize(items, [7.56]);
+      if (index === 0) tosafot = tosafot.filter((item) => item.transform[5] < 480);
+      if (tosafot.length) {
+        const result = identifyRun(tosafot, references, name);
+        if (result.kind !== "tosafot") throw new Error(`${name}: lower commentary did not match Tosafot`);
+        matches.push(result);
+        const start = Math.max(0, items.indexOf(tosafot[0]) - 2);
+        const expanded = includeStreamFragments(items, tosafot, [7.08, 8.04], start).filter((item) => index !== 0 || item.transform[5] < 480);
+        if (expanded.some((item) => item.transform[4] < 330 && item.transform[4] + item.width > 330)) throw new Error(`${name}: Tosafot crosses the column divider`);
+        for (const side of ["left", "right"]) {
+          const column = expanded.filter((item) => side === "left" ? item.transform[4] < 330 : item.transform[4] >= 330);
+          groups.tosafot.push(...lines(column, definition.tosafotPitch, "tosafot"));
+        }
+      }
+    } else {
+      const runs = splitRuns(itemsOfSize(items, definition.commentarySizes || [11.16, 11.4]));
+      if (!runs.length) throw new Error(`${name}: commentary type not found`);
+      let start = 0;
+      const streams = [];
+      for (const run of runs) {
+        const result = identifyRun(run, references, name);
+        matches.push(result);
+        const rows = groupRows(run);
+        const expanded = includeStreamFragments(items, run, definition.boldSizes || [8.88, 8.94, 11.88, 11.94, 13.92, 16.32, 16.38], start).filter((item) => {
+          if (!(definition.adjacentBoldSizes || [13.92]).some((size) => Math.abs(item.height - size) < 0.02)) return true;
+          return rows.some((row) => Math.abs(row.baseline - item.transform[5]) < 2 && Math.max(0, row.left - item.transform[4] - item.width, item.transform[4] - row.right) < 20);
+        });
+        const stream = { run, expanded, kind: result.kind };
+        if (streams.length) redistributeLeadingFragments(items, streams.at(-1), stream);
+        streams.push(stream);
+        start = items.indexOf(run.at(-1)) + 1;
+      }
+      for (const stream of streams) groups[stream.kind].push(...lines(stream.expanded, definition.commentaryPitch, stream.kind, 2));
+    }
+    return { name, sha256: createHash("sha256").update(bytes).digest("hex"), view: page.view, groups, matches };
+  } finally {
+    await task.destroy();
+  }
+}
+
+export function calculateFrame(pages, { horizontal = 0, vertical = 0 } = {}) {
+  const all = pages.flatMap((page) => Object.values(page.groups).flat());
+  if (!all.length) throw new Error("No measured lines");
+  return {
+    left: Math.min(...all.map((row) => row.left)) - horizontal,
+    right: Math.max(...all.map((row) => row.right)) + horizontal,
+    bottom: Math.min(...all.map((row) => row.bottom ?? row.baseline - row.pitch / 2)) - vertical,
+    top: Math.max(...all.map((row) => row.baseline + row.pitch * 0.7)) + vertical,
+  };
+}
+
+export function calculateAreas(pages, frame) {
+  const frameArea = (frame.right - frame.left) * (frame.top - frame.bottom);
+  if (!(frameArea > 0)) throw new Error("Invalid reference rectangle");
+  for (const page of pages) {
+    page.areas = {};
+    for (const [kind, rows] of Object.entries(page.groups)) {
+      const area = rows.reduce((sum, row) => sum + (row.right - row.left) * row.pitch, 0);
+      page.areas[kind] = { rows: rows.length, area, fraction: area / frameArea };
+    }
+  }
+  return frameArea;
+}

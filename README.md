@@ -25,15 +25,17 @@ npm run build
 npm run compare
 ```
 
-`npm run build` downloads about 5,400 PDFs and the Wikisource pages, measures every side and writes `results/shas-metrics.json`. This takes several hours. Downloads are cached in `results/` (Git-ignored); if the build is interrupted or stopped by a server error, run it again and it resumes where it stopped.
+`npm run build` downloads about 5,400 PDFs and the Wikisource pages, measures every side and writes `results/shas-metrics.json`. This takes several hours. Downloads are cached in `results/` (Git-ignored); if the build is interrupted or stopped by a server error, run it again and it resumes where it stopped. Once the PDFs are cached, `npm run build -- --jobs=8 --cached-wikisource-only` reruns everything from the cache in less than an hour.
 
-`npm run compare` prints, per tractate, the difference between your result and the published `data/shas-metrics.json`. Wikisource pages can be edited and PDFs can be replaced over time, so a fresh build is expected to be close to, but not necessarily identical with, the published data.
+The published data was produced in many partial runs over several days, with the code changing between them. The build replays those runs in the same order: a first pass with a frozen copy of the classifier of that first run, then the retries with the current classifier, then the Wikisource and Shekalim absence steps. 46 sides were last classified by intermediate code that the current classifier no longer reproduces; their published measurements are kept in `data/carried-over-sides.json` and restored by the last step after checking the PDF fingerprint. See [How the build replays the published data](docs/methodology.md#how-the-build-replays-the-published-data).
+
+`npm run compare` prints, per tractate, the difference between your result and the published `data/shas-metrics.json`, then lists every side whose values differ. With the same PDFs and Wikisource revisions as the published run, every value is identical. Wikisource pages can be edited and PDFs can be replaced over time, so a build with newer sources can differ slightly.
 
 ## Project layout
 
-- `src/` – the measurement pipeline (`build.mjs` is the entry point) and its tests.
+- `src/` – the measurement pipeline (`build.mjs` is the entry point) and its tests; `src/legacy/` is the frozen first-pass classifier.
 - `research/` – earlier experiments and visual review tools, kept for reference.
-- `data/` – the published result.
+- `data/` – the published result, and `carried-over-sides.json` (the sides the build restores, see above).
 - `docs/` – methodology and development notes.
 - `front/` – the website (Vue 3 + Vuetify 4). See [docs/FRONT_SPEC.md](docs/FRONT_SPEC.md) and [STANDARDS.md](STANDARDS.md).
 

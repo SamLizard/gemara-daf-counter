@@ -16,8 +16,8 @@ for (const [index, measured] of report.pages.entries()) {
   if (createHash("sha256").update(bytes).digest("hex") !== measured.sha256) throw new Error(`${measured.name}: PDF differs from the measured file`);
   const task = getDocument({
     data: new Uint8Array(bytes),
-    standardFontDataUrl: fileURLToPath(new URL("standard_fonts/", packageUrl)),
-    wasmUrl: fileURLToPath(new URL("wasm/", packageUrl)),
+    standardFontDataUrl: fileURLToPath(new URL("standard_fonts/", packageUrl)).replaceAll("\\", "/"),
+    wasmUrl: fileURLToPath(new URL("wasm/", packageUrl)).replaceAll("\\", "/"),
   });
   try {
     const document = await task.promise;

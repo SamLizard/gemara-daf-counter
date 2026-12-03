@@ -46,6 +46,23 @@ const total = selected.every((value) => typeof value === "number")
 	: null;
 ```
 
+### How the build replays the published data
+
+The published `data/shas-metrics.json` was not produced by one run. It is the result of a first whole-Shas pass (run `shas-20261113`) followed by about forty targeted retries, audits and absence rechecks, made over three days while the classifier kept changing. A page measured correctly by the first pass was never measured again, so most published pages still carry the output of the first-pass classifier, while the retried pages carry the output of later versions. Measuring everything with the current classifier gives different lines on about 720 sides, which is why `npm run build` replays the history instead.
+
+`src/build.mjs` runs these steps; each one is resumable:
+
+1. **First pass** (`src/first-pass.mjs`) on the 33 regular tractates, with the classifier and the Tosafot rules frozen at commit `c778a44` (`src/legacy/`). It uses the pinned Sefaria Rashi and the Tosafot section of each Wikisource page, read with the parser of that run.
+2. **Current classifier** (`measure-shas --wikisource`) for the tractates measured later from scratch: Shekalim, Nedarim, Horayot, Keritot, Kinnim, Tamid and Middot.
+3. **Tosafot absences** from Wikisource (`--recheck-absences`).
+4. **Retries with the current classifier**, in the original order: overlaps (`--retry-overlaps`), unknown commentary in each tractate (`--retry-commentary`), the Rashbam audit of Bava Batra and Pesachim (`--include-classified`), ambiguous Eruvin streams (`--retry-ambiguous`) and Gittin 76b with its pinned Sefaria Tosafot. As in the original runs, a retry keeps the previous classification when the new one fails or contradicts it.
+5. **Rashi absences** from Wikisource (`--recheck-rashi-absences`) and the **Shekalim** Yerushalmi attestation.
+6. **Carry-over** (`src/carry-over.mjs`). For 46 sides, the published lines came from intermediate code that was never committed in that state, and the committed classifier gives other lines or fails: 6 Eruvin sides (now rejected by the ambiguity guards), 12 Bava Batra sides and Pesachim 121a (the Rashbam audit now refuses to drop previously measured lines), Gittin 76b, and sides of Megillah, Menachot, Bekhorot and Arakhin where one line is split or attributed differently. `data/carried-over-sides.json` stores their published checkpoints with the reason; the step restores a side only when the build did not reproduce it, after checking that the cached PDF has the same SHA-256. `node src/carry-over.mjs --report` lists the sides the build does not reproduce without changing anything.
+
+With the cached PDFs and Wikisource revisions of the published run, the build gives the same frames, totals and per-side fractions as `data/shas-metrics.json` for all 5,406 sides, and the same `front/public/shas-front.json`. The remaining differences in the full JSON are evidence metadata only: retry run IDs, the Sefaria fields and some `basis` labels written by older versions of the absence recheck, and the `reason` text of the Shekalim sides.
+
+To fix one of the known problems, change the current classifier, remove the side from `data/carried-over-sides.json` if it is listed, rebuild and compare. The first-pass files in `src/legacy/` must stay unchanged; a fix that should apply to first-pass pages needs a retry step that selects them.
+
 ### Reproduce The Export
 
 The legacy calibrated corpus can be generated with the corpus commands below. Shas runs use independently cached Wikisource page texts under ignored `results/wikisource-cache/`, except for Horayot, which uses the pinned Sefaria archive. Missing Wikisource pages are fetched even when Sefaria data is available. PDFs are fetched up to four at a time and cached under ignored `results/pdf-cache/`; matching PDFs in `results/pdfs/` are also reused. Add `--cached-pdfs-only` to fail on missing PDFs instead of downloading them; this does not disable Wikisource or Sefaria requests. Retries verify saved fingerprints before replacing results. Compact checkpoints are written under ignored `results/shas-work/` for resuming a run. Confirm permission and applicable source terms before bulk downloads. The runner stops on PDF HTTP 403, 429, and server errors and preserves previously recovered measurements as unknown where appropriate.

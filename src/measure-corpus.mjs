@@ -808,8 +808,8 @@ export async function processMainPage(definition, index, reference, pdfBytes) {
   const packageUrl = import.meta.resolve("pdfjs-dist/package.json");
   const task = getDocument({
     data: new Uint8Array(pdfBytes),
-    standardFontDataUrl: fileURLToPath(new URL("standard_fonts/", packageUrl)),
-    wasmUrl: fileURLToPath(new URL("wasm/", packageUrl)),
+    standardFontDataUrl: fileURLToPath(new URL("standard_fonts/", packageUrl)).replaceAll("\\", "/"),
+    wasmUrl: fileURLToPath(new URL("wasm/", packageUrl)).replaceAll("\\", "/"),
   });
   try {
     const document = await task.promise;
@@ -1016,8 +1016,8 @@ export async function processPage(definition, index, references, pdfBytes) {
   const packageUrl = import.meta.resolve("pdfjs-dist/package.json");
   const task = getDocument({
     data: new Uint8Array(bytes),
-    standardFontDataUrl: fileURLToPath(new URL("standard_fonts/", packageUrl)),
-    wasmUrl: fileURLToPath(new URL("wasm/", packageUrl)),
+    standardFontDataUrl: fileURLToPath(new URL("standard_fonts/", packageUrl)).replaceAll("\\", "/"),
+    wasmUrl: fileURLToPath(new URL("wasm/", packageUrl)).replaceAll("\\", "/"),
   });
   try {
     const document = await task.promise;
@@ -1632,8 +1632,8 @@ export async function processNedarimPage(definition, index, references, pdfBytes
   const packageUrl = import.meta.resolve("pdfjs-dist/package.json");
   const task = getDocument({
     data: new Uint8Array(pdfBytes),
-    standardFontDataUrl: fileURLToPath(new URL("standard_fonts/", packageUrl)),
-    wasmUrl: fileURLToPath(new URL("wasm/", packageUrl)),
+    standardFontDataUrl: fileURLToPath(new URL("standard_fonts/", packageUrl)).replaceAll("\\", "/"),
+    wasmUrl: fileURLToPath(new URL("wasm/", packageUrl)).replaceAll("\\", "/"),
   });
   try {
     const document = await task.promise;

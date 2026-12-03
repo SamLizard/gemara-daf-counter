@@ -27,3 +27,14 @@ console.table(Object.fromEntries(Object.keys(sums.reference).map((kind) => [kind
   reference: Number(sums.reference[kind].toFixed(2)), candidate: Number(sums.candidate[kind].toFixed(2)),
   difference: `${((sums.candidate[kind] - sums.reference[kind]) / sums.reference[kind] * 100).toFixed(2)}%` }])));
 console.log("Coverage:", JSON.stringify({ reference: reference.coverage, candidate: candidate.coverage }));
+// Side by side: a side differs when its status, its fractions or its other-commentary fraction is not identical.
+const sideValues = (page) => JSON.stringify([page?.status, page?.fractions, page?.otherCommentary?.fraction ?? null]);
+const differing = {};
+for (const book of reference.tractates) {
+  const pages = new Map((byId.get(book.id)?.pages || []).map((page) => [page.amud, page]));
+  const sides = book.pages.filter((page) => sideValues(page) !== sideValues(pages.get(page.amud))).map((page) => page.amud);
+  if (sides.length) differing[book.id] = sides;
+}
+const count = Object.values(differing).reduce((sum, sides) => sum + sides.length, 0);
+console.log(count ? `Sides with different values (${count}):` : "Every side has identical values.");
+for (const [id, sides] of Object.entries(differing)) console.log(`  ${id}: ${sides.join(" ")}`);
