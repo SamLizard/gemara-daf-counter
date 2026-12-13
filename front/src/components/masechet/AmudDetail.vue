@@ -2,7 +2,7 @@
   <v-card v-if="current && rowIndex >= 0" variant="outlined">
     <div class="d-flex align-center ga-2 pa-2">
       <v-btn
-        icon="$prev"
+        :icon="backIcon"
         variant="text"
         :disabled="!previous"
         :aria-label="$t('masechet.amud.previous')"
@@ -15,7 +15,7 @@
         </div>
       </div>
       <v-btn
-        icon="$next"
+        :icon="forwardIcon"
         variant="text"
         :disabled="!next"
         :aria-label="$t('masechet.amud.next')"
@@ -63,6 +63,7 @@
 import { computed } from 'vue'
 import { useMetrics } from '@/composables/useMetrics'
 import { usePreferences } from '@/composables/usePreferences'
+import { useDirectionIcons } from '@/composables/useDirectionIcons'
 import { pageIndex } from '@/utils/metrics'
 import { amudRest, amudSegments, amudValue, neighbourAmud } from '@/utils/masechet'
 import { formatFraction, formatPercent } from '@/utils/format'
@@ -77,6 +78,7 @@ const emit = defineEmits<{ select: [amud: string] }>()
 
 const { tractate } = useMetrics()
 const { viewer } = usePreferences()
+const { backIcon, forwardIcon } = useDirectionIcons()
 
 const current = computed(() => tractate(props.tractateId))
 const rowIndex = computed(() => (current.value ? pageIndex(current.value, props.amud) : -1))

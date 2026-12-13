@@ -1,0 +1,153 @@
+{
+  "2026-11-13a": {
+    "source": "conversation request 29, event 4062",
+    "files": {
+      "measure-corpus.mjs": "42f0eec700a925bb9b91187224e1e1f8ba3bb857c8899fc339715e3eaee95a0f",
+      "measure-shas.mjs": "1fa63570355f29b435b41a0b7564902f15a18aeaccf01b98fdecd08a000f05fb",
+      "shas-catalog.mjs": "15458a5e6308a6234d972584f3ee3b71da79eddbf8af3487d8a8286d821c9d44",
+      "shas-export.mjs": "b23004438e529b7bb7f9d8819300356238357f63d26f27168977de630e6e9527",
+      "sotah-wikisource.mjs": "2b2ab564b0a9a8be90cf0357de94f98a6949da0ff3a58612694ea9cb16525f32"
+    }
+  },
+  "2026-11-13b": {
+    "source": "conversation request 32, event 4518",
+    "files": {
+      "measure-corpus.mjs": "d35f5b3cd959cf6e09b7d4a53c8567f5f9f1de60fce3fd9939ff87f830a800cd",
+      "measure-shas.mjs": "1d8aebfe3ee068e8f7424d2cc236af6603bc34752a1c74f8a641e5b714c76119",
+      "shas-catalog.mjs": "15458a5e6308a6234d972584f3ee3b71da79eddbf8af3487d8a8286d821c9d44",
+      "shas-export.mjs": "b23004438e529b7bb7f9d8819300356238357f63d26f27168977de630e6e9527",
+      "shas-profiles.mjs": "a2647e87a3ace938172b99abce1669c36b40732c73313517abd42e7f65c9006b",
+      "sotah-wikisource.mjs": "2b2ab564b0a9a8be90cf0357de94f98a6949da0ff3a58612694ea9cb16525f32"
+    }
+  },
+  "2026-11-13c": {
+    "source": "conversation request 33, event 5064",
+    "files": {
+      "measure-corpus.mjs": "290d74256960576a9f2a3648895ff3252148a6f0099afefe3ace7f8d3d7f8048",
+      "measure-shas.mjs": "0bb1840b0b39e3181b011e282823ca812b7f5facd2292c6c8c0f760b881e9bba",
+      "pdf-cache.mjs": "34afa8414e7965ef5e86aedd7130de0d6439a9f5cf9fd863d937c93ccaf896a9",
+      "shas-catalog.mjs": "15458a5e6308a6234d972584f3ee3b71da79eddbf8af3487d8a8286d821c9d44",
+      "shas-export.mjs": "e72bb58e16b621a6c40c2a8263e5a8ce36425f85da793412cb05aad2a7998679",
+      "shas-profiles.mjs": "a2647e87a3ace938172b99abce1669c36b40732c73313517abd42e7f65c9006b",
+      "sotah-wikisource.mjs": "2b2ab564b0a9a8be90cf0357de94f98a6949da0ff3a58612694ea9cb16525f32"
+    }
+  },
+  "2026-11-13d": {
+    "source": "conversation request 33, event 5319",
+    "files": {
+      "measure-corpus.mjs": "e397f7651710f10dd3c6b7b1dc22dc53e2a2c3f6d4eca3f34e4aecd9704a8063",
+      "measure-shas.mjs": "df91ba90c9a76ba0f7a987c3ef77d85d1e72f417bdee0d9016dbf848459b551f",
+      "pdf-cache.mjs": "d58cc1c4130df47431007b0c6ba7b67868f5b894bd940a444faaefdb4125de4e",
+      "shas-catalog.mjs": "15458a5e6308a6234d972584f3ee3b71da79eddbf8af3487d8a8286d821c9d44",
+      "shas-export.mjs": "f1fa83322c218833978131cc6e7f4ba2b023db24421ecbec0ed3ba0d1e4b1625",
+      "shas-profiles.mjs": "a2647e87a3ace938172b99abce1669c36b40732c73313517abd42e7f65c9006b",
+      "sotah-wikisource.mjs": "154d4eeafbf19574ad2061d010811cd62983e61720b483678b4c8189b801badf"
+    }
+  },
+  "2026-11-13e": {
+    "source": "conversation request 33, event 5762",
+    "files": {
+      "measure-corpus.mjs": "2fcfbdf03e89dfaa989f82fe68979643ec02cc2bf470e6a4e388244612054d85",
+      "measure-shas.mjs": "0c4633ddfe56d1bfd3abc5ea2a089ff0be3cace5d01bc0f4d688f14aa881479e",
+      "pdf-cache.mjs": "d58cc1c4130df47431007b0c6ba7b67868f5b894bd940a444faaefdb4125de4e",
+      "shas-catalog.mjs": "15458a5e6308a6234d972584f3ee3b71da79eddbf8af3487d8a8286d821c9d44",
+      "shas-export.mjs": "3e0af49d5c4412f625525af45640cf04911ab061705347628f12b3c27da1ca9c",
+      "shas-profiles.mjs": "a2647e87a3ace938172b99abce1669c36b40732c73313517abd42e7f65c9006b",
+      "sotah-wikisource.mjs": "1bd29f4906548c1e6843d400ae86dfccfd83dc5640131644c79d15b19ddc86dd"
+    }
+  },
+  "2026-11-14a": {
+    "source": "conversation request 34, event 6377",
+    "files": {
+      "measure-corpus.mjs": "f125c477c1c9bdd7270708af0edfe77b9b6bdf8856ad0804ad5d3c58411915bf",
+      "measure-shas.mjs": "f375bd0942ca2284df9f2eb79173f77ef4de7601dff973700d9f460000611375",
+      "pdf-cache.mjs": "d58cc1c4130df47431007b0c6ba7b67868f5b894bd940a444faaefdb4125de4e",
+      "shas-catalog.mjs": "15458a5e6308a6234d972584f3ee3b71da79eddbf8af3487d8a8286d821c9d44",
+      "shas-export.mjs": "3e0af49d5c4412f625525af45640cf04911ab061705347628f12b3c27da1ca9c",
+      "shas-profiles.mjs": "a2647e87a3ace938172b99abce1669c36b40732c73313517abd42e7f65c9006b",
+      "sotah-wikisource.mjs": "f0932b6cf90ab454de2b88ff6f309204f308b2588676c752fba2ec5e1f20d72e"
+    }
+  },
+  "2026-11-14b": {
+    "source": "conversation request 40, event 7133",
+    "files": {
+      "measure-corpus.mjs": "8d79ad70d644eef7970f3021637db0ea5d3bdf6e048907b4315eb4be92fc3b1f",
+      "measure-shas.mjs": "3f399ca4f17cdc37ff1d0b67a41cfa291e393d0da04fe85545d8b77032eaa7cf",
+      "pdf-cache.mjs": "4f103b5debdb97f322e2369399ea20693fa951d66fb923dddfc80fb1632ff589",
+      "shas-catalog.mjs": "15458a5e6308a6234d972584f3ee3b71da79eddbf8af3487d8a8286d821c9d44",
+      "shas-export.mjs": "7370a3bcf5db2ef8a601f58ff0b2053588f7a5e143436102614b8420e34a1f58",
+      "shas-profiles.mjs": "a2647e87a3ace938172b99abce1669c36b40732c73313517abd42e7f65c9006b",
+      "sotah-wikisource.mjs": "12254677c9e6479360d969f9dc099522920a9cd6aef36a709ef0ad10e480bc3a"
+    }
+  },
+  "2026-11-14c": {
+    "source": "conversation request 41, event 7202",
+    "files": {
+      "measure-corpus.mjs": "8d79ad70d644eef7970f3021637db0ea5d3bdf6e048907b4315eb4be92fc3b1f",
+      "measure-shas.mjs": "b0c2a048c9dd11412cac5a306b51771914370c7a6e028bfb0888d792d1dba4e8",
+      "pdf-cache.mjs": "4f103b5debdb97f322e2369399ea20693fa951d66fb923dddfc80fb1632ff589",
+      "shas-catalog.mjs": "15458a5e6308a6234d972584f3ee3b71da79eddbf8af3487d8a8286d821c9d44",
+      "shas-export.mjs": "7370a3bcf5db2ef8a601f58ff0b2053588f7a5e143436102614b8420e34a1f58",
+      "shas-profiles.mjs": "a2647e87a3ace938172b99abce1669c36b40732c73313517abd42e7f65c9006b",
+      "sotah-wikisource.mjs": "12254677c9e6479360d969f9dc099522920a9cd6aef36a709ef0ad10e480bc3a"
+    }
+  },
+  "2026-11-14d": {
+    "source": "conversation request 52, event 10538",
+    "files": {
+      "measure-corpus.mjs": "c67a33746b5831a61b7ccb46e2ff3049bd8af81dbeb30f4ff71f32867b0c0624",
+      "measure-shas.mjs": "3eab88ede2664f684ab52028130bc47b73a237a900d776758df89acdca4223fe",
+      "pdf-cache.mjs": "4f103b5debdb97f322e2369399ea20693fa951d66fb923dddfc80fb1632ff589",
+      "shas-catalog.mjs": "15458a5e6308a6234d972584f3ee3b71da79eddbf8af3487d8a8286d821c9d44",
+      "shas-export.mjs": "67c62000dbb924be9db4254d26cc62add926ef1952c72f5bba6cd1c79332beab",
+      "shas-profiles.mjs": "39d414b7953bfb89132545b7f20d1b3f8666ed5e51a2c5a84673c95d15dc2502",
+      "shekalim-absence.mjs": "a6ea43eb42641674b00c98066caf7e4de8e76fce23bd2314aeae32a9b64a65ac",
+      "sotah-wikisource.mjs": "8277789e002638011b8dcc2138e54d5d821f653854b13150811a804fe0a60f4d"
+    }
+  },
+  "2026-11-15a": {
+    "source": "conversation request 53, event 11395",
+    "files": {
+      "measure-corpus.mjs": "dabe27290480a1b280f525bb743072fd2f4fb516afb08932248b5a46901982ce",
+      "measure-shas.mjs": "3eab88ede2664f684ab52028130bc47b73a237a900d776758df89acdca4223fe",
+      "pdf-cache.mjs": "4f103b5debdb97f322e2369399ea20693fa951d66fb923dddfc80fb1632ff589",
+      "shas-catalog.mjs": "15458a5e6308a6234d972584f3ee3b71da79eddbf8af3487d8a8286d821c9d44",
+      "shas-export.mjs": "67c62000dbb924be9db4254d26cc62add926ef1952c72f5bba6cd1c79332beab",
+      "shas-profiles.mjs": "39d414b7953bfb89132545b7f20d1b3f8666ed5e51a2c5a84673c95d15dc2502",
+      "shekalim-absence.mjs": "a6ea43eb42641674b00c98066caf7e4de8e76fce23bd2314aeae32a9b64a65ac",
+      "sotah-wikisource.mjs": "8277789e002638011b8dcc2138e54d5d821f653854b13150811a804fe0a60f4d"
+    }
+  },
+  "2026-11-15b": {
+    "source": "conversation request 56, event 12965",
+    "files": {
+      "measure-corpus.mjs": "86f4c42f59c9b8f0780548f5186fefcdef40ff664742ee3d152a0856ece76c5e",
+      "measure-shas.mjs": "2b4c225c565fcc6acd7ba92525af613902806ac8d9a28f98dad282cc569d9085",
+      "pdf-cache.mjs": "4f103b5debdb97f322e2369399ea20693fa951d66fb923dddfc80fb1632ff589",
+      "shas-catalog.mjs": "15458a5e6308a6234d972584f3ee3b71da79eddbf8af3487d8a8286d821c9d44",
+      "shas-export.mjs": "ebe03eb4089fdca5d97de14a8f8d78f98620fa703122c413f9107fe5dbdde96a",
+      "shas-profiles.mjs": "c12b625d86587c2bd52281f55441c4c2efbf78b4cde6098b0174fdd7dabc30b4",
+      "shekalim-absence.mjs": "a6ea43eb42641674b00c98066caf7e4de8e76fce23bd2314aeae32a9b64a65ac",
+      "sotah-wikisource.mjs": "8277789e002638011b8dcc2138e54d5d821f653854b13150811a804fe0a60f4d"
+    }
+  },
+  "commit-9f6a8f6": {
+    "source": "git commit 9f6a8f6",
+    "files": {
+      "measure-corpus.mjs": "bbf94ea770c49f144704cd793b582a930907b5525997735e1dae047b4d1ac7a0",
+      "measure-shas.mjs": "fa14e5cd2f90aff56773b0f06125a41f342a184bc1659e4fe35b6d73b93dfb5a",
+      "shas-catalog.mjs": "15458a5e6308a6234d972584f3ee3b71da79eddbf8af3487d8a8286d821c9d44",
+      "shas-export.mjs": "3db4ab543446d744d3841e7403bd0fe421d8aab1e9186aa9fbd58877cd76c7e6"
+    }
+  },
+  "commit-c778a44": {
+    "source": "git commit c778a44",
+    "files": {
+      "measure-corpus.mjs": "3b61d340456f99d0d1a748f8ed0fb0bc8d9b83e624198ddfd590cfb92b44a1c0",
+      "measure-shas.mjs": "ebef28467de8df87b0dd8a472e07792885b157286b0c6efcda5406f46faeae9b",
+      "shas-catalog.mjs": "15458a5e6308a6234d972584f3ee3b71da79eddbf8af3487d8a8286d821c9d44",
+      "shas-export.mjs": "82964f13b657addabbbe783d467eb84434fac81dffabd811705ef45a3416e62c",
+      "sotah-wikisource.mjs": "4cdcc3fc119390067f4cee3873373e1a6b583954070058d07731995ff2ab0331"
+    }
+  }
+}

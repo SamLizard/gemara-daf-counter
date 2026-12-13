@@ -1,0 +1,2 @@
+# Recorded historical code: keep the bytes exactly as recorded (checked against snapshots/manifest.json).
+src/legacy/snapshots/** -text

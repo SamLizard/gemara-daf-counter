@@ -29,9 +29,9 @@ const steps = [
   ...["bava-basra", "pesachim"].map((slug) => [`Audit the Rashbam sides of ${slug}`, "measure-shas.mjs", [...retry, "--retry-commentary", "--include-classified", "--limit=1000", "--run-id=build-rashbam", slug]]),
   ["Retry ambiguous commentary streams in Eruvin", "measure-shas.mjs", [...retry, "--retry-ambiguous", "--limit=1000", "--run-id=build-ambiguous", "eruvin"]],
   ["Retry Gittin 76b with the pinned Sefaria Tosafot", "measure-shas.mjs", [...retry, "--retry-commentary", "--amudim=76b", "--limit=1", "--run-id=build-gittin-76b", "gittin"]],
+  ["Replay the history of 46 sides with the code of each run", "history.mjs", [`--jobs=${Math.min(jobs * 2, 8)}`]],
   ["Record Wikisource Rashi absences", "measure-shas.mjs", ["--recheck-rashi-absences", ...wikiOptions, ...firstPass]],
   ["Record the Shekalim Yerushalmi absence", "measure-shas.mjs", ["--confirm-yerushalmi-absence", "shekalim"]],
-  ["Carry over the sides the committed code no longer reproduces", "carry-over.mjs", []],
 ];
 
 function run(file, args) {
