@@ -52,6 +52,8 @@ npm run deploy              # type check, build and publish front/dist to the gh
 
 Other commands: `npm test` runs the tests; `npm run review:problems` starts a local page viewer that draws the measured boxes over each PDF.
 
+Small-issue review (`src/review/`): `npm run review:run` re-measures sides with the current classifier only, in `results/review/current` (the published `results/shas-work` is not touched); `npm run review:compare` lists the sides that differ in `results/review/changes.json`; `npm run review:minor` starts a page to flag small issues (note and rectangle) and to choose before or after on each difference. Flags, verdicts and assessments are saved in `review/`.
+
 ## Sources and rights
 
 No PDFs or source texts are included in this repository; the build downloads them. PDFs: Shas.org, HebrewBooks.org and Moznaim (הוצאת ח. וגשל); the Shas.org API documents non-commercial use with attribution. Texts: Sefaria and Hebrew Wikisource contributors, under their respective licenses. Please respect the sources' terms and avoid unnecessary repeated bulk downloads.

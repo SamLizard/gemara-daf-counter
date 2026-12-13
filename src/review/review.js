@@ -1,0 +1,208 @@
+const colors = { main: "#c64f54", rashi: "#4775bf", tosafot: "#3d9665", other: "#a575a5" };
+const names = { main: "Gemara + Mishnah", rashi: "Rashi", tosafot: "Tosafot", other: "Other" };
+const categoryNames = {
+  "after-failed": "After fails (side no longer measured)", "after-resolved": "After resolves an unmeasured side",
+  "main-large": "Gemara changes > 2 points", "main-small": "Gemara changes ≤ 2 points",
+  "commentary-large": "Rashi/Tosafot change > 2 points", "commentary-small": "Rashi/Tosafot change ≤ 2 points",
+};
+const $ = (id) => document.getElementById(id);
+const key = (side) => `${side.tractate}:${side.amud}`;
+const percent = (value) => typeof value === "number" ? `${(value * 100).toFixed(2)}` : "–";
+let index = { sides: [], changes: [], flags: [], verdicts: {}, assessments: {} };
+let mode = "flag", view = "both", current = null, shown = null, draft = null, sequence = 0;
+
+async function api(path, payload) {
+  const response = await fetch(path, payload ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) } : {});
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
+  return result;
+}
+const options = (select, entries, value) => {
+  select.replaceChildren(...entries.map(([id, label]) => new Option(label, id)));
+  if (entries.some(([id]) => id === value)) select.value = value;
+};
+
+function setMode(next) {
+  mode = next;
+  document.querySelectorAll("nav button").forEach((button) => button.setAttribute("aria-selected", String(button.dataset.mode === mode)));
+  document.querySelectorAll("[data-panel]").forEach((panel) => { panel.hidden = panel.dataset.panel !== mode; });
+  if (mode === "flag") selectFromFlagControls();
+  if (mode === "changes") refreshChanges();
+  if (mode === "flags") listAllFlags();
+}
+
+function refreshSides() {
+  const books = [...new Map(index.sides.map((side) => [side.tractate, side.title]))];
+  options($("tractate"), books, current?.tractate ?? $("tractate").value);
+  refreshAmudim();
+}
+function refreshAmudim() {
+  const flagged = new Set(index.flags.map(key));
+  options($("amud"), index.sides.filter((side) => side.tractate === $("tractate").value)
+    .map((side) => [side.amud, `${side.amud}${flagged.has(key(side)) ? "  ⚑" : ""}`]), current?.amud);
+}
+function selectFromFlagControls() { open({ tractate: $("tractate").value, amud: $("amud").value }); }
+
+function filteredChanges() {
+  const category = $("category").value;
+  return index.changes.filter((change) => category === "all" || (category === "unreviewed" ? !index.verdicts[key(change)] : change.category === category));
+}
+function refreshChanges() {
+  const counts = Object.groupBy(index.changes, (change) => change.category);
+  const unreviewed = index.changes.filter((change) => !index.verdicts[key(change)]).length;
+  options($("category"), [["all", `All changes (${index.changes.length})`], ["unreviewed", `Not reviewed yet (${unreviewed})`],
+    ...Object.keys(categoryNames).filter((id) => counts[id]).map((id) => [id, `${categoryNames[id]} (${counts[id].length})`])], $("category").value || "all");
+  const list = filteredChanges();
+  options($("change"), list.map((change) => [key(change), `${change.title} ${change.amud}${index.verdicts[key(change)] ? `  ✓ ${index.verdicts[key(change)].verdict}` : ""}`]), current && key(current));
+  $("change").disabled = !list.length;
+  $("change-count").textContent = list.length ? `${$("change").selectedIndex + 1} of ${list.length}` : "No changes in this list. Run src/review/compare-runs.mjs after a candidate run.";
+  if (list.length) selectChange();
+  else { shown = null; render(); }
+}
+function selectChange() {
+  const change = index.changes.find((entry) => key(entry) === $("change").value);
+  if (!change) return;
+  $("change-count").textContent = `${$("change").selectedIndex + 1} of ${$("change").options.length}`;
+  $("fractions").replaceChildren(...Object.keys(colors).filter((kind) => change.before.fractions[kind] != null || change.after.fractions[kind] != null).map((kind) => {
+    const row = document.createElement("tr");
+    const delta = (change.after.fractions[kind] ?? 0) - (change.before.fractions[kind] ?? 0);
+    row.innerHTML = `<td><span class="swatch" style="background:${colors[kind]}"></span>${names[kind]}</td><td>${percent(change.before.fractions[kind])}</td><td>${percent(change.after.fractions[kind])}</td><td>${delta > 0 ? "+" : ""}${(delta * 100).toFixed(2)}</td>`;
+    return row;
+  }));
+  const moved = Object.entries(change.rows.moved).map(([pair, count]) => `${count} row${count > 1 ? "s" : ""} ${pair.replace("->", " → ")}`);
+  $("row-summary").textContent = `${categoryNames[change.category]}. Status ${change.before.status} → ${change.after.status}. ${[...moved, change.rows.added && `${change.rows.added} new rows`, change.rows.removed && `${change.rows.removed} removed rows`].filter(Boolean).join(", ") || "Same rows."}${change.after.error ? ` After error: ${change.after.error}` : ""}`;
+  const assessment = index.assessments[key(change)];
+  $("assessment").hidden = !assessment;
+  if (assessment) $("assessment").textContent = `My guess: ${assessment.guess}. ${assessment.reason || ""}`;
+  const verdict = index.verdicts[key(change)];
+  $("comment").value = verdict?.comment || "";
+  document.querySelectorAll("[data-verdict]").forEach((button) => button.classList.toggle("on", verdict?.verdict === button.dataset.verdict));
+  open(change);
+}
+
+async function open(side) {
+  if (!side.tractate || !side.amud) return;
+  const same = current && key(current) === key(side) && shown;
+  current = { tractate: side.tractate, amud: side.amud };
+  draft = null;
+  listSideFlags();
+  if (same) { render(); return; }
+  const ticket = ++sequence;
+  shown = null;
+  $("status").textContent = `Loading ${side.tractate} ${side.amud}…`;
+  render();
+  try {
+    const result = await api(`/api/page?${new URLSearchParams(current)}`);
+    if (ticket !== sequence) return;
+    shown = result;
+    $("status").textContent = `${index.sides.find((entry) => key(entry) === key(current))?.title} ${current.amud}`;
+    render();
+  } catch (error) {
+    if (ticket === sequence) $("status").textContent = `Could not load: ${error.message}`;
+  }
+}
+
+function svgRect(svg, box, attributes) {
+  const element = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  for (const [name, value] of Object.entries({ ...box, ...attributes })) element.setAttribute(name, value);
+  svg.append(element);
+}
+function render() {
+  const pages = $("pages");
+  pages.replaceChildren();
+  if (!shown) return;
+  const panels = mode !== "changes" ? [["published", shown.before]] : view === "both" ? [["before", shown.before], ["after", shown.after]] : [[view, shown[view]]];
+  for (const [label, regions] of panels) {
+    const page = document.createElement("div");
+    page.className = `page${mode === "flag" ? " drawing" : ""}`;
+    page.innerHTML = `<img alt="Printed page" src="${shown.image}"><svg viewBox="0 0 ${shown.width} ${shown.height}"></svg><span class="label">${label}</span>`;
+    const svg = page.querySelector("svg");
+    if (!regions) svgRect(svg, { x: 0, y: 0, width: shown.width, height: shown.height }, { fill: "#888", "fill-opacity": "0.15" });
+    for (const [kind, rows] of Object.entries(regions || {})) rows.forEach((box) => svgRect(svg, box, { fill: colors[kind], "fill-opacity": "0.25", stroke: colors[kind], "stroke-width": "0.6" }));
+    index.flags.filter((flag) => key(flag) === key(current) && flag.rect).forEach((flag) => svgRect(svg, flag.rect, { fill: "none", stroke: "#d76a00", "stroke-width": "3", "stroke-dasharray": "8 4" }));
+    if (draft) svgRect(svg, draft, { fill: "#d7000020", stroke: "#d70000", "stroke-width": "2" });
+    if (mode === "flag") enableDrawing(svg);
+    pages.append(page);
+  }
+}
+function enableDrawing(svg) {
+  const point = (event) => {
+    const box = svg.getBoundingClientRect();
+    return [(event.clientX - box.left) / box.width * shown.width, (event.clientY - box.top) / box.height * shown.height];
+  };
+  let start = null;
+  svg.addEventListener("pointerdown", (event) => { start = point(event); svg.setPointerCapture(event.pointerId); event.preventDefault(); });
+  svg.addEventListener("pointermove", (event) => {
+    if (!start) return;
+    const [x, y] = point(event);
+    draft = { x: Math.min(x, start[0]), y: Math.min(y, start[1]), width: Math.abs(x - start[0]), height: Math.abs(y - start[1]) };
+    render();
+  });
+  svg.addEventListener("pointerup", () => { start = null; if (draft && (draft.width < 4 || draft.height < 4)) { draft = null; render(); } });
+}
+
+function flagItem(flag, clickable) {
+  const item = document.createElement("div");
+  item.className = "flag";
+  item.innerHTML = `<button type="button" aria-label="Delete flag">delete</button><strong></strong> <span class="note"></span><div></div>`;
+  item.querySelector("strong").textContent = `${flag.tractate} ${flag.amud}`;
+  item.querySelector(".note").textContent = `${flag.status}${flag.rect ? ", with rectangle" : ""}`;
+  item.querySelector("div").textContent = flag.note || "(no note)";
+  item.querySelector("button").addEventListener("click", async (event) => {
+    event.stopPropagation();
+    if (!confirm("Delete this flag?")) return;
+    index.flags = await api("/api/flags", { id: flag.id, tractate: flag.tractate, amud: flag.amud, delete: true });
+    listSideFlags(); listAllFlags(); refreshAmudim(); render();
+  });
+  if (clickable) { item.style.cursor = "pointer"; item.addEventListener("click", () => { current = flag; refreshSides(); setMode("flag"); }); }
+  return item;
+}
+function listSideFlags() { $("side-flags").replaceChildren(...index.flags.filter((flag) => current && key(flag) === key(current)).map((flag) => flagItem(flag, false))); }
+function listAllFlags() { $("all-flags").replaceChildren(...(index.flags.length ? index.flags.map((flag) => flagItem(flag, true)) : [Object.assign(document.createElement("p"), { className: "note", textContent: "No flags yet." })])); }
+
+function step(select, offset, handler) {
+  const next = select.selectedIndex + offset;
+  if (next < 0 || next >= select.options.length) return;
+  select.selectedIndex = next;
+  handler();
+}
+document.querySelectorAll("nav button").forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+$("tractate").addEventListener("change", () => { current = null; refreshAmudim(); selectFromFlagControls(); });
+$("amud").addEventListener("change", selectFromFlagControls);
+$("previous-side").addEventListener("click", () => step($("amud"), -1, selectFromFlagControls));
+$("next-side").addEventListener("click", () => step($("amud"), 1, selectFromFlagControls));
+$("clear-rect").addEventListener("click", () => { draft = null; render(); });
+$("save-flag").addEventListener("click", async () => {
+  if (!current || (!$("note").value.trim() && !draft)) { $("status").textContent = "Write a note or draw a rectangle first."; return; }
+  index.flags = await api("/api/flags", { ...current, note: $("note").value.trim(), rect: draft });
+  $("note").value = ""; draft = null;
+  $("status").textContent = `Flag saved for ${current.tractate} ${current.amud}.`;
+  listSideFlags(); refreshAmudim(); render();
+});
+$("category").addEventListener("change", () => { current = null; refreshChanges(); });
+$("change").addEventListener("change", selectChange);
+$("previous-change").addEventListener("click", () => step($("change"), -1, selectChange));
+$("next-change").addEventListener("click", () => step($("change"), 1, selectChange));
+document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => setView(button.dataset.view)));
+function setView(next) { view = next; document.querySelectorAll("[data-view]").forEach((button) => button.classList.toggle("on", button.dataset.view === view)); render(); }
+document.querySelectorAll("[data-verdict]").forEach((button) => button.addEventListener("click", async () => {
+  if (!current) return;
+  const same = index.verdicts[key(current)]?.verdict === button.dataset.verdict;
+  index.verdicts = await api("/api/verdicts", { ...current, verdict: same ? null : button.dataset.verdict, comment: $("comment").value.trim() });
+  const position = $("change").selectedIndex;
+  refreshChanges();
+  if (!same && $("category").value !== "unreviewed" && position + 1 < $("change").options.length) step($("change"), 1, selectChange);
+}));
+document.addEventListener("keydown", (event) => {
+  if (mode !== "changes" || ["TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+  if (event.key in { 1: 1, 2: 1, 3: 1 }) setView(["before", "after", "both"][event.key - 1]);
+  if (event.key === "ArrowRight" || event.key === "j") step($("change"), 1, selectChange);
+  if (event.key === "ArrowLeft" || event.key === "k") step($("change"), -1, selectChange);
+});
+
+(async () => {
+  index = await api("/api/index");
+  refreshSides();
+  setView("both");
+  setMode("flag");
+})().catch((error) => { $("status").textContent = `Could not load the index: ${error.message}`; });
