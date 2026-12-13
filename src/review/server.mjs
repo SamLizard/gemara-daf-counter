@@ -100,8 +100,11 @@ export async function startReview({ port = 0 } = {}) {
       const key = `${input.tractate}:${input.amud}`;
       if (!known.has(key)) return [400, "application/json", JSON.stringify({ error: "unknown side" })];
       const verdicts = await readJson(store("verdicts"), {});
-      if (!["before", "after", "same", "neither"].includes(input.verdict)) delete verdicts[key];
-      else verdicts[key] = { verdict: input.verdict, comment: text(input.comment, 2000), at: new Date().toISOString() };
+      // A comment is kept even without a verdict, and a verdict without a comment.
+      const verdict = ["before", "after", "same", "neither"].includes(input.verdict) ? input.verdict : null;
+      const comment = text(input.comment, 2000).trim();
+      if (!verdict && !comment) delete verdicts[key];
+      else verdicts[key] = { verdict, comment, at: new Date().toISOString() };
       await writeJson(store("verdicts"), verdicts);
       return [200, "application/json", JSON.stringify(verdicts)];
     },

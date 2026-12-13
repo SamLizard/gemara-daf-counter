@@ -45,15 +45,15 @@ function selectFromFlagControls() { open({ tractate: $("tractate").value, amud: 
 
 function filteredChanges() {
   const category = $("category").value;
-  return index.changes.filter((change) => category === "all" || (category === "unreviewed" ? !index.verdicts[key(change)] : change.category === category));
+  return index.changes.filter((change) => category === "all" || (category === "unreviewed" ? !index.verdicts[key(change)]?.verdict : change.category === category));
 }
 function refreshChanges() {
   const counts = Object.groupBy(index.changes, (change) => change.category);
-  const unreviewed = index.changes.filter((change) => !index.verdicts[key(change)]).length;
+  const unreviewed = index.changes.filter((change) => !index.verdicts[key(change)]?.verdict).length;
   options($("category"), [["all", `All changes (${index.changes.length})`], ["unreviewed", `Not reviewed yet (${unreviewed})`],
     ...Object.keys(categoryNames).filter((id) => counts[id]).map((id) => [id, `${categoryNames[id]} (${counts[id].length})`])], $("category").value || "all");
   const list = filteredChanges();
-  options($("change"), list.map((change) => [key(change), `${change.title} ${change.amud}${index.verdicts[key(change)] ? `  ✓ ${index.verdicts[key(change)].verdict}` : ""}`]), current && key(current));
+  options($("change"), list.map((change) => [key(change), `${change.title} ${change.amud}${index.verdicts[key(change)]?.verdict ? `  ✓ ${index.verdicts[key(change)].verdict}` : ""}${index.verdicts[key(change)]?.comment ? "  ✎" : ""}`]), current && key(current));
   $("change").disabled = !list.length;
   $("change-count").textContent = list.length ? `${$("change").selectedIndex + 1} of ${list.length}` : "No changes in this list. Run src/review/compare-runs.mjs after a candidate run.";
   if (list.length) selectChange();
@@ -76,6 +76,7 @@ function selectChange() {
   if (assessment) $("assessment").textContent = `My guess: ${assessment.guess}. ${assessment.reason || ""}`;
   const verdict = index.verdicts[key(change)];
   $("comment").value = verdict?.comment || "";
+  $("saved").textContent = verdict ? `Saved${verdict.verdict ? `: ${verdict.verdict}` : ""}${verdict.comment ? " + comment" : ""}.` : "Not reviewed yet. Your choice and comment are saved as soon as you click or type.";
   document.querySelectorAll("[data-verdict]").forEach((button) => button.classList.toggle("on", verdict?.verdict === button.dataset.verdict));
   open(change);
 }
@@ -185,13 +186,32 @@ $("previous-change").addEventListener("click", () => step($("change"), -1, selec
 $("next-change").addEventListener("click", () => step($("change"), 1, selectChange));
 document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => setView(button.dataset.view)));
 function setView(next) { view = next; document.querySelectorAll("[data-view]").forEach((button) => button.classList.toggle("on", button.dataset.view === view)); render(); }
-document.querySelectorAll("[data-verdict]").forEach((button) => button.addEventListener("click", async () => {
+// The verdict and the comment are saved together, on every click and while typing (no need to press anything).
+async function saveVerdict(side, verdict, comment = $("comment").value) {
+  try {
+    index.verdicts = await api("/api/verdicts", { ...side, verdict, comment });
+    const saved = index.verdicts[key(side)];
+    $("saved").textContent = saved ? `Saved${saved.verdict ? `: ${saved.verdict}` : ""}${saved.comment ? " + comment" : ""}.` : "Nothing saved for this side.";
+    document.querySelectorAll("[data-verdict]").forEach((button) => button.classList.toggle("on", saved?.verdict === button.dataset.verdict));
+    const option = [...$("change").options].find((entry) => entry.value === key(side));
+    const change = index.changes.find((entry) => key(entry) === key(side));
+    if (option && change) option.textContent = `${change.title} ${change.amud}${saved?.verdict ? `  ✓ ${saved.verdict}` : ""}${saved?.comment ? "  ✎" : ""}`;
+  } catch (error) {
+    $("saved").textContent = `NOT saved: ${error.message}`;
+  }
+}
+let typing;
+$("comment").addEventListener("input", () => {
+  const side = current, comment = $("comment").value;
+  $("saved").textContent = "Saving…";
+  clearTimeout(typing);
+  typing = setTimeout(() => side && saveVerdict(side, index.verdicts[key(side)]?.verdict ?? null, comment), 600);
+});
+document.querySelectorAll("[data-verdict]").forEach((button) => button.addEventListener("click", () => {
   if (!current) return;
+  clearTimeout(typing);
   const same = index.verdicts[key(current)]?.verdict === button.dataset.verdict;
-  index.verdicts = await api("/api/verdicts", { ...current, verdict: same ? null : button.dataset.verdict, comment: $("comment").value.trim() });
-  const position = $("change").selectedIndex;
-  refreshChanges();
-  if (!same && $("category").value !== "unreviewed" && position + 1 < $("change").options.length) step($("change"), 1, selectChange);
+  saveVerdict(current, same ? null : button.dataset.verdict);
 }));
 document.addEventListener("keydown", (event) => {
   if (mode !== "changes" || ["TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;

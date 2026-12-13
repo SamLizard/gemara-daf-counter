@@ -1,1 +1,32 @@
-{}
+{
+ "eruvin:4b": {
+  "verdict": "neither",
+  "comment": "",
+  "at": "2026-12-13T14:43:29.496Z"
+ },
+ "eruvin:9a": {
+  "verdict": "after",
+  "comment": "",
+  "at": "2026-12-13T14:48:52.339Z"
+ },
+ "eruvin:14b": {
+  "verdict": "after",
+  "comment": "",
+  "at": "2026-12-13T14:49:03.558Z"
+ },
+ "eruvin:23a": {
+  "verdict": "after",
+  "comment": "",
+  "at": "2026-12-13T14:49:08.075Z"
+ },
+ "eruvin:26a": {
+  "verdict": "after",
+  "comment": "",
+  "at": "2026-12-13T14:49:12.837Z"
+ },
+ "eruvin:26b": {
+  "verdict": "after",
+  "comment": "",
+  "at": "2026-12-13T14:49:17.662Z"
+ }
+}
