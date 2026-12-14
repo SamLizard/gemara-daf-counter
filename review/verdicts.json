@@ -1,32 +1,162 @@
 {
- "eruvin:4b": {
-  "verdict": "neither",
-  "comment": "",
-  "at": "2026-12-13T14:43:29.496Z"
+ "current-vs-published": {
+  "eruvin:4b": {
+   "verdict": "neither",
+   "comment": "",
+   "at": "2026-12-13T14:43:29.496Z"
+  },
+  "eruvin:9a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-13T14:48:52.339Z"
+  },
+  "eruvin:14b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-13T14:49:03.558Z"
+  },
+  "eruvin:23a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-13T14:49:08.075Z"
+  },
+  "eruvin:26a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-13T14:49:12.837Z"
+  },
+  "eruvin:26b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-13T14:49:17.662Z"
+  }
  },
- "eruvin:9a": {
-  "verdict": "after",
-  "comment": "",
-  "at": "2026-12-13T14:48:52.339Z"
+ "fix-catchwords": {
+  "menachos:22b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:41:38.428Z"
+  },
+  "bechoros:10a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:42:02.447Z"
+  },
+  "makkos:17b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:42:13.389Z"
+  },
+  "berachos:61a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:42:55.438Z"
+  },
+  "sukkah:31a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:43:06.069Z"
+  },
+  "megillah:3a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:43:17.185Z"
+  }
  },
- "eruvin:14b": {
-  "verdict": "after",
-  "comment": "",
-  "at": "2026-12-13T14:49:03.558Z"
+ "fix-reference-letters": {
+  "arachin:13a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:43:41.711Z"
+  },
+  "arachin:27a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:44:02.574Z"
+  },
+  "arachin:28b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:44:14.301Z"
+  },
+  "meilah:16b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:44:26.776Z"
+  },
+  "arachin:4a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:50:17.675Z"
+  },
+  "arachin:4b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:57:13.624Z"
+  }
  },
- "eruvin:23a": {
-  "verdict": "after",
-  "comment": "",
-  "at": "2026-12-13T14:49:08.075Z"
+ "fix-row-height": {
+  "bechoros:55a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:58:16.375Z"
+  },
+  "bechoros:51b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:58:47.345Z"
+  },
+  "bechoros:46a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T14:59:12.256Z"
+  },
+  "menachos:94a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T15:00:08.581Z"
+  },
+  "menachos:72b": {
+   "verdict": "after",
+   "comment": "better, but there is the הדרן הלך that is considered as gemara while it is rashi...",
+   "at": "2026-12-14T15:00:57.493Z"
+  },
+  "bechoros:39a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T15:01:22.902Z"
+  }
  },
- "eruvin:26a": {
-  "verdict": "after",
-  "comment": "",
-  "at": "2026-12-13T14:49:12.837Z"
- },
- "eruvin:26b": {
-  "verdict": "after",
-  "comment": "",
-  "at": "2026-12-13T14:49:17.662Z"
+ "fix-failed-sides": {
+  "eruvin:101a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T15:01:43.095Z"
+  },
+  "nazir:48a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T15:01:48.006Z"
+  },
+  "menachos:56a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T15:02:00.431Z"
+  },
+  "gittin:76b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T15:02:05.013Z"
+  },
+  "rosh-hashanah:29a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T15:02:09.756Z"
+  },
+  "shevuos:4b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-14T15:02:15.196Z"
+  }
  }
 }
