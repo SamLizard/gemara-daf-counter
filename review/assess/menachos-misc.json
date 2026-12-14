@@ -1,0 +1,1152 @@
+{
+ "berachos:20b": {
+  "guess": "after",
+  "reason": "Top two lines are split at the gap: right half is Tosafot (b side), before gave the whole width to Rashi.",
+  "checked": true
+ },
+ "sukkah:37b": {
+  "guess": "after",
+  "reason": "Top two lines are split at the gap: right half is Tosafot (b side), before gave the whole width to Rashi.",
+  "checked": true
+ },
+ "rosh-hashanah:29a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous commentary substream boundaries: separated block lacks independent ownership); before has a plausible full measurement.",
+  "checked": false
+ },
+ "taanis:10b": {
+  "guess": "after",
+  "reason": "Top two lines are split at the gap: right half is Tosafot (b side), before gave the whole width to Rashi.",
+  "checked": true
+ },
+ "megillah:26b": {
+  "guess": "after",
+  "reason": "After extends the Tosafot top line to include its large opening heading words, which before left uncovered.",
+  "checked": true
+ },
+ "megillah:29a": {
+  "guess": "after",
+  "reason": "After extends the Tosafot top line to include its large opening heading words, which before left uncovered.",
+  "checked": true
+ },
+ "nazir:48a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous commentary substream boundaries); before has a plausible full measurement.",
+  "checked": false
+ },
+ "nazir:64b": {
+  "guess": "after",
+  "reason": "Top two lines are split at the gap: right half is Tosafot (b side), before gave the whole width to Rashi.",
+  "checked": true
+ },
+ "gittin:76b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous commentary stream {\"rashi\":0,\"tosafot\":0,\"other\":0}); before has a plausible full measurement.",
+  "checked": true
+ },
+ "bava-basra:34b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous commentary substream boundaries); before has a plausible full measurement. Attribution of the full-width block under main (Tosafot vs Rashbam) not verified.",
+  "checked": true
+ },
+ "shevuos:4b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous commentary substream boundaries); before has a plausible full measurement.",
+  "checked": false
+ },
+ "zevachim:90b": {
+  "guess": "before",
+  "reason": "After failed (); before has a plausible full measurement.",
+  "checked": false
+ },
+ "menachos:2a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@640:97-115); the rest is the frame side effect.",
+  "checked": true
+ },
+ "menachos:2b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@716:97-110, tosafot@603:291-304); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:3a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@612:375-389, tosafot@631:97-106); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:3b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@687:291-307); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:4a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@574:291-303); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:4b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@706:97-108); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:5a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:5b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@555:375-383); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:6a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:6b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:7a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@584:291-303, tosafot@659:97-109); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:7b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@452:375-389); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:8a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@621:97-103, tosafot@433:97-116); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:8b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@593:97-112, tosafot@631:97-105); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:9a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@461:375-389, tosafot@640:97-109); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:9b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@188:375-382); the rest is the frame side effect.",
+  "checked": true
+ },
+ "menachos:10a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:10b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@687:97-103); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:11a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@650:97-115, tosafot@235:97-110); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:11b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@697:97-112); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:12a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@452:97-113); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:12b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:13a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:13b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@631:97-107); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:14a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@650:97-115, tosafot@527:97-114); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:14b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@621:97-108); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:15a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@555:375-388); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:15b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@640:97-108); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:16a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@480:375-385, tosafot@640:97-102); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:16b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:17a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@217:97-107); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:17b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@339:97-105, tosafot@631:97-111); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:18a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@584:97-112, tosafot@537:97-102); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:18b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@367:97-112, tosafot@668:97-116); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:19a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@593:375-385, tosafot@725:97-109); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:19b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:20a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@282:97-115); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:20b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:21a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@490:375-382); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:21b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@471:97-102, tosafot@603:97-112); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:22a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@640:97-110); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:22b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@687:97-108); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:23a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@461:97-105); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:23b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@480:97-113, tosafot@650:97-110); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:24a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@612:97-112, tosafot@574:97-113); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:24b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@537:97-112, tosafot@631:97-113); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:25a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@659:97-112); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:25b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@452:375-392); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:26a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:26b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@461:375-394); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:27a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@555:375-387); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:27b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@348:375-390); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:28a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@518:97-119); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:28b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@301:375-384); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:29a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@621:97-120, tosafot@311:97-103); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:29b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@405:375-385); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:30a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@621:375-381, tosafot@650:97-112); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:30b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@471:97-114, tosafot@631:97-110); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:31a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@461:291-297, tosafot@612:97-103); the rest is the frame side effect.",
+  "checked": true
+ },
+ "menachos:31b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@593:97-113); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:32a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:32b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@320:97-112, tosafot@659:97-111); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:33a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@650:97-109); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:33b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@640:97-119); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:34a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:34b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@640:97-116); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:35a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@650:97-107); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:35b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@574:97-104, tosafot@640:97-104); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:36a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@650:97-107); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:36b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@621:97-105); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:37a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@348:375-382); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:37b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@640:97-109); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:38a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@329:291-309); the rest is the frame side effect.",
+  "checked": true
+ },
+ "menachos:38b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@668:97-108); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:39a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:39b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@631:97-108); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:40a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@565:291-302, tosafot@603:97-109); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:40b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@537:97-114, tosafot@640:97-118); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:41a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@537:97-112); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:41b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@612:97-112); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:42a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:42b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@518:97-102); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:43a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@499:97-108); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:43b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@386:375-381); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:44a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@574:97-112); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:44b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@358:97-111, tosafot@621:97-107); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:45a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@640:97-110); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:45b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:46a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@631:97-109); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:46b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@273:375-382); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:47a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@631:97-109); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:47b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@574:291-300); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:48a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@565:97-109); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:48b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@593:97-107, tosafot@621:97-114); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:49a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:49b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@348:97-107, tosafot@631:97-107); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:50a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@621:97-107); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:50b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@358:375-384); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:51a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@537:97-112); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:51b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@574:375-385); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:52a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:52b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@593:291-296); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:53a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@433:375-393, tosafot@593:97-102); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:53b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@433:375-395); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:54a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@499:291-296, tosafot@659:97-107); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:54b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@537:97-119, tosafot@640:97-115); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:55a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:55b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:56a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous commentary substream boundaries); before boxes cover the printed Rashi, Tosafot and main text correctly.",
+  "checked": true
+ },
+ "menachos:56b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@358:97-109, tosafot@603:97-107); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:57a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:57b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@640:97-108); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:58a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@631:291-299, tosafot@650:97-105); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:58b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@207:97-112); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:59a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:59b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@593:97-105); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:60a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:60b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@621:97-112, tosafot@508:375-390); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:61a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@668:97-105, tosafot@640:97-117); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:61b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:62a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@367:97-104); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:62b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@303:97-112, tosafot@621:97-121); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:63a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@603:97-104); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:63b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@282:375-387); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:64a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@264:97-111); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:64b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:65a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@621:97-109); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:65b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@603:97-104, tosafot@650:97-109); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:66a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@546:97-106); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:66b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@527:97-110); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:67a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@499:291-302, tosafot@678:97-106); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:67b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@339:97-111, tosafot@687:97-120); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:68a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@471:291-305, tosafot@640:97-114); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:68b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@621:97-115, tosafot@207:375-393); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:69a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@527:375-383, tosafot@650:97-114); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:69b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@282:97-122, tosafot@640:97-113); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:70a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@621:291-306, tosafot@621:97-107); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:70b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@527:97-108, tosafot@631:97-113); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:71a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@621:97-115); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:71b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@621:291-301); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:72a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@518:97-115); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:72b": {
+  "guess": "unclear",
+  "reason": "After widens lower Rashi rows correctly but leaves bold headwords uncovered in upper Rashi and shrinks part of the Rashi pitch 9.42->7.17; before overcounts with pitch 9.42.",
+  "checked": true
+ },
+ "menachos:73a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:73b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:74a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:74b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:75a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@634:97-111); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:75b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:76a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:76b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:77a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:77b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@191:375-386); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:78a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:78b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:79a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:79b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:80a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@662:97-111); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:80b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:81a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:81b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:82a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:82b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:83a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:83b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:84a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:84b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:85a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@690:97-117); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:85b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:86a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:86b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:87a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:87b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:88a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:88b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:89a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:89b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@496:291-299); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:90a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@661:97-101); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:90b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:91a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:91b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:92a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:92b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:93a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:93b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:94a": {
+  "guess": "unclear",
+  "reason": "After fills Rashi row gaps correctly but shrinks the whole Rashi pitch 9.42->7.17, undercounting the 9.2-spaced lower lines about as much as before overcounted.",
+  "checked": true
+ },
+ "menachos:94b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@527:97-108); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:95a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@480:375-386, tosafot@612:97-105); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:95b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@358:97-113, tosafot@621:97-105); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:96a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@433:97-103); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:96b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@405:97-114, tosafot@640:97-105); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:97a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@555:97-109, tosafot@537:97-114); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:97b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:98a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:98b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@320:375-391); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:99a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@631:97-107); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:99b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:100a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:100b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@561:97-111); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:101a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@687:97-110); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:101b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@527:97-105, tosafot@668:97-114); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:102a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@593:97-110, tosafot@574:97-102); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:102b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@612:97-107, tosafot@508:375-390); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:103a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@461:291-297, tosafot@621:97-103); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:103b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:104a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@621:97-116, tosafot@546:97-105); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:104b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@574:97-103, tosafot@218:375-391); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:105a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@584:97-105); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:105b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:106a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@367:97-112); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:106b": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "menachos:107a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@395:375-389); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:107b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@603:97-119, tosafot@631:97-115); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:108a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@311:97-105); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:108b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (rashi@565:97-113, tosafot@114:375-402); the rest is the frame side effect.",
+  "checked": true
+ },
+ "menachos:109a": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@320:97-111); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:109b": {
+  "guess": "after",
+  "reason": "After drops the one-word catchword printed under a commentary column (tosafot@480:375-391); the rest is the frame side effect.",
+  "checked": false
+ },
+ "menachos:110a": {
+  "guess": "same",
+  "reason": "Identical rows; fraction shift of <=0.05 pt comes only from the Menachot frame top moving 1146.04->1145.37.",
+  "checked": false
+ },
+ "meilah:14b": {
+  "guess": "after",
+  "reason": "Hadran line under the left (Rashi) column on a b side is now Rashi instead of Tosafot.",
+  "checked": true
+ }
+}

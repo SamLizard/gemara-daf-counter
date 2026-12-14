@@ -1,0 +1,597 @@
+{
+ "eruvin:2a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": true
+ },
+ "eruvin:4b": {
+  "guess": "unclear",
+  "reason": "After failed to measure, and before labels the Rashi continuation under its first row as Tosafot (green), so neither side is usable.",
+  "checked": true
+ },
+ "eruvin:5b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:6a": {
+  "guess": "unclear",
+  "reason": "After failed to measure, and before labels the Rashi continuation under its first row as Tosafot (green), so neither side is usable.",
+  "checked": true
+ },
+ "eruvin:6b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:7b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": true
+ },
+ "eruvin:8b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:9a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": true
+ },
+ "eruvin:11a": {
+  "guess": "unclear",
+  "reason": "After failed to measure, and before labels the Rashi continuation under its first row as Tosafot (green), so neither side is usable.",
+  "checked": true
+ },
+ "eruvin:12a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:13b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": true
+ },
+ "eruvin:14b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:15a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:15b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:16a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": true
+ },
+ "eruvin:16b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:17b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:18b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:21b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:22a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:22b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:23a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:23b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:24b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:25b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:26a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:26b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:28b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:30a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:30b": {
+  "guess": "unclear",
+  "reason": "After failed to measure, and before labels the Rashi continuation under its first row as Tosafot (green), so neither side is usable.",
+  "checked": true
+ },
+ "eruvin:32a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:32b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:33a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:33b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": true
+ },
+ "eruvin:34a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": true
+ },
+ "eruvin:35b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": true
+ },
+ "eruvin:37a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:38b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:40b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:41a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:43a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:43b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:44a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:44b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:45b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:46b": {
+  "guess": "unclear",
+  "reason": "After failed to measure, and before labels the Rashi continuation under its first row as Tosafot (green), so neither side is usable.",
+  "checked": true
+ },
+ "eruvin:47b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:48b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:49a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:49b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:50a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:50b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": true
+ },
+ "eruvin:51a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:52b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:53a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:54b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:55a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:56b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:57b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:58a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:58b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:59b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:60b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:61a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:61b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:62a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:62b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:64a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:64b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:65a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:65b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:66a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:66b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:68a": {
+  "guess": "unclear",
+  "reason": "After failed to measure, and before labels the Rashi continuation under its first row as Tosafot (green), so neither side is usable.",
+  "checked": true
+ },
+ "eruvin:70b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:71a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:71b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:72a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:72b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:73b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:74b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:75a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:75b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:76a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:76b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:77b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:78b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:79a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:79b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:81a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:82a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": true
+ },
+ "eruvin:83a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:83b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:84a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:84b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:85a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:85b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:86a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:86b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:87a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:87b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:88a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:90a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:92b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:93b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:94b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:95b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:96a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:97a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:98a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:98b": {
+  "guess": "unclear",
+  "reason": "After failed to measure, and before labels the Rashi continuation under its first row as Tosafot (green), so neither side is usable.",
+  "checked": true
+ },
+ "eruvin:99a": {
+  "guess": "unclear",
+  "reason": "After failed to measure, and before labels the Rashi continuation under its first row as Tosafot (green), so neither side is usable.",
+  "checked": true
+ },
+ "eruvin:101a": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:101b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:102a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:102b": {
+  "guess": "before",
+  "reason": "After failed (ambiguous substream boundaries); before boxes follow the printed columns and bottom block.",
+  "checked": true
+ },
+ "eruvin:103a": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:103b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ },
+ "eruvin:104b": {
+  "guess": "after",
+  "reason": "Before tags Rashi rows under the main block / at the column split as Tosafot; after assigns them to Rashi, matching column position and text continuity.",
+  "checked": false
+ }
+}

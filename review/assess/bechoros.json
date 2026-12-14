@@ -1,0 +1,452 @@
+{
+  "bechoros:2a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=326-337 and tosafot x=111-121) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": true
+  },
+  "bechoros:2b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-121) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:3a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-121 and tosafot x=111-122) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:3b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-119) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:5a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-121 and tosafot x=111-129) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:5b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-122) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:6a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=419-431) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:6b": {
+    "guess": "after",
+    "reason": "Tosafot is set at 9pt line spacing; after uses pitch 9.0 instead of 10.44, removing overlapping boxes (-3.3pp), and drops the catchword.",
+    "checked": true
+  },
+  "bechoros:7a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-131) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:7b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-122) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:8b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-119 and tosafot x=419-425) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:9a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=326-340 and tosafot x=111-135) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:9b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-117 and tosafot x=419-429) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:11a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-124) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:13b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-127 and tosafot x=111-124) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:14a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=326-341 and tosafot x=111-130) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:15a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-120) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:16a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-135 and tosafot x=111-119) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:16b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-124 and tosafot x=111-122) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:17a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-125 and tosafot x=111-120) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:17b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-122 and tosafot x=111-129) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:18a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=419-426 and tosafot x=111-122) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:18b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-127 and tosafot x=419-431) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:19a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=326-336) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:20a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=419-441) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": true
+  },
+  "bechoros:20b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-128) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:21a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=326-346 and tosafot x=111-119) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:21b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=326-335) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:22a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-127) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:22b": {
+    "guess": "unclear",
+    "reason": "After adds the small-font full-width block under Tosafot (\"תירוש...\") as tosafot (+26pp), but its rows use pitch 10.44 on 9pt spacing plus duplicate marker rows 2pt apart, so it overlaps; unclear whether the block is Tosafot at all.",
+    "checked": true
+  },
+  "bechoros:23b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-126) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:24a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-125 and tosafot x=111-131) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:24b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-136) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:25a": {
+    "guess": "after",
+    "reason": "Catchwords removed, baselines snapped, and the split row 596.0 (96-202 + 202-207 piece) merged to 96-207.",
+    "checked": true
+  },
+  "bechoros:25b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-119 and tosafot x=419-433) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:26a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=326-345) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:26b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-126 and tosafot x=419-442) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:27a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-133) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:27b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-126) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:28b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=419-430) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:29a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-121) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:29b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-126 and tosafot x=111-126) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:30a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=419-434 and tosafot x=111-132) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:30b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-124 and tosafot x=419-433) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:31a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-121 and tosafot x=111-131) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:31b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-128 and tosafot x=419-430) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:32a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-124 and tosafot x=111-124) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:32b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-123) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:33a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=326-340 and tosafot x=111-124) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:34a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=419-439 and tosafot x=111-126) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:34b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-126 and tosafot x=111-124) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:35a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-126) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:35b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=326-341) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:36a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-125 and tosafot x=111-132) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:36b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-131 and tosafot x=326-345) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:37a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-122 and tosafot x=111-128) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:37b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-126 and tosafot x=111-123) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:38b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-117 and tosafot x=419-433) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:39a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-129 and tosafot x=111-130) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:39b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=326-342) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:40a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-119) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:40b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-121) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:41a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-117) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:41b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-127 and tosafot x=111-126) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:42a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=326-340 and tosafot x=111-116) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:42b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-128) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:43a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-121 and tosafot x=111-123) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:43b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-127 and tosafot x=419-433) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:44a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-127) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:44b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=419-430) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:45a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-121 and tosafot x=111-129) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:45b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-122 and tosafot x=419-425) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:46a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-127) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:46b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-122) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:47b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-127 and tosafot x=326-337) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:48a": {
+    "guess": "after",
+    "reason": "Catchword removed, baselines snapped, and row 533.3 widened from 96-508 to 96-516 to the column edge.",
+    "checked": false
+  },
+  "bechoros:48b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-122 and tosafot x=419-432) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:49b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-127) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:50a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-123) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:50b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-121) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:51a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-120 and tosafot x=111-123) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:51b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-120 and tosafot x=111-120) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:52a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=326-342 and tosafot x=111-121) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:53a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=419-436 and tosafot x=111-127) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:53b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-129) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:54b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-127 and tosafot x=419-432) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:55b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-128) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:56a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=419-447 and tosafot x=111-122) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:56b": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (rashi x=111-127 and tosafot x=326-336) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  },
+  "bechoros:57a": {
+    "guess": "after",
+    "reason": "After drops the bottom-of-column catchword fragment (tosafot x=111-129) and snaps ~1-2pt off-grid baselines to the 10.44 line grid; left/right unchanged.",
+    "checked": false
+  }
+}

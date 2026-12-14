@@ -1,0 +1,587 @@
+{
+ "megillah:2a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": true
+ },
+ "megillah:2b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:3a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": true
+ },
+ "megillah:3b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:4a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:4b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:5a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:5b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:6a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:6b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:7a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:7b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": true
+ },
+ "megillah:8a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:8b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:9a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:9b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:10a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:11b": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "megillah:12a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:12b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:13a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:13b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:14a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:14b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:15a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:15b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:16b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:17a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:17b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:18a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:18b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:19a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:19b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:20a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:20b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:21a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:21b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:22a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:22b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:23a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:23b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": true
+ },
+ "megillah:24a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:24b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:25a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:25b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:26a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:26b": {
+  "guess": "after",
+  "reason": "Before Tosafot first line skipped the large heading word, boxing only part of the line.",
+  "checked": true
+ },
+ "megillah:27a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:27b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:28a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:28b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:29a": {
+  "guess": "after",
+  "reason": "Before Tosafot first line skipped the large heading word, boxing only part of the line.",
+  "checked": false
+ },
+ "megillah:29b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:30a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:30b": {
+  "guess": "after",
+  "reason": "Before counts the Tosafot catchword; after also boxes the full heading line instead of part of it.",
+  "checked": true
+ },
+ "megillah:31a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:31b": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "megillah:32a": {
+  "guess": "after",
+  "reason": "Before boxed only part of Tosafot lines that start with a large heading word and counted the Rashi/Tosafot catchwords.",
+  "checked": false
+ },
+ "arachin:2b": {
+  "guess": "after",
+  "reason": "Before counts the commentary catchwords as text (after is right there), though after also trims an inline reference letter off one main row.",
+  "checked": true
+ },
+ "arachin:3b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": true
+ },
+ "arachin:4a": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": true
+ },
+ "arachin:4b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:5b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:8b": {
+  "guess": "after",
+  "reason": "Before Rashi row ran past the column into the white gap toward the main text.",
+  "checked": true
+ },
+ "arachin:9b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:10a": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:10b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:13b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:14a": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:14b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:15b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:16b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": true
+ },
+ "arachin:17a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": true
+ },
+ "arachin:18a": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:19b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:20a": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:20b": {
+  "guess": "after",
+  "reason": "Before counts the commentary catchwords as text (after is right there), though after also trims an inline reference letter off one main row.",
+  "checked": false
+ },
+ "arachin:22a": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:22b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:23b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:24a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": true
+ },
+ "arachin:25a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "arachin:25b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:26a": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:27a": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:27b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:28a": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:28b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:29b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:30b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:32a": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:32b": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "arachin:34a": {
+  "guess": "before",
+  "reason": "After stops main rows short of the column edge, leaving the inline reference letter that opens/closes the line uncovered.",
+  "checked": false
+ },
+ "temurah:3a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:4a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": true
+ },
+ "temurah:5a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:6a": {
+  "guess": "after",
+  "reason": "Before missed most of the Tosafot column (beside and under the main text), leaving that text unboxed.",
+  "checked": true
+ },
+ "temurah:7a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:7b": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:9a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:10a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:11a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:11b": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:12a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:14a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:16a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": true
+ },
+ "temurah:19a": {
+  "guess": "after",
+  "reason": "Before missed most of the Tosafot column (beside and under the main text), leaving that text unboxed.",
+  "checked": false
+ },
+ "temurah:19b": {
+  "guess": "after",
+  "reason": "Before missed most of the Tosafot column (beside and under the main text), leaving that text unboxed.",
+  "checked": false
+ },
+ "temurah:20a": {
+  "guess": "after",
+  "reason": "Before missed most of the Tosafot column (beside and under the main text), leaving that text unboxed.",
+  "checked": false
+ },
+ "temurah:23b": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:25b": {
+  "guess": "after",
+  "reason": "Before missed most of the Tosafot column (beside and under the main text), leaving that text unboxed.",
+  "checked": false
+ },
+ "temurah:26a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:26b": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:31b": {
+  "guess": "after",
+  "reason": "Before missed most of the Tosafot column (beside and under the main text), leaving that text unboxed.",
+  "checked": false
+ },
+ "temurah:32b": {
+  "guess": "after",
+  "reason": "Before missed most of the Tosafot column (beside and under the main text), leaving that text unboxed.",
+  "checked": true
+ },
+ "temurah:33a": {
+  "guess": "after",
+  "reason": "Before counts the catchword (repeated first word of the next page) under the column as commentary.",
+  "checked": false
+ },
+ "temurah:33b": {
+  "guess": "after",
+  "reason": "Before missed most of the Tosafot column (beside and under the main text), leaving that text unboxed.",
+  "checked": true
+ }
+}
