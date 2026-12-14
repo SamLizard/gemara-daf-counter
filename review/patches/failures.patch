@@ -1,0 +1,140 @@
+diff --git a/src/measure-corpus.mjs b/results/review/lab-failures/src/measure-corpus.mjs
+index 3a35102..27859a7 100644
+--- a/src/measure-corpus.mjs
++++ b/results/review/lab-failures/src/measure-corpus.mjs
+@@ -461,14 +461,18 @@ export function splitCommentaryRuns(items, references, name) {
+       return matched.size >= 2 && [...matched].reduce((sum, text) => sum + text.length, 0) >= 32;
+     });
+   };
+-  const independentKind = (part) => {
++  // Row texts found in exactly one reference: text both commentaries quote (the Gemara's words) proves nothing.
++  const exclusiveEvidence = (part) => {
+     const fragments = groupRows(part).map((row) =>
+       [...row.items].sort((first, second) => second.transform[4] - first.transform[4]).map((item) => decodePdfText(item.str)).join(" "));
+-    const evidence = Object.fromEntries(kinds.map((kind) => {
++    return Object.fromEntries(kinds.map((kind) => {
+       const unique = new Set(fragments.map(normalizeHebrew).filter((text) => text.length >= 8 && references[kind]?.includes(text)
+         && !kinds.some((other) => other !== kind && references[other]?.includes(text))));
+       return [kind, { count: unique.size, letters: [...unique].reduce((sum, text) => sum + text.length, 0) }];
+     }));
++  };
++  const independentKind = (part) => {
++    const evidence = exclusiveEvidence(part);
+     const scores = Object.fromEntries(kinds.map((kind) => [kind, matchScore(part, references[kind])]));
+     const candidates = kinds.filter((kind) => evidence[kind].count >= 2 && evidence[kind].letters >= 32
+       && kinds.every((other) => other === kind || scores[kind] >= 4 * scores[other]));
+@@ -485,8 +489,30 @@ export function splitCommentaryRuns(items, references, name) {
+     bottom: Math.min(...part.map((item) => item.transform[5])),
+     top: Math.max(...part.map((item) => item.transform[5])),
+   });
++  // The column a commentary is set in on this side: on an "a" side Rashi is the right column and Tosafot the left; on "b" the reverse.
++  const amudSide = /([ab])$/.exec(name || "")?.[1];
++  const extent = items.length ? bounds(items) : null;
++  const center = extent && extent.right - extent.left > 300 ? (extent.left + extent.right) / 2 : null;
++  const inOwnColumn = (part, kind) => {
++    if (!amudSide || center === null || !["rashi", "tosafot"].includes(kind)) return false;
++    const right = (kind === "rashi") === (amudSide === "a");
++    const box = bounds(part);
++    return right ? box.left >= center : box.right <= center;
++  };
++  // A separated block of the same PDF text run, without independent ownership of its own, continues the run's owner when
++  // it has no exclusive source evidence for another commentary (at most one row found only in another reference) and
++  // either its source matches are dominated by the owner or it is set in the owner's column for this side.
++  const continuesOwner = (part, owner) => {
++    const evidence = exclusiveEvidence(part);
++    if (kinds.some((kind) => kind !== owner && evidence[kind].count > 1)) return false;
++    if (evidence[owner].count >= 2 && kinds.every((kind) => kind === owner || !evidence[kind].count)) return true;
++    try {
++      if (identifyRun(part, references, name).kind === owner) return true;
++    } catch {}
++    return inOwnColumn(part, owner);
++  };
+   return splitRuns(items).flatMap((run) => {
+-    const cuts = [];
++    const cuts = [], conflicts = [];
+     let conflictingOwnership = false;
+     for (let index = 1; index < run.length; index++) {
+       const first = run.slice(0, index), second = run.slice(index);
+@@ -497,16 +523,32 @@ export function splitCommentaryRuns(items, references, name) {
+       if (!firstKind || !secondKind) {
+         if ((verticalGap > 30 || horizontalGap > 20)
+           && ((firstKind && supportedKinds(second).some((kind) => kind !== firstKind))
+-            || (secondKind && supportedKinds(first).some((kind) => kind !== secondKind)))) {
++            || (secondKind && supportedKinds(first).some((kind) => kind !== secondKind)))
++          && !(firstKind ? continuesOwner(second, firstKind) : continuesOwner(first, secondKind))) {
+           throw new Error(`${name}: ambiguous commentary substream boundaries: separated block lacks independent ownership`);
+         }
+         continue;
+       }
+       if (firstKind === secondKind) continue;
+       conflictingOwnership = true;
++      conflicts.push(index);
+       if (verticalGap <= 30 && horizontalGap <= 20) continue;
+       cuts.push(index);
+     }
++    // One commentary hands over to another in the same column only after a row that completes an entry with ":".
++    // When the source matches change owner inside contiguous rows and no candidate boundary follows such a row,
++    // the matches disagree because the references are incomplete or shared, not because two streams meet: keep one run.
++    const endsEntryBefore = (index) => {
++      const previous = run[index - 1], next = run[index];
++      if (Math.abs(previous.transform[5] - next.transform[5]) < 0.8) return false;
++      const row = run.filter((item) => Math.abs(item.transform[5] - previous.transform[5]) < 0.8);
++      const last = row.reduce((leftmost, item) => item.transform[4] < leftmost.transform[4] ? item : leftmost);
++      return decodePdfText(last.str).trim().endsWith(":");
++    };
++    const dominated = () => {
++      try { return Boolean(identifyRun(run, references, name)); } catch { return false; }
++    };
++    if (!cuts.length && conflictingOwnership && !conflicts.some(endsEntryBefore) && dominated()) return [run];
+     if (cuts.length > 1 || (!cuts.length && conflictingOwnership)) throw new Error(`${name}: ambiguous commentary substream boundaries`);
+     return cuts.length ? [run.slice(0, cuts[0]), run.slice(cuts[0])] : [run];
+   });
+@@ -694,6 +736,15 @@ export function includeStreamFragments(items, run, sizes, start) {
+   return [...run, ...itemsOfSize(items.slice(start, end + 1), sizes)];
+ }
+ 
++// A short bold headword (too short to match a source) that sits on one of the previous stream's rows, inside that
++// stream's column edges over the neighbouring rows, and nearer to it than to the main text, belongs to that stream.
++function insidePreviousColumn(fragment, previousRows, mainRows, distance) {
++  if (!previousRows.some((row) => Math.abs(row.baseline - fragment.baseline) < 2)) return false;
++  const column = previousRows.filter((row) => Math.abs(row.baseline - fragment.baseline) < 60);
++  return fragment.left >= Math.min(...column.map((row) => row.left)) - 1 && fragment.right <= Math.max(...column.map((row) => row.right)) + 1
++    && distance(fragment, previousRows, 2) < distance(fragment, mainRows, 2);
++}
++
+ export function redistributeLeadingFragments(items, previous, current, { references = {}, mainRows = [] } = {}) {
+   const first = items.indexOf(current.run[0]);
+   const leading = current.expanded.filter((item) => items.indexOf(item) < first);
+@@ -722,7 +773,8 @@ export function redistributeLeadingFragments(items, previous, current, { referen
+         const currentScore = matchScore(items, references[current.kind]);
+         return currentScore > matchScore(items, references[previous.kind]);
+       })) continue;
+-      if (distance(fragment, mainRows, 2) < 20 && !matchScore(fragment.items, references[previous.kind])) throw new Error("ambiguous leading fragment near main text");
++      if (distance(fragment, mainRows, 2) < 20 && !matchScore(fragment.items, references[previous.kind])
++        && !insidePreviousColumn(fragment, previousRows, mainRows, distance)) throw new Error("ambiguous leading fragment near main text");
+       const moved = new Set(fragment.items);
+       previous.expanded.push(...fragment.items);
+       previousRows.push(fragment);
+diff --git a/src/measure-shas.mjs b/results/review/lab-failures/src/measure-shas.mjs
+index ff39fe3..266f24e 100644
+--- a/src/measure-shas.mjs
++++ b/results/review/lab-failures/src/measure-shas.mjs
+@@ -179,7 +179,8 @@ for (const tractate of selected) {
+   }
+   let texts;
+   try {
+-    const gittin76bRetry = retryCommentary && tractate.slug === "gittin" && selectedAmudim?.length === 1 && selectedAmudim[0] === "76b";
++    // Gittin 76b has no Wikisource Tosafot; its reviewed Sefaria Tosafot is pinned by fingerprint, so every measuring pass uses it.
++    const gittin76bRetry = usePageWikisource && tractate.slug === "gittin" && todo.includes("76b");
+     const works = [...(usePageWikisource && !gittin76bRetry ? ["Rashi"] : ["Rashi", "Tosafot"]), ...(["bava-basra", "pesachim"].includes(tractate.slug) ? ["Rashbam"] : [])];
+     texts = mainOnly ? await loadMainTexts(tractate) : await loadTexts(tractate, { works });
+   } catch (error) {
+@@ -244,7 +245,7 @@ for (const tractate of selected) {
+           return;
+         }
+         const references = { rashi: texts.rashi[index + 2], tosafot: usePageWikisource ? wikiPages[amud].text : texts.tosafot[index + 2], other: texts.rashbam?.[index + 2], otherSource: texts.rashbam ? "Rashbam" : undefined };
+-        if (retryCommentary && tractate.slug === "gittin" && selectedAmudim?.length === 1 && selectedAmudim[0] === "76b" && amud === "76b") {
++        if (usePageWikisource && tractate.slug === "gittin" && amud === "76b") {
+           references.sefariaTosafot = texts.tosafot[index + 2];
+           if (typeof references.sefariaTosafot !== "string") throw new Error("gittin-76b: pinned Sefaria Tosafot is unavailable");
+         }

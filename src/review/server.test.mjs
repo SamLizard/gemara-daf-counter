@@ -20,10 +20,11 @@ test("the review server lists sides, saves and deletes flags, and validates verd
     assert.deepEqual([flag.note, flag.rect, flag.status], ["test", { x: 1, y: 2, width: 3, height: 4 }, "open"]);
     const remaining = await (await post("api/flags", { id: flag.id, tractate: "makkos", amud: "2a", delete: true })).json();
     assert.ok(!remaining.some((entry) => entry.id === flag.id));
-    const verdicts = await (await post("api/verdicts", { tractate: "makkos", amud: "2a", verdict: "after", comment: "c" })).json();
-    assert.equal(verdicts["makkos:2a"].verdict, "after");
-    const cleared = await (await post("api/verdicts", { tractate: "makkos", amud: "2a", verdict: "bogus" })).json();
-    assert.equal(cleared["makkos:2a"], undefined);
+    const verdicts = await (await post("api/verdicts", { tractate: "makkos", amud: "2a", set: "test-set", verdict: "after", comment: "c" })).json();
+    assert.equal(verdicts["test-set"]["makkos:2a"].verdict, "after");
+    assert.equal((await post("api/verdicts", { tractate: "makkos", amud: "2a", verdict: "after" })).status, 400);
+    const cleared = await (await post("api/verdicts", { tractate: "makkos", amud: "2a", set: "test-set", verdict: "bogus" })).json();
+    assert.equal(cleared["test-set"], undefined);
   } finally {
     server.close();
     for (const [position, file] of [flagsFile, verdictsFile].entries()) {

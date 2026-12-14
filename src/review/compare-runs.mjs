@@ -40,10 +40,11 @@ const sameValues = (first, second) => JSON.stringify(first?.fractions) === JSON.
   && first?.status === second?.status && JSON.stringify(first?.unknownCategories) === JSON.stringify(second?.unknownCategories)
   && JSON.stringify(first?.otherCommentary?.fraction ?? null) === JSON.stringify(second?.otherCommentary?.fraction ?? null);
 
-export async function compareRuns({ afterDirectory = join("results", "review", "current", "results") } = {}) {
-  const beforeMetrics = JSON.parse(await readFile(join("data", "shas-metrics.json"), "utf8"));
+// Without beforeDirectory, "before" is the published data (data/shas-metrics.json and results/shas-work).
+export async function compareRuns({ afterDirectory = join("results", "review", "current", "results"), beforeDirectory = null } = {}) {
+  const beforeMetrics = JSON.parse(await readFile(beforeDirectory ? join(beforeDirectory, "shas-metrics.json") : join("data", "shas-metrics.json"), "utf8"));
   const afterMetrics = JSON.parse(await readFile(join(afterDirectory, "shas-metrics.json"), "utf8"));
-  const beforeWork = await readShasData();
+  const beforeWork = await readShasData(beforeDirectory ? { resultsDirectory: beforeDirectory } : undefined);
   const afterWork = await readShasData({ resultsDirectory: afterDirectory });
   const changes = [];
   let compared = 0;
@@ -64,7 +65,7 @@ export async function compareRuns({ afterDirectory = join("results", "review", "
       });
     }
   }
-  return { generatedAt: new Date().toISOString(), afterDirectory, compared, changes };
+  return { generatedAt: new Date().toISOString(), beforeDirectory, afterDirectory, compared, changes };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
