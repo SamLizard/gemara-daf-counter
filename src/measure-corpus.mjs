@@ -347,8 +347,11 @@ function preserveKnownCommentary(entry, page, kinds) {
           || (fragment.kind === "main" && ["direct-main-source-unique-row-and-source-context", "bounded-main-footnote-marker-and-source-context"].includes(fragment.basis)
             && page.groups.main?.some((row) => Math.abs(row.baseline - fragment.frameRow.baseline) < 2
               && row.left <= fragment.frameRow.left + 0.02 && row.right >= fragment.frameRow.right - 0.02)))).map((fragment) => fragment.frameRow) : [];
-      const covered = [...mainFragments, ...["rashi", "tosafot", "other"].flatMap((target) => (page.groups[target] || []).filter((row) =>
-        Math.abs(row.baseline - saved.baseline) < 2 && row.pitch === saved.pitch && (target === kind || page.matches?.some((match) =>
+      // A row of the same kind may now carry its own line spacing (spacedPitches) and absorb a raised marker row set about
+      // 2pt above it (mergeRaisedRows; the markers seen are 1.92-2.04pt up), so it covers such a saved row whatever its pitch.
+      const covered = [...mainFragments, ...["rashi", "tosafot", "other"].flatMap((target) => (page.groups[target] || []).filter((row) => (target === kind
+        ? Math.abs(row.baseline - saved.baseline) < 2.5
+        : Math.abs(row.baseline - saved.baseline) < 2 && row.pitch === saved.pitch) && (target === kind || page.matches?.some((match) =>
           match.kind === target && match.scores?.[target] >= 16
           && ["rashi", "tosafot", "other"].every((other) => other === target || match.scores[target] >= 2 * match.scores[other])
           && match.rows?.some((evidence) => Math.abs(evidence.baseline - row.baseline) < 0.02
@@ -461,14 +464,18 @@ export function splitCommentaryRuns(items, references, name) {
       return matched.size >= 2 && [...matched].reduce((sum, text) => sum + text.length, 0) >= 32;
     });
   };
-  const independentKind = (part) => {
+  // Row texts found in exactly one reference: text both commentaries quote (the Gemara's words) proves nothing.
+  const exclusiveEvidence = (part) => {
     const fragments = groupRows(part).map((row) =>
       [...row.items].sort((first, second) => second.transform[4] - first.transform[4]).map((item) => decodePdfText(item.str)).join(" "));
-    const evidence = Object.fromEntries(kinds.map((kind) => {
+    return Object.fromEntries(kinds.map((kind) => {
       const unique = new Set(fragments.map(normalizeHebrew).filter((text) => text.length >= 8 && references[kind]?.includes(text)
         && !kinds.some((other) => other !== kind && references[other]?.includes(text))));
       return [kind, { count: unique.size, letters: [...unique].reduce((sum, text) => sum + text.length, 0) }];
     }));
+  };
+  const independentKind = (part) => {
+    const evidence = exclusiveEvidence(part);
     const scores = Object.fromEntries(kinds.map((kind) => [kind, matchScore(part, references[kind])]));
     const candidates = kinds.filter((kind) => evidence[kind].count >= 2 && evidence[kind].letters >= 32
       && kinds.every((other) => other === kind || scores[kind] >= 4 * scores[other]));
@@ -485,8 +492,30 @@ export function splitCommentaryRuns(items, references, name) {
     bottom: Math.min(...part.map((item) => item.transform[5])),
     top: Math.max(...part.map((item) => item.transform[5])),
   });
+  // The column a commentary is set in on this side: on an "a" side Rashi is the right column and Tosafot the left; on "b" the reverse.
+  const amudSide = /([ab])$/.exec(name || "")?.[1];
+  const extent = items.length ? bounds(items) : null;
+  const center = extent && extent.right - extent.left > 300 ? (extent.left + extent.right) / 2 : null;
+  const inOwnColumn = (part, kind) => {
+    if (!amudSide || center === null || !["rashi", "tosafot"].includes(kind)) return false;
+    const right = (kind === "rashi") === (amudSide === "a");
+    const box = bounds(part);
+    return right ? box.left >= center : box.right <= center;
+  };
+  // A separated block of the same PDF text run, without independent ownership of its own, continues the run's owner when
+  // it has no exclusive source evidence for another commentary (at most one row found only in another reference) and
+  // either its source matches are dominated by the owner or it is set in the owner's column for this side.
+  const continuesOwner = (part, owner) => {
+    const evidence = exclusiveEvidence(part);
+    if (kinds.some((kind) => kind !== owner && evidence[kind].count > 1)) return false;
+    if (evidence[owner].count >= 2 && kinds.every((kind) => kind === owner || !evidence[kind].count)) return true;
+    try {
+      if (identifyRun(part, references, name).kind === owner) return true;
+    } catch {}
+    return inOwnColumn(part, owner);
+  };
   return splitRuns(items).flatMap((run) => {
-    const cuts = [];
+    const cuts = [], conflicts = [];
     let conflictingOwnership = false;
     for (let index = 1; index < run.length; index++) {
       const first = run.slice(0, index), second = run.slice(index);
@@ -497,16 +526,32 @@ export function splitCommentaryRuns(items, references, name) {
       if (!firstKind || !secondKind) {
         if ((verticalGap > 30 || horizontalGap > 20)
           && ((firstKind && supportedKinds(second).some((kind) => kind !== firstKind))
-            || (secondKind && supportedKinds(first).some((kind) => kind !== secondKind)))) {
+            || (secondKind && supportedKinds(first).some((kind) => kind !== secondKind)))
+          && !(firstKind ? continuesOwner(second, firstKind) : continuesOwner(first, secondKind))) {
           throw new Error(`${name}: ambiguous commentary substream boundaries: separated block lacks independent ownership`);
         }
         continue;
       }
       if (firstKind === secondKind) continue;
       conflictingOwnership = true;
+      conflicts.push(index);
       if (verticalGap <= 30 && horizontalGap <= 20) continue;
       cuts.push(index);
     }
+    // One commentary hands over to another in the same column only after a row that completes an entry with ":".
+    // When the source matches change owner inside contiguous rows and no candidate boundary follows such a row,
+    // the matches disagree because the references are incomplete or shared, not because two streams meet: keep one run.
+    const endsEntryBefore = (index) => {
+      const previous = run[index - 1], next = run[index];
+      if (Math.abs(previous.transform[5] - next.transform[5]) < 0.8) return false;
+      const row = run.filter((item) => Math.abs(item.transform[5] - previous.transform[5]) < 0.8);
+      const last = row.reduce((leftmost, item) => item.transform[4] < leftmost.transform[4] ? item : leftmost);
+      return decodePdfText(last.str).trim().endsWith(":");
+    };
+    const dominated = () => {
+      try { return Boolean(identifyRun(run, references, name)); } catch { return false; }
+    };
+    if (!cuts.length && conflictingOwnership && !conflicts.some(endsEntryBefore) && dominated()) return [run];
     if (cuts.length > 1 || (!cuts.length && conflictingOwnership)) throw new Error(`${name}: ambiguous commentary substream boundaries`);
     return cuts.length ? [run.slice(0, cuts[0]), run.slice(cuts[0])] : [run];
   });
@@ -667,9 +712,131 @@ export function resolveCommentaryCatchwords(items, streams, defaultPitch, refere
   return ownership;
 }
 
-function lines(items, rowPitch, kind, tolerance, { bodyBaseline = false } = {}) {
-  return groupRows(items, tolerance).map(({ baseline: rowBaseline, left, right, items: fragments }) => {
-    const pitch = typeof rowPitch === "function" ? rowPitch(fragments) : rowPitch;
+// The catchword (the next side's first word, set alone under the end of a column) counts as a row of the column it ends.
+// A column bottom is a row with no row of its kind under it within two pitches. The catchword is the nearest text 0.6-1.6
+// pitches under it: one word, set no larger than that row's body, starting within 3 pitches of the column's left edge
+// (where a Hebrew line ends), in the column's left half, with nothing else across the column within half a pitch.
+// A stream ends once, so a kind with two such words gets none. The box is that of any row: the word's glyph extent across
+// and the column's pitch (as the published Menachot/Bekhorot rows), narrowed only where a row of another kind is that close.
+export function findCatchwordRows(items, groups) {
+  const found = [];
+  const allRows = Object.values(groups).flat();
+  const overlaps = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.1
+    && Math.min(a.baseline + a.pitch / 2, b.baseline + b.pitch / 2) - Math.max(a.baseline - a.pitch / 2, b.baseline - b.pitch / 2) > 0.1;
+  const catchwordUnder = (kind, last, rows) => {
+    const pitch = last.pitch;
+    if (!(pitch > 0)) return null;
+    const edge = Math.min(last.left, ...rows.filter((row) => row.baseline > last.baseline && row.baseline - last.baseline <= pitch * 5
+      && row.left < last.right && row.right > last.left).map((row) => row.left));
+    const body = items.filter((item) => Math.abs(item.transform[5] - last.baseline) < 2 && item.transform[4] >= last.left - 0.5
+      && item.transform[4] + item.width <= last.right + 0.5);
+    if (!body.length) return null;
+    const bodyHeight = Math.max(...body.map((item) => item.height));
+    const candidates = items.filter((item) => {
+      const gap = last.baseline - item.transform[5];
+      return gap >= pitch * 0.6 && gap <= pitch * 1.6 && item.transform[4] >= edge - 1 && item.transform[4] + item.width <= last.right + 1;
+    });
+    if (!candidates.length) return null;
+    const band = groupRows(candidates, 1).sort((first, second) => second.baseline - first.baseline)[0];
+    const parts = [...band.items].sort((first, second) => first.transform[4] - second.transform[4]);
+    if (parts.some((part, index) => index && part.transform[4] - parts[index - 1].transform[4] - parts[index - 1].width > pitch * 0.5)) return null;
+    const left = Math.min(...parts.map((part) => part.transform[4])), right = Math.max(...parts.map((part) => part.transform[4] + part.width));
+    const baseline = band.baseline;
+    const raw = parts.map((part) => part.str.trim()).join("");
+    const letters = raw.replace(/["'\u05f3\u05f4]/g, "").length;
+    if (/\s/.test(raw) || /[()[\]\d*$:.,]/.test(raw) || letters < 2 || letters > 10) return null;
+    if (right - left > pitch * 5 || left - edge < -1 || left - edge > pitch * 3 || (left + right) / 2 > (edge + last.right) / 2) return null;
+    if (parts.some((part) => part.height > bodyHeight + 0.05 || part.height < bodyHeight * 0.55)) return null;
+    if (items.some((item) => !parts.includes(item) && Math.abs(item.transform[5] - baseline) < pitch * 0.5
+      && item.transform[4] < last.right + 3 && item.transform[4] + item.width > edge - 3)) return null;
+    const neighbours = allRows.filter((other) => Math.min(right, other.right) - Math.max(left, other.left) > 0.1);
+    if (neighbours.some((other) => Math.abs(other.baseline - baseline) < 1)) return null;
+    const room = Math.min(pitch / 2, ...neighbours.filter((other) => other.kind !== kind).map((other) => other.baseline > baseline
+      ? other.baseline - other.pitch / 2 - baseline : baseline - other.baseline - other.pitch / 2));
+    if (room < pitch * 0.15) return null;
+    const row = lines(parts, room * 2, kind, 2)[0];
+    if (allRows.some((other) => other.kind !== kind && overlaps(row, other))) return null;
+    const decoded = decodePdfText(raw), glyphs = decodeMainGlyphText(raw);
+    return { row, provenance: { kind, row: { baseline: row.baseline, left: row.left, right: row.right, pitch: row.pitch, columnPitch: pitch },
+      itemIndices: parts.map((part) => items.indexOf(part)), text: /^[\u05d0-\u05ea"'\u05f3\u05f4]+$/.test(decoded) ? decoded : glyphs,
+      height: Math.max(...parts.map((part) => part.height)), bodyHeight, gap: last.baseline - baseline,
+      lastRow: { baseline: last.baseline, left: last.left, right: last.right }, edge, basis: "isolated-word-under-column-bottom" } };
+  };
+  for (const kind of ["main", "rashi", "tosafot"]) {
+    const rows = groups[kind] || [];
+    if (rows.length < 3) continue;
+    const bottoms = rows.filter((row) => !rows.some((other) => other !== row && other.baseline < row.baseline - 1
+      && row.baseline - other.baseline < row.pitch * 2 && other.left < row.right && other.right > row.left));
+    const matches = bottoms.map((last) => catchwordUnder(kind, last, rows)).filter(Boolean);
+    if (matches.length === 1) found.push(matches[0]);
+  }
+  return found;
+}
+
+// Raised gloss markers set a little above a body line form their own baseline group; they belong to the body line
+// under or over them (same column, closer than half a line), so they are merged into it instead of counting twice.
+export function mergeRaisedRows(rows, rowPitch) {
+  const letters = (row) => row.items.reduce((sum, item) => sum + item.str.length, 0);
+  const merged = [...rows].sort((first, second) => letters(second) - letters(first));
+  const kept = [];
+  for (const row of merged) {
+    const nominal = rowPitch(row.items);
+    const body = kept.find((other) => Math.abs(other.baseline - row.baseline) < Math.min(nominal, rowPitch(other.items)) * 0.4
+      && Math.min(other.right, row.right) - Math.max(other.left, row.left) > -2);
+    if (!body) { kept.push({ ...row, items: [...row.items] }); continue; }
+    body.left = Math.min(body.left, row.left);
+    body.right = Math.max(body.right, row.right);
+    body.items.push(...row.items);
+  }
+  return kept.sort((first, second) => second.baseline - first.baseline);
+}
+
+// Each row's height follows the spacing of the run of evenly spaced lines it belongs to: the mean of its confirmed gaps to the
+// rows above and below it in the same column. A gap is confirmed when a neighbouring gap in the same column agrees within
+// 0.35pt, so a single wide gap (paragraph break, heading) never stretches a row. Rows within 0.3pt of the nominal pitch, and
+// rows without a confirmed gap, keep the nominal pitch.
+export function spacedPitches(rows, nominals) {
+  const overlap = (first, second) => Math.min(first.right, second.right) - Math.max(first.left, second.left);
+  const below = rows.map((row, index) => {
+    for (let other = index + 1; other < rows.length; other++) {
+      const gap = row.baseline - rows[other].baseline;
+      if (gap > nominals[index] * 1.45) return null;
+      if (overlap(row, rows[other]) > 20 && gap >= nominals[index] * 0.7) return other;
+    }
+    return null;
+  });
+  const above = rows.map(() => null);
+  below.forEach((other, index) => { if (other !== null && above[other] === null) above[other] = index; });
+  const gap = (upper, lower) => rows[upper].baseline - rows[lower].baseline;
+  const down = (index) => below[index] === null ? null : gap(index, below[index]);
+  const up = (index) => above[index] === null ? null : gap(above[index], index);
+  return rows.map((row, index) => {
+    const confirmed = [];
+    const lower = down(index), upper = up(index);
+    if (lower !== null && [upper, down(below[index])].some((other) => other !== null && Math.abs(other - lower) <= 0.35)) confirmed.push(lower);
+    if (upper !== null && [lower, up(above[index])].some((other) => other !== null && Math.abs(other - upper) <= 0.35)) confirmed.push(upper);
+    if (!confirmed.length) return nominals[index];
+    const spacing = confirmed.reduce((sum, value) => sum + value, 0) / confirmed.length;
+    return Math.abs(spacing - nominals[index]) <= 0.3 ? nominals[index] : spacing;
+  });
+}
+
+function lines(items, rowPitch, kind, tolerance, { bodyBaseline = false, spacing = false } = {}) {
+  const pitchOf = (fragments) => typeof rowPitch === "function" ? rowPitch(fragments) : rowPitch;
+  let groups = groupRows(items, tolerance);
+  let pitches = null;
+  if (spacing) {
+    groups = mergeRaisedRows(groups, pitchOf);
+    // Spacing is measured between body baselines (the baseline carrying most letters), not raised markers or headwords.
+    const bodyLine = (row) => {
+      const weights = new Map();
+      for (const item of row.items) weights.set(item.transform[5], (weights.get(item.transform[5]) || 0) + item.str.length);
+      return [...weights].reduce((best, entry) => entry[1] > best[1] ? entry : best)[0];
+    };
+    pitches = spacedPitches(groups.map((row) => ({ ...row, baseline: bodyLine(row) })), groups.map((row) => pitchOf(row.items)));
+  }
+  return groups.map(({ baseline: rowBaseline, left, right, items: fragments }, index) => {
+    const pitch = pitches ? pitches[index] : pitchOf(fragments);
     // Raised, smaller gloss markers can be the row's highest item; profiles may opt into the body text baseline instead.
     const tallest = Math.max(...fragments.map((fragment) => fragment.height));
     const baseline = bodyBaseline ? Math.max(...fragments.filter((fragment) => fragment.height > tallest - 0.05).map((fragment) => fragment.transform[5])) : rowBaseline;
@@ -692,6 +859,15 @@ export function includeStreamFragments(items, run, sizes, start) {
   const end = items.indexOf(run.at(-1));
   if (end < start) throw new Error("Commentary stream is not in PDF text order");
   return [...run, ...itemsOfSize(items.slice(start, end + 1), sizes)];
+}
+
+// A short bold headword (too short to match a source) that sits on one of the previous stream's rows, inside that
+// stream's column edges over the neighbouring rows, and nearer to it than to the main text, belongs to that stream.
+function insidePreviousColumn(fragment, previousRows, mainRows, distance) {
+  if (!previousRows.some((row) => Math.abs(row.baseline - fragment.baseline) < 2)) return false;
+  const column = previousRows.filter((row) => Math.abs(row.baseline - fragment.baseline) < 60);
+  return fragment.left >= Math.min(...column.map((row) => row.left)) - 1 && fragment.right <= Math.max(...column.map((row) => row.right)) + 1
+    && distance(fragment, previousRows, 2) < distance(fragment, mainRows, 2);
 }
 
 export function redistributeLeadingFragments(items, previous, current, { references = {}, mainRows = [] } = {}) {
@@ -722,7 +898,8 @@ export function redistributeLeadingFragments(items, previous, current, { referen
         const currentScore = matchScore(items, references[current.kind]);
         return currentScore > matchScore(items, references[previous.kind]);
       })) continue;
-      if (distance(fragment, mainRows, 2) < 20 && !matchScore(fragment.items, references[previous.kind])) throw new Error("ambiguous leading fragment near main text");
+      if (distance(fragment, mainRows, 2) < 20 && !matchScore(fragment.items, references[previous.kind])
+        && !insidePreviousColumn(fragment, previousRows, mainRows, distance)) throw new Error("ambiguous leading fragment near main text");
       const moved = new Set(fragment.items);
       previous.expanded.push(...fragment.items);
       previousRows.push(fragment);
@@ -1135,6 +1312,19 @@ export async function processPage(definition, index, references, pdfBytes) {
         columnFragments.push(...leftover);
       }
       fragmentOwnership.push(...columnFragments.map(columnOwnership));
+      // A fragment owned by main-column geometry on a main row's baseline (e.g. a marginal-note reference letter "ב[")
+      // that touches the row's start or end is part of that line, so the row spans it.
+      for (const item of columnFragments) {
+        const rows = main.filter((row) => Math.abs(row.baseline - item.transform[5]) < definition.mainPitch / 2);
+        if (rows.length !== 1) continue;
+        const [row] = rows;
+        const gap = Math.max(0, row.left - item.transform[4] - item.width, item.transform[4] - row.right);
+        if (gap > definition.mainPitch / 2) continue;
+        row.left = Math.min(row.left, item.transform[4]);
+        row.right = Math.max(row.right, item.transform[4] + item.width);
+        row.top = Math.max(row.top, item.transform[5] + item.height);
+        row.bottom = Math.min(row.bottom, item.transform[5] - item.height / 4);
+      }
       const catchwords = resolveCommentaryCatchwords(items, streams, definition.commentaryPitch, references);
       for (const fragment of catchwords.filter((candidate) => reviewedMegillahCatchword({ name, sha256: createHash("sha256").update(bytes).digest("hex") }, candidate))) {
         let legacyStart = 0;
@@ -1151,7 +1341,7 @@ export async function processPage(definition, index, references, pdfBytes) {
       fragmentOwnership.push(...catchwords);
       frameRows.push(...catchwords.map((entry) => entry.frameRow));
       for (const stream of streams) {
-        const rows = lines(stream.expanded, layout.rowPitchSizes ? sizedRowPitch(stream, layout.rowPitchSizes) : stream.pitch, stream.kind, 2, { bodyBaseline: Boolean(layout.bodyBaselineRows) });
+        const rows = lines(stream.expanded, layout.rowPitchSizes ? sizedRowPitch(stream, layout.rowPitchSizes) : stream.pitch, stream.kind, 2, { bodyBaseline: Boolean(layout.bodyBaselineRows), spacing: true });
         stream.match.rows = rows.map(({ baseline, left, right }) => ({ baseline, left, right }));
         groups[stream.kind].push(...rows);
       }
@@ -1202,6 +1392,9 @@ export async function processPage(definition, index, references, pdfBytes) {
         sources: Object.fromEntries(["rashi", "tosafot"].map((kind) => [kind, { current: source(references.commentarySources[kind]?.current), next: source(references.commentarySources[kind]?.next) }])),
         tosafotReferenceSha256: review.tosafotReferenceSha256, rows, geometrySha256, ...(review.zeroCategories ? { zeroCategories: review.zeroCategories } : {}) };
     }
+    // Added after the pinned reviews, whose geometry fingerprints predate catchword rows.
+    const catchwordRows = findCatchwordRows(items, groups);
+    for (const { row } of catchwordRows) groups[row.kind].push(row);
     return { name, sha256: createHash("sha256").update(bytes).digest("hex"), view: page.view, groups, matches,
       ...(fragmentOwnership.length ? { fragmentOwnership } : {}), ...(frameRows.length ? { frameRows } : {}),
       ...(reviewedBlock ? { reviewedCommentaryBlocks: [reviewedBlock.provenance] } : {}), ...(reviewedPageProvenance ? { reviewedPage: reviewedPageProvenance } : {}),
@@ -1209,7 +1402,8 @@ export async function processPage(definition, index, references, pdfBytes) {
       ...(gittinProvenance ? { reviewedGittin76b: gittinProvenance } : {}),
       ...(bottomTosafot ? { bottomTosafotBlocks: [bottomTosafot.provenance] } : {}),
       ...(labelledVariant ? { labelledVariant } : {}),
-      ...(excludedHeadings.length ? { excludedMarginHeadings: excludedHeadings.map((heading) => heading.provenance) } : {}) };
+      ...(excludedHeadings.length ? { excludedMarginHeadings: excludedHeadings.map((heading) => heading.provenance) } : {}),
+      ...(catchwordRows.length ? { catchwordRows: catchwordRows.map((entry) => entry.provenance) } : {}) };
   } finally {
     await task.destroy();
   }

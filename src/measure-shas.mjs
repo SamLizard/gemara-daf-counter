@@ -179,7 +179,8 @@ for (const tractate of selected) {
   }
   let texts;
   try {
-    const gittin76bRetry = retryCommentary && tractate.slug === "gittin" && selectedAmudim?.length === 1 && selectedAmudim[0] === "76b";
+    // Gittin 76b has no Wikisource Tosafot; its reviewed Sefaria Tosafot is pinned by fingerprint, so every measuring pass uses it.
+    const gittin76bRetry = usePageWikisource && tractate.slug === "gittin" && todo.includes("76b");
     const works = [...(usePageWikisource && !gittin76bRetry ? ["Rashi"] : ["Rashi", "Tosafot"]), ...(["bava-basra", "pesachim"].includes(tractate.slug) ? ["Rashbam"] : [])];
     texts = mainOnly ? await loadMainTexts(tractate) : await loadTexts(tractate, { works });
   } catch (error) {
@@ -244,7 +245,7 @@ for (const tractate of selected) {
           return;
         }
         const references = { rashi: texts.rashi[index + 2], tosafot: usePageWikisource ? wikiPages[amud].text : texts.tosafot[index + 2], other: texts.rashbam?.[index + 2], otherSource: texts.rashbam ? "Rashbam" : undefined };
-        if (retryCommentary && tractate.slug === "gittin" && selectedAmudim?.length === 1 && selectedAmudim[0] === "76b" && amud === "76b") {
+        if (usePageWikisource && tractate.slug === "gittin" && amud === "76b") {
           references.sefariaTosafot = texts.tosafot[index + 2];
           if (typeof references.sefariaTosafot !== "string") throw new Error("gittin-76b: pinned Sefaria Tosafot is unavailable");
         }

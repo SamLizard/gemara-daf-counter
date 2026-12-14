@@ -24,7 +24,8 @@ export function shasDefinition(tractate, { mainOnly = false } = {}) {
     ? { mainSize: 11.65, mainPitch: 10.67, commentaryPitch: 9.42, commentarySizes: [9.64, 9.84], boldSizes: [8.05, 9.41, 10.74], adjacentBoldSizes: [9.41, 10.74],
       // Pages printed with the Rashi manuscript block (headed "רש"י כת"י") set all Rashi in 8.05/8.28 at a 7.17 pitch.
       labelledVariant: { label: ["\u00c8", "\"", "\u02d9\u00ce \u00c8", "\"", "\u02d8\u00af"], labelSize: 12.53, name: "rashi-manuscript",
-        commentarySizes: [8.05, 9.64], boldSizes: [8.28, 9.41, 10.74], adjacentBoldSizes: [9.41, 10.74], runPitches: [[8.05, 7.17], [9.64, 9.42]] } }
+        // The 9.64 Rashi above the manuscript block keeps its 9.84 bold headwords.
+        commentarySizes: [8.05, 9.64], boldSizes: [8.28, 9.41, 9.84, 10.74], adjacentBoldSizes: [9.41, 10.74], runPitches: [[8.05, 7.17], [9.64, 9.42]] } }
     : tractate.slug === "bechoros"
     // Commentary body size varies per page: 10.92 (bold 10.92/11.88), 9.36 (bold 9.96) and 8.88 (bold 8.40/9.12), the smaller ones
     // with a page-justified pitch; 8.88 also marks inline source references.

@@ -118,9 +118,14 @@ test("staged Keritot run recovers 7a commentary without touching the live checkp
   const output = await mkdtemp(join(tmpdir(), "kereisos-stage-7a-"));
   const report = await stageKereisos({ outputDirectory: output, runId: "test-7a", selected: ["7a"] });
   assert.equal(await fingerprint(), before);
-  assert.deepEqual(report.outcomes["7a"], { state: "resolved", rows: { main: 54, rashi: 76, tosafot: 16 }, bottomTosafotRows: 16, unknownCategories: [], confirmedAbsent: [], tosafotDecision: "present" });
+  // Catchwords count as rows: main gains the catchword "הכי" under its column; every saved main row is unchanged.
+  assert.deepEqual(report.outcomes["7a"], { state: "resolved", rows: { main: 55, rashi: 76, tosafot: 16 }, bottomTosafotRows: 16, unknownCategories: [], confirmedAbsent: [], tosafotDecision: "present" });
   const staged = JSON.parse(await readFile(join(output, "kereisos.json"), "utf8"));
-  assert.deepEqual(staged.pages["7a"].page.groups.main, live.pages["7a"].page.groups.main);
+  const { catchwordRows } = staged.pages["7a"].page;
+  assert.deepEqual(catchwordRows.map((entry) => [entry.kind, entry.text, entry.basis]), [["main", "\u05d4\u05db\u05d9", "isolated-word-under-column-bottom"]]);
+  const isCatchword = (row) => ["baseline", "left", "right", "pitch"].every((key) => row[key] === catchwordRows[0].row[key]);
+  assert.equal(staged.pages["7a"].page.groups.main.filter(isCatchword).length, 1);
+  assert.deepEqual(staged.pages["7a"].page.groups.main.filter((row) => !isCatchword(row)), live.pages["7a"].page.groups.main);
   assert.equal(staged.pages["7a"].page.sha256, live.pages["7a"].page.sha256);
   assert.deepEqual(staged.pages["7a"].previousClassification.page, live.pages["7a"].page);
   assert.deepEqual(staged.pages["7b"], live.pages["7b"]);
