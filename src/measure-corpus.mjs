@@ -1392,9 +1392,9 @@ export async function processPage(definition, index, references, pdfBytes) {
         sources: Object.fromEntries(["rashi", "tosafot"].map((kind) => [kind, { current: source(references.commentarySources[kind]?.current), next: source(references.commentarySources[kind]?.next) }])),
         tosafotReferenceSha256: review.tosafotReferenceSha256, rows, geometrySha256, ...(review.zeroCategories ? { zeroCategories: review.zeroCategories } : {}) };
     }
-    // Added after the pinned reviews, whose geometry fingerprints predate catchword rows.
+    // Catchwords (the next side's first word under a column) are not text of this side: they are only recorded, so a
+    // review can see them, and they are neither measured nor part of the fitted frame.
     const catchwordRows = findCatchwordRows(items, groups);
-    for (const { row } of catchwordRows) groups[row.kind].push(row);
     return { name, sha256: createHash("sha256").update(bytes).digest("hex"), view: page.view, groups, matches,
       ...(fragmentOwnership.length ? { fragmentOwnership } : {}), ...(frameRows.length ? { frameRows } : {}),
       ...(reviewedBlock ? { reviewedCommentaryBlocks: [reviewedBlock.provenance] } : {}), ...(reviewedPageProvenance ? { reviewedPage: reviewedPageProvenance } : {}),
@@ -1912,7 +1912,10 @@ export function calculateFrame(pages, { horizontal = 0, vertical = 0 } = {}) {
     || page.frameGeometry.horizontalOffset !== sideOffsets[page.name.at(-1)])) {
     throw new Error("Shekalim frames require a fingerprint-verified geometry rebuild on every measured side");
   }
-  const all = pages.flatMap((page) => [...Object.values(page.groups).flat(), ...(page.frameRows || [])]
+  // Catchwords cleared from a stream stay in frameRows (for the pinned-review checks) but are not part of the text body.
+  const catchword = (page, row) => page.fragmentOwnership?.some((fragment) => fragment.kind === "catchword" && fragment.frameRow
+    && ["baseline", "left", "right"].every((key) => fragment.frameRow[key] === row[key]));
+  const all = pages.flatMap((page) => [...Object.values(page.groups).flat(), ...(page.frameRows || []).filter((row) => !catchword(page, row))]
     .map((row) => aligned ? { ...row, left: row.left - page.frameGeometry.horizontalOffset, right: row.right - page.frameGeometry.horizontalOffset } : row));
   if (!all.length) throw new Error("No measured lines");
   return {
