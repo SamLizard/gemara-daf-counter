@@ -1,0 +1,100 @@
+diff --git a/src/measure-corpus.mjs b/results/review/lab-hadran/src/measure-corpus.mjs
+index 5c6389e..34111dd 100644
+--- a/src/measure-corpus.mjs
++++ b/results/review/lab-hadran/src/measure-corpus.mjs
+@@ -773,6 +773,77 @@ export function findCatchwordRows(items, groups) {
+   return found;
+ }
+ 
++// A chapter-end line "הדרן עלך ..." (and, at a tractate's end, the "וסליקא ..." line under it) is printed as the last line
++// of the column it ends, sometimes in another stream's type size (Menachot sets Rashi's in the main size, so it was read
++// as main text, at times on the same row as the main line beside it). It belongs to the stream of the nearest row above
++// that spans it: such a line in another stream's row moves to that stream, at the pitch of that row, and a row it shared
++// with other text across a column gap keeps only that text. Lines already in the stream they end, and all other rows,
++// are left as they are.
++export function reassignHadranRows(items, groups) {
++  const kinds = ["main", "rashi", "tosafot", "other"];
++  const rowItems = (row) => items.filter((item) => Math.abs(item.transform[5] - row.baseline) < 2
++    && item.transform[4] >= row.left - 0.5 && item.transform[4] + item.width <= row.right + 0.5);
++  const decodings = (parts) => [decodePdfText, decodeMainGlyphText].map((decode) => normalizeHebrew([...parts]
++    .sort((first, second) => second.transform[4] - first.transform[4]).map((part) => decode(part.str)).join("")));
++  const matches = (parts, pattern) => decodings(parts).some((text) => pattern.test(text));
++  const sameSize = (parts) => parts.length > 0 && parts.every((part) => Math.abs(part.height - parts[0].height) < 0.05);
++  const extent = (parts) => ({ left: Math.min(...parts.map((part) => part.transform[4])), right: Math.max(...parts.map((part) => part.transform[4] + part.width)) });
++  // The row's items in clusters separated by more than a line's pitch (a column gap, not a word space).
++  const clusters = (parts, pitch) => {
++    const sorted = [...parts].sort((first, second) => first.transform[4] - second.transform[4]);
++    const result = [];
++    for (const part of sorted) {
++      const last = result.at(-1);
++      if (last && part.transform[4] - extent(last).right <= pitch) last.push(part);
++      else result.push([part]);
++    }
++    return result;
++  };
++  // The hadran line of a row: the whole row, or one cluster of it set apart from the rest.
++  const lineOf = (row, pattern) => {
++    const parts = rowItems(row);
++    const separate = clusters(parts, row.pitch);
++    if (separate.length === 1) return sameSize(parts) && matches(parts, pattern) ? { parts, rest: [] } : null;
++    const found = separate.filter((cluster) => sameSize(cluster) && matches(cluster, pattern));
++    return found.length === 1 ? { parts: found[0], rest: parts.filter((part) => !found[0].includes(part)) } : null;
++  };
++  const moved = [];
++  for (const kind of kinds) {
++    for (const row of [...(groups[kind] || [])]) {
++      const line = lineOf(row, /^הדרןעלך/);
++      if (!line) continue;
++      const { left, right } = extent(line.parts);
++      // A "וסליקא ..." line directly under it, in the same type and span, ends the same column.
++      const block = [{ row, ...line }];
++      const next = (groups[kind] || []).filter((other) => other !== row && row.baseline - other.baseline > 0 && row.baseline - other.baseline < row.pitch * 1.8
++        && Math.min(other.right, right) - Math.max(other.left, left) > 0);
++      for (const candidate of next) {
++        const following = lineOf(candidate, /^ו?ס?ליקא/);
++        if (following && Math.abs(following.parts[0].height - line.parts[0].height) < 0.05
++          && extent(following.parts).left >= left - row.pitch && extent(following.parts).right <= right + row.pitch) { block.push({ row: candidate, ...following }); break; }
++      }
++      const above = kinds.flatMap((other) => (groups[other] || []).map((candidate) => ({ kind: other, row: candidate })))
++        .filter(({ row: candidate }) => !block.some((entry) => entry.row === candidate) && candidate.baseline - row.baseline > 2
++          && candidate.baseline - row.baseline <= candidate.pitch * 3
++          && Math.min(candidate.right, right) - Math.max(candidate.left, left) > (right - left) * 0.5)
++        .sort((first, second) => first.row.baseline - second.row.baseline)[0];
++      if (!above || above.kind === kind) continue;
++      for (const entry of block) {
++        const position = groups[kind].indexOf(entry.row);
++        if (entry.rest.length) groups[kind].splice(position, 1, lines(entry.rest, entry.row.pitch, kind, 2)[0]);
++        else groups[kind].splice(position, 1);
++        const [replacement] = lines(entry.parts, above.row.pitch, above.kind, 2);
++        groups[above.kind].push(replacement);
++        moved.push({ from: kind, to: above.kind, basis: "hadran-line-under-column-it-ends", text: decodings(entry.parts).find((text) => /^(?:הדרן|ו?ס?ליקא)/.test(text)),
++          itemIndices: entry.parts.map((part) => items.indexOf(part)), row: { baseline: replacement.baseline, left: replacement.left, right: replacement.right, pitch: replacement.pitch },
++          previousRow: { baseline: entry.row.baseline, left: entry.row.left, right: entry.row.right, pitch: entry.row.pitch }, splitFromRow: entry.rest.length > 0,
++          columnRow: { baseline: above.row.baseline, left: above.row.left, right: above.row.right } });
++      }
++    }
++  }
++  return moved;
++}
++
+ // Raised gloss markers set a little above a body line form their own baseline group; they belong to the body line
+ // under or over them (same column, closer than half a line), so they are merged into it instead of counting twice.
+ export function mergeRaisedRows(rows, rowPitch) {
+@@ -1394,6 +1465,7 @@ export async function processPage(definition, index, references, pdfBytes) {
+     }
+     // Catchwords (the next side's first word under a column) are not text of this side: they are only recorded, so a
+     // review can see them, and they are neither measured nor part of the fitted frame.
++    const hadranRows = reassignHadranRows(items, groups);
+     const catchwordRows = findCatchwordRows(items, groups);
+     return { name, sha256: createHash("sha256").update(bytes).digest("hex"), view: page.view, groups, matches,
+       ...(fragmentOwnership.length ? { fragmentOwnership } : {}), ...(frameRows.length ? { frameRows } : {}),
+@@ -1403,7 +1475,8 @@ export async function processPage(definition, index, references, pdfBytes) {
+       ...(bottomTosafot ? { bottomTosafotBlocks: [bottomTosafot.provenance] } : {}),
+       ...(labelledVariant ? { labelledVariant } : {}),
+       ...(excludedHeadings.length ? { excludedMarginHeadings: excludedHeadings.map((heading) => heading.provenance) } : {}),
+-      ...(catchwordRows.length ? { catchwordRows: catchwordRows.map((entry) => entry.provenance) } : {}) };
++      ...(catchwordRows.length ? { catchwordRows: catchwordRows.map((entry) => entry.provenance) } : {}),
++      ...(hadranRows.length ? { hadranRows } : {}) };
+   } finally {
+     await task.destroy();
+   }
