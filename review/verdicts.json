@@ -158,5 +158,114 @@
    "comment": "",
    "at": "2026-12-14T15:02:15.196Z"
   }
+ },
+ "new-data-vs-published": {
+  "megillah:22b": {
+   "verdict": "after",
+   "comment": "the after is better but is not perfect. There are still first word + start of sentence in tossefot that are not detected. There are still small letters in gemara start of line that are not detected, and the last word of tossefot is detected while you told that we remove the detection of it...",
+   "at": "2026-12-15T13:08:26.190Z"
+  },
+  "bechoros:8a": {
+   "verdict": "after",
+   "comment": "same as last page, better but not perfect.",
+   "at": "2026-12-15T13:09:08.075Z"
+  },
+  "arachin:14b": {
+   "verdict": "after",
+   "comment": "better but not perfect",
+   "at": "2026-12-15T13:09:40.219Z"
+  },
+  "eruvin:37a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:09:54.402Z"
+  },
+  "yoma:14b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:10:01.553Z"
+  },
+  "taanis:29b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:10:07.792Z"
+  },
+  "nazir:50a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:10:13.997Z"
+  },
+  "sukkah:52a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:10:20.792Z"
+  },
+  "berachos:27a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:10:27.383Z"
+  },
+  "menachos:11a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:10:43.062Z"
+  },
+  "bava-basra:160b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:10:52.696Z"
+  },
+  "avodah-zarah:70b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:10:57.272Z"
+  }
+ },
+ "fix-hadran": {
+  "menachos:38a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:12:01.916Z"
+  },
+  "menachos:104b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:12:08.389Z"
+  },
+  "menachos:13a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:12:15.440Z"
+  },
+  "menachos:63b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:12:20.212Z"
+  },
+  "menachos:52b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:12:24.591Z"
+  },
+  "menachos:110a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:12:30.330Z"
+  },
+  "menachos:100b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:12:35.583Z"
+  },
+  "menachos:72b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:12:41.718Z"
+  },
+  "menachos:17a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-15T13:12:47.089Z"
+  }
  }
 }
