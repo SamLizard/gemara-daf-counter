@@ -1,0 +1,116 @@
+diff --git a/src/measure-corpus.mjs b/results/review/lab-refletter2/src/measure-corpus.mjs
+index 34111dd..456b84d 100644
+--- a/src/measure-corpus.mjs
++++ b/results/review/lab-refletter2/src/measure-corpus.mjs
+@@ -1077,7 +1077,9 @@ export async function processMainPage(definition, index, reference, pdfBytes) {
+     const mainItems = itemsOfSize(items, [definition.mainSize]);
+     const evidence = matchMainGlyphs(mainItems, reference, { unknownGlyphs: sharedSide });
+     if (evidence.fragments < 2 || evidence.letters < 30) throw new Error(`${name}: insufficient main-text match`);
+-    return { name, sha256: createHash("sha256").update(pdfBytes).digest("hex"), view: page.view, groups: { main: lines(mainItems, definition.mainPitch, "main"), rashi: [], tosafot: [] },
++    const groups = { main: lines(mainItems, definition.mainPitch, "main"), rashi: [], tosafot: [] };
++    includeReferenceMarks(items, groups, definition);
++    return { name, sha256: createHash("sha256").update(pdfBytes).digest("hex"), view: page.view, groups,
+       ...mainOnlyFrameGeometry(items, definition, side), matches: [], mainMatch: evidence };
+   } finally {
+     await task.destroy();
+@@ -1256,6 +1258,72 @@ export function classifyHorayotTosafot(amud, page, reference) {
+   };
+ }
+ 
++// Reference marks printed inside a main line at its start or end (the letters and numerals pointing to the margin notes,
++// e.g. "(א", "[ב", "ג]", a Torah Or numeral) are part of that line, so the main row is widened to span them. A mark is a
++// cluster of touching items smaller than 3/4 of the main size with at most three characters besides brackets, on the row's
++// baseline band, outside the row by at most half a main pitch (the margin columns start about 8pt from the main column).
++// It is skipped when a commentary row on that band is as near, when commentary or margin text continues right after it,
++// or when the widened row would overlap a commentary row or another main segment of its line. No row is created from a mark.
++export function includeReferenceMarks(items, groups, { mainSize, mainPitch }) {
++  const small = items.filter((item) => item.height < mainSize * 0.75)
++    .map((item) => ({ item, left: item.transform[4], right: item.transform[4] + item.width, baseline: item.transform[5] }))
++    .sort((a, b) => a.baseline - b.baseline || a.left - b.left);
++  const clusters = [];
++  for (const part of small) {
++    const last = clusters.at(-1);
++    if (last && Math.abs(last.baseline - part.baseline) < 1 && part.left - last.right < 1 && part.left > last.left) {
++      last.parts.push(part);
++      last.right = Math.max(last.right, part.right);
++    } else clusters.push({ ...part, parts: [part] });
++  }
++  const others = ["rashi", "tosafot", "other"].flatMap((kind) => groups[kind] || []);
++  const band = (row, baseline) => Math.abs(row.baseline - baseline) < mainPitch / 2;
++  const distance = (row, cluster) => Math.max(row.left - cluster.right, cluster.left - row.right);
++  const widened = [];
++  for (const cluster of clusters) {
++    const characters = [...cluster.parts.map((part) => decodePdfText(part.item.str)).join("").replace(/[()[\]\s]/g, "")];
++    cluster.mark = characters.length > 0 && characters.length <= 3 && cluster.right - cluster.left <= mainPitch;
++  }
++  const texts = clusters.filter((cluster) => !cluster.mark);
++  // Marks set side by side ("(א) [יא") join the row one after the other, so passes repeat until no row widens.
++  const pending = new Set(clusters.filter((cluster) => cluster.mark));
++  for (let changed = true; changed;) {
++    changed = false;
++    for (const cluster of pending) {
++      if (includeMark(cluster)) { pending.delete(cluster); changed = true; }
++    }
++  }
++  return widened;
++  function includeMark(cluster) {
++    const rows = groups.main.filter((row) => band(row, cluster.baseline)).sort((a, b) => distance(a, cluster) - distance(b, cluster));
++    if (!rows.length) return false;
++    const [row] = rows;
++    const gap = distance(row, cluster);
++    if (cluster.left >= row.left - 0.1 && cluster.right <= row.right + 0.1) return true;
++    if (gap > mainPitch / 2) return false;
++    if (others.some((other) => band(other, cluster.baseline) && distance(other, cluster) <= gap)) return false;
++    const start = cluster.left > row.right - 0.1;
++    // Commentary or margin text set right after the mark means it opens that text, not the main line.
++    if (texts.some((text) => band(row, text.baseline)
++      && (start ? text.left >= cluster.right - 0.1 && text.left - cluster.right < 2 : text.right <= cluster.left + 0.1 && cluster.left - text.right < 2))) return false;
++    const left = Math.min(row.left, cluster.left), right = Math.max(row.right, cluster.right);
++    // Main rows of neighbouring lines touch by design (their pitch bands overlap slightly); only another main segment on
++    // the same line, or any commentary row, may not be overlapped.
++    const clash = [...groups.main.filter((other) => other !== row && band(other, row.baseline)), ...others].some((other) =>
++      Math.min(right, other.right) - Math.max(left, other.left) > 0.1
++      && Math.min(row.baseline + row.pitch / 2, other.baseline + other.pitch / 2) - Math.max(row.baseline - row.pitch / 2, other.baseline - other.pitch / 2) > 0.1);
++    if (clash) return false;
++    widened.push({ baseline: row.baseline, from: [row.left, row.right], text: cluster.parts.map((part) => decodePdfText(part.item.str)).join("") });
++    row.left = left;
++    row.right = right;
++    if (Number.isFinite(row.top)) for (const part of cluster.parts) {
++      row.top = Math.max(row.top, part.baseline + part.item.height);
++      row.bottom = Math.min(row.bottom, part.baseline - part.item.height / 4);
++    }
++    return true;
++  }
++}
++
+ export async function processPage(definition, index, references, pdfBytes) {
+   const daf = Math.floor(index / 2) + 2;
+   const side = index % 2 ? "b" : "a";
+@@ -1465,6 +1533,8 @@ export async function processPage(definition, index, references, pdfBytes) {
+     }
+     // Catchwords (the next side's first word under a column) are not text of this side: they are only recorded, so a
+     // review can see them, and they are neither measured nor part of the fitted frame.
++    // After the pinned reviews above: they fix the classification, which widening a main row by its marks does not change.
++    includeReferenceMarks(items, groups, definition);
+     const hadranRows = reassignHadranRows(items, groups);
+     const catchwordRows = findCatchwordRows(items, groups);
+     return { name, sha256: createHash("sha256").update(bytes).digest("hex"), view: page.view, groups, matches,
+@@ -1919,7 +1989,9 @@ export async function processNedarimPage(definition, index, references, pdfBytes
+     if (mainMatch.fragments < 2 || mainMatch.letters < 30) throw new Error(`${name}: insufficient main-text match`);
+     const main = lines(mainItems, definition.mainPitch, "main");
+     if (mainOnly) {
+-      return { name, sha256: createHash("sha256").update(pdfBytes).digest("hex"), view: page.view, mainMatch, groups: { main, rashi: [], tosafot: [], other: [] } };
++      const groups = { main, rashi: [], tosafot: [], other: [] };
++      includeReferenceMarks(items, groups, definition);
++      return { name, sha256: createHash("sha256").update(pdfBytes).digest("hex"), view: page.view, mainMatch, groups };
+     }
+     const inWindow = (item) => item.transform[4] >= layout.window.left && item.transform[4] + item.width <= layout.window.right;
+     const pitch = definition.commentaryPitch;
+@@ -1957,6 +2029,7 @@ export async function processNedarimPage(definition, index, references, pdfBytes
+         scores: { rashi: total("rashi"), tosafot: null, other: total("ran") },
+         rows: rows.map(({ baseline, left, right }) => ({ baseline, left, right })) });
+     }
++    includeReferenceMarks(items, groups, definition);
+     const result = { name, sha256: createHash("sha256").update(pdfBytes).digest("hex"), view: page.view, groups, matches, mainMatch,
+       commentaryAttribution: { version: nedarimAttributionVersion, layout: "nedarim-attributed-rashi-ran", tosafot: null,
+         source: references.source || null, revision: references.revision || null, sourceSha256: references.sha256 || null,

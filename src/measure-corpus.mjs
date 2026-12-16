@@ -773,6 +773,76 @@ export function findCatchwordRows(items, groups) {
   return found;
 }
 
+// A catchword that a stream took in (same type as the text, so it became a row) is taken out of the measured rows by its
+// geometry, which does not depend on the sources: a row is a catchword when it is the bottom of its column (no row of its
+// kind under it within 2.5 pitches), made of one word (contiguous glyphs, Hebrew letters and gershayim only, no ":" or
+// other punctuation, 2-10 letters, or 1 letter with a geresh), set at 0.55-1.25 times the height of the line above and
+// alone on its line among text of its size, 0.7-1.45 pitches under exactly one row of its kind that is at least 5 pitches
+// and 3 times wider, and starting 0.8-2 pitches from the column's left edge (where a Hebrew line ends; the catchword is
+// set ~1.35 pitches in), in the column's left half. A real short
+// last line is right-aligned or centred and ends with ":", so it is never at that place. Removed rows are returned for
+// catchwordRows; whether the next side's source starts with the word is recorded, not required.
+export function removeCatchwordRows(items, groups, references = {}) {
+  const removed = [];
+  for (const kind of ["main", "rashi", "tosafot"]) {
+    const rows = groups[kind] || [];
+    if (rows.length < 3) continue;
+    const found = [];
+    for (const row of rows) {
+      const pitch = row.pitch, width = row.right - row.left;
+      if (!(pitch > 0) || width > pitch * 4) continue;
+      const across = (other) => other.left < row.right + 1 && other.right > row.left - 1;
+      if (rows.some((other) => other !== row && other.baseline < row.baseline - 1 && row.baseline - other.baseline < pitch * 2.5 && across(other))) continue;
+      // The column: rows of its kind up to 6 pitches above that span the word. The line just above may be a short last
+      // line of a paragraph that ends before the word's x, so it is taken from the whole column width.
+      const column = rows.filter((other) => other.baseline > row.baseline && other.baseline - row.baseline <= pitch * 6
+        && other.left <= row.left + 1 && other.right >= row.right - 1);
+      if (!column.length) continue;
+      const edge = Math.min(...column.map((other) => other.left)), columnRight = Math.max(...column.map((other) => other.right));
+      const above = rows.filter((other) => other !== row && other.baseline - row.baseline >= pitch * 0.7 && other.baseline - row.baseline <= pitch * 1.45
+        && other.left < columnRight && other.right > edge);
+      if (above.length !== 1) continue;
+      const [last] = above;
+      if (last.right - last.left < Math.max(pitch * 5, width * 3)) continue;
+      const indent = row.left - edge;
+      if (indent < pitch * 0.8 || indent > pitch * 2 || (row.left + row.right) / 2 > (edge + columnRight) / 2) continue;
+      const parts = items.filter((item) => Math.abs(item.transform[5] - row.baseline) < 2 && item.transform[4] >= row.left - 0.5
+        && item.transform[4] + item.width <= row.right + 0.5).sort((first, second) => first.transform[4] - second.transform[4]);
+      if (!parts.length || parts.some((part, index) => index && part.transform[4] - parts[index - 1].transform[4] - parts[index - 1].width > pitch * 0.3)) continue;
+      // Nothing else of that type size on that line across the column (smaller notes of other streams may share it).
+      const wordHeight = Math.min(...parts.map((part) => part.height));
+      if (items.some((item) => !parts.includes(item) && item.height >= wordHeight * 0.8 && Math.abs(item.transform[5] - row.baseline) < pitch * 0.5
+        && item.transform[4] < columnRight + 3 && item.transform[4] + item.width > edge - 3)) continue;
+      const raw = parts.map((part) => part.str.trim()).join("");
+      const decoded = decodePdfText(raw).trim(), glyphs = decodeMainGlyphText(raw).trim();
+      // Main glyphs the decoder does not know are "|" (one letter each).
+      const word = (candidate, letter) => new RegExp(`^${letter}+(?:["'\u05f3\u05f4]${letter}+)*["'\u05f3\u05f4]?$`).test(candidate);
+      const text = word(decoded, "[\u05d0-\u05ea]") ? decoded : word(glyphs, kind === "main" ? "[\u05d0-\u05ea|]" : "[\u05d0-\u05ea]") ? glyphs : null;
+      if (!text || /\s/.test(raw)) continue;
+      const letters = text.replace(/["'\u05f3\u05f4]/g, "").length;
+      if (letters > 10 || (letters < 2 && !/['\u05f3]$/.test(text))) continue;
+      const body = items.filter((item) => Math.abs(item.transform[5] - last.baseline) < 2 && item.transform[4] >= last.left - 0.5 && item.transform[4] + item.width <= last.right + 0.5);
+      const bodyHeight = Math.max(0, ...body.map((item) => item.height));
+      // Some catchwords are set a size larger than the line above (e.g. a small Tosafot section ended by a word in Rashi's type).
+      if (!(bodyHeight > 0) || parts.some((part) => part.height > bodyHeight * 1.25 || part.height < bodyHeight * 0.55)) continue;
+      const opening = normalizeHebrew(text.replaceAll("|", ""));
+      const next = kind === "main" ? references.nextMain : references.commentarySources?.[kind]?.next?.text;
+      found.push({ row, provenance: { kind, row: { baseline: row.baseline, left: row.left, right: row.right, pitch: row.pitch, columnPitch: pitch },
+        itemIndices: parts.map((part) => items.indexOf(part)), text, height: Math.max(...parts.map((part) => part.height)), bodyHeight,
+        gap: last.baseline - row.baseline, lastRow: { baseline: last.baseline, left: last.left, right: last.right }, edge,
+        nextSourceStarts: typeof next === "string" && next && !text.includes("|") ? normalizeHebrew(next).startsWith(opening) : null,
+        basis: "measured-lone-word-row-under-column-bottom" } });
+    }
+    // A stream ends once per column; two lone words of a kind in the same column are left measured.
+    for (const entry of found) {
+      if (found.some((other) => other !== entry && other.row.left < entry.row.right + 30 && other.row.right > entry.row.left - 30)) continue;
+      groups[kind].splice(groups[kind].indexOf(entry.row), 1);
+      removed.push(entry);
+    }
+  }
+  return removed;
+}
+
 // A chapter-end line "הדרן עלך ..." (and, at a tractate's end, the "וסליקא ..." line under it) is printed as the last line
 // of the column it ends, sometimes in another stream's type size (Menachot sets Rashi's in the main size, so it was read
 // as main text, at times on the same row as the main line beside it). It belongs to the stream of the nearest row above
@@ -941,6 +1011,135 @@ function insidePreviousColumn(fragment, previousRows, mainRows, distance) {
     && distance(fragment, previousRows, 2) < distance(fragment, mainRows, 2);
 }
 
+// The commentary body size of a stream: the size carrying most of its run's text.
+export function streamBodySize(stream) {
+  const weights = new Map();
+  for (const item of stream.run) weights.set(item.height, (weights.get(item.height) || 0) + item.str.length);
+  return [...weights].reduce((best, entry) => entry[1] > best[1] ? entry : best, [0, -1])[0];
+}
+
+// Horizontal gap between a row and a glyph on its baseline band, not counting gloss markers (glyphs under 0.92 times the
+// body size) printed between them: a "[ב]" between a headword and the quoted words is part of the line.
+export function headwordGap(items, row, item, body) {
+  const x = item.transform[4], end = x + item.width;
+  const [from, to] = x > row.right ? [row.right, x] : end < row.left ? [end, row.left] : [0, 0];
+  if (to <= from) return 0;
+  const markers = items.filter((other) => other !== item && other.height < body * 0.92 && Math.abs(other.transform[5] - item.transform[5]) < 3
+    && other.transform[4] >= from - 0.5 && other.transform[4] + other.width <= to + 0.5);
+  return Math.max(0, to - from - markers.reduce((sum, other) => sum + other.width, 0));
+}
+
+// A commentary entry opens with its dibbur hamatchil: a large headword and often the quoted words after it, in fonts and
+// sizes other than the body (Megillah 15.60/11.34 beside a 10.14 body, Arakhin 13.92/10.20 beside 10.92/10.68). Those left
+// in no stream join the commentary line they are printed on: a glyph of 0.92-1.8 times the stream's body size, not a
+// numbered reference, lone letter or short bracketed marker, on a stream row's baseline band (2.5pt) within 1.5 pitches
+// of its start or end (a skipped gloss marker may sit between),
+// or, when the whole printed line is opening words, on a line of its own with rows of the stream above and below it
+// (within 2.5 pitches, over it; the column's first line needs only the row below and 15 letters of text). A line of its
+// own needs a glyph of at most 1.15 times the body size, so chapter-end and label lines set only in heading sizes stay
+// out. The widened or new row must stay inside the stream's column (its rows' edges within 60pt) and clear every row
+// of the main text, frame and other streams. Items fixed by other rules (catchwords included) are never taken, nor items
+// set in the PDF text order inside the main text. Column edges and baselines are those of the stream's measured rows.
+export function joinHeadwordFragments(items, streams, { claimed, blockers, pitch, measured, mainItems = [] }) {
+  // The PDF sets an opening word just before the text it opens: a glyph whose next owned item in the PDF text order is
+  // main text is the main text's own opening word ("גמ'", "מתני'", Me'ilah 10b "ולד"), never commentary.
+  const owners = new Map([...mainItems.map((item) => [item, "main"]), ...streams.flatMap((stream, index) => stream.expanded.map((item) => [item, index]))]);
+  const nearestOwner = (index, step) => {
+    for (let at = index + step; at >= 0 && at < items.length; at += step) if (owners.has(items[at])) return owners.get(items[at]);
+    return null;
+  };
+  const position = new Map(items.map((item, index) => [item, index]));
+  const inMainOrder = (item) => { const index = position.get(item); return nearestOwner(index, 1) === "main"; };
+  const letters = (list) => list.reduce((sum, item) => sum + item.str.length, 0);
+  const hebrewLetters = (list) => list.reduce((sum, item) => sum + decodePdfText(item.str).replace(/[^\u05d0-\u05ea]/g, "").length, 0);
+  const state = streams.map((stream, index) => ({ stream, body: streamBodySize(stream),
+    rows: (measured?.[index] ?? groupRows(stream.expanded, 2)).map(({ baseline, left, right }) => ({ baseline, left, right })), added: [] }));
+  const clears = (own, baseline, left, right) => [...blockers, ...state.filter((other) => other !== own).flatMap((other) => other.rows.map((row) => ({ ...row, pitch })))]
+    .every((row) => Math.min(row.right, right) - Math.max(row.left, left) <= 0.1
+      || Math.min(row.baseline + row.pitch / 2, baseline + pitch / 2) - Math.max(row.baseline - row.pitch / 2, baseline - pitch / 2) <= 0.1);
+  // A lone letter is a gloss reference marker (its brackets are separate items), not a word.
+  // Bracketed words in the text's own size are part of the line (a quoted variant); short bracketed letters are markers.
+  let pending = items.filter((item) => !claimed.has(item) && !/[0-9]/.test(decodePdfText(item.str)) && letters([item]) > 0 && hebrewLetters([item]) !== 1
+    && !(/[()[\]]/.test(decodePdfText(item.str)) && hebrewLetters([item]) < 3)
+    && !(hebrewLetters([item]) === 0 && /^[^'"\u05f3\u05f4:.,;]$/.test(item.str.trim())));
+  for (let changed = true; changed;) {
+    changed = false;
+    for (const item of pending) {
+      const x = item.transform[4], y = item.transform[5], end = x + item.width;
+      const placements = inMainOrder(item) ? [] : state.flatMap((own) => {
+        if (!(item.height >= own.body * 0.92 && item.height <= own.body * 1.8)) return [];
+        const column = own.rows.filter((row) => Math.abs(row.baseline - y) < 60);
+        if (column.length < 3) return [];
+        const columnLeft = Math.min(...column.map((row) => row.left)), columnRight = Math.max(...column.map((row) => row.right));
+        if (x < columnLeft - 1 || end > columnRight + 1) return [];
+        const band = own.rows.filter((row) => Math.abs(row.baseline - y) < 2.5);
+        if (band.length) {
+          const row = band.map((candidate) => ({ candidate, gap: headwordGap(items, candidate, item, own.body) })).sort((a, b) => a.gap - b.gap)[0];
+          // Glyphs already inside the row's box change nothing; they stay as they are.
+          if (row.gap > pitch * 1.5 || (x >= row.candidate.left - 0.5 && end <= row.candidate.right + 0.5)) return [];
+          const left = Math.min(row.candidate.left, x), right = Math.max(row.candidate.right, end);
+          return clears(own, row.candidate.baseline, left, right) ? [{ own, row: row.candidate, left, right }] : [];
+        }
+        // A line set only in heading sizes (a chapter-end "הדרן עלך" line, a block label) is not opening words.
+        const line = pending.filter((other) => Math.abs(other.transform[5] - y) < 2.5 && other.transform[4] >= columnLeft - 1 && other.transform[4] + other.width <= columnRight + 1);
+        if (!line.some((other) => other.height <= own.body * 1.15)) return [];
+        const over = (row) => Math.min(row.right, end) - Math.max(row.left, x) > 0;
+        const above = column.some((row) => row.baseline - y > pitch * 0.5 && row.baseline - y < pitch * 2.5 && over(row));
+        const below = column.some((row) => y - row.baseline > pitch * 0.5 && y - row.baseline < pitch * 2.5 && over(row));
+        // A column's first line may be all opening words: it needs a full line's text (15 letters) beside it in the column.
+        const firstLine = !above && below && !column.some((row) => row.baseline > y + 2.5 && over(row))
+          && hebrewLetters(line) >= 15;
+        return (above || firstLine) && below && clears(own, y, x, end) ? [{ own, row: null, left: x, right: end }] : [];
+      });
+      if (placements.length !== 1) continue;
+      const [{ own, row, left, right }] = placements;
+      if (row) Object.assign(row, { left, right });
+      else own.rows.push({ baseline: y, left, right });
+      own.added.push(item);
+      changed = true;
+    }
+    pending = pending.filter((item) => !state.some((own) => own.added.includes(item)));
+  }
+  return state.map((own) => own.added);
+}
+
+// Applies joined opening words to a stream's measured rows: a word on a row's baseline band within 1.5 pitches of it widens
+// that row (left/right, and top/bottom to cover the glyph); the rest form rows of their own, each at the pitch of the
+// nearest row and on the baseline of its smallest glyphs (the quoted words, not the raised headword). Returns the new rows.
+export function headwordRows(headwords, rows, nominalPitch, kind, gapOf = (row, item) => Math.max(0, row.left - item.transform[4] - item.width, item.transform[4] - row.right)) {
+  const widen = (row, item) => {
+    row.left = Math.min(row.left, item.transform[4]);
+    row.right = Math.max(row.right, item.transform[4] + item.width);
+    row.top = Math.max(row.top, item.transform[5] + item.height);
+    row.bottom = Math.min(row.bottom, item.transform[5] - item.height / 4);
+    if (item.height > row.pitch * 1.4) row.tallFragments = [...(row.tallFragments || []), { left: item.transform[4], right: item.transform[4] + item.width,
+      top: item.transform[5] + item.height * 0.65, bottom: item.transform[5] - item.height / 4 }];
+  };
+  const touching = (row, item) => Math.abs(row.baseline - item.transform[5]) < 2.5
+    && gapOf(row, item) <= nominalPitch * 1.5;
+  let pending = [...headwords];
+  for (let changed = true; changed;) {
+    changed = false;
+    for (const item of [...pending]) {
+      const row = rows.find((candidate) => touching(candidate, item));
+      if (!row) continue;
+      widen(row, item);
+      pending = pending.filter((other) => other !== item);
+      changed = true;
+    }
+  }
+  const fresh = groupRows(pending, 2).sort((first, second) => second.baseline - first.baseline).map((group) => {
+    const smallest = Math.min(...group.items.map((item) => item.height));
+    const baseline = Math.min(...group.items.filter((item) => item.height < smallest + 0.05).map((item) => item.transform[5]));
+    const nearest = [...rows].sort((first, second) => Math.abs(first.baseline - baseline) - Math.abs(second.baseline - baseline))[0];
+    const pitch = nearest?.pitch ?? nominalPitch;
+    const row = { baseline, left: group.left, right: group.right, pitch, kind, top: baseline + pitch / 2, bottom: baseline - pitch / 2, tallFragments: [] };
+    for (const item of group.items) widen(row, item);
+    return row;
+  });
+  return fresh;
+}
+
 export function redistributeLeadingFragments(items, previous, current, { references = {}, mainRows = [] } = {}) {
   const first = items.indexOf(current.run[0]);
   const leading = current.expanded.filter((item) => items.indexOf(item) < first);
@@ -1077,7 +1276,9 @@ export async function processMainPage(definition, index, reference, pdfBytes) {
     const mainItems = itemsOfSize(items, [definition.mainSize]);
     const evidence = matchMainGlyphs(mainItems, reference, { unknownGlyphs: sharedSide });
     if (evidence.fragments < 2 || evidence.letters < 30) throw new Error(`${name}: insufficient main-text match`);
-    return { name, sha256: createHash("sha256").update(pdfBytes).digest("hex"), view: page.view, groups: { main: lines(mainItems, definition.mainPitch, "main"), rashi: [], tosafot: [] },
+    const groups = { main: lines(mainItems, definition.mainPitch, "main"), rashi: [], tosafot: [] };
+    includeReferenceMarks(items, groups, definition);
+    return { name, sha256: createHash("sha256").update(pdfBytes).digest("hex"), view: page.view, groups,
       ...mainOnlyFrameGeometry(items, definition, side), matches: [], mainMatch: evidence };
   } finally {
     await task.destroy();
@@ -1256,6 +1457,72 @@ export function classifyHorayotTosafot(amud, page, reference) {
   };
 }
 
+// Reference marks printed inside a main line at its start or end (the letters and numerals pointing to the margin notes,
+// e.g. "(א", "[ב", "ג]", a Torah Or numeral) are part of that line, so the main row is widened to span them. A mark is a
+// cluster of touching items smaller than 3/4 of the main size with at most three characters besides brackets, on the row's
+// baseline band, outside the row by at most half a main pitch (the margin columns start about 8pt from the main column).
+// It is skipped when a commentary row on that band is as near, when commentary or margin text continues right after it,
+// or when the widened row would overlap a commentary row or another main segment of its line. No row is created from a mark.
+export function includeReferenceMarks(items, groups, { mainSize, mainPitch }) {
+  const small = items.filter((item) => item.height < mainSize * 0.75)
+    .map((item) => ({ item, left: item.transform[4], right: item.transform[4] + item.width, baseline: item.transform[5] }))
+    .sort((a, b) => a.baseline - b.baseline || a.left - b.left);
+  const clusters = [];
+  for (const part of small) {
+    const last = clusters.at(-1);
+    if (last && Math.abs(last.baseline - part.baseline) < 1 && part.left - last.right < 1 && part.left > last.left) {
+      last.parts.push(part);
+      last.right = Math.max(last.right, part.right);
+    } else clusters.push({ ...part, parts: [part] });
+  }
+  const others = ["rashi", "tosafot", "other"].flatMap((kind) => groups[kind] || []);
+  const band = (row, baseline) => Math.abs(row.baseline - baseline) < mainPitch / 2;
+  const distance = (row, cluster) => Math.max(row.left - cluster.right, cluster.left - row.right);
+  const widened = [];
+  for (const cluster of clusters) {
+    const characters = [...cluster.parts.map((part) => decodePdfText(part.item.str)).join("").replace(/[()[\]\s]/g, "")];
+    cluster.mark = characters.length > 0 && characters.length <= 3 && cluster.right - cluster.left <= mainPitch;
+  }
+  const texts = clusters.filter((cluster) => !cluster.mark);
+  // Marks set side by side ("(א) [יא") join the row one after the other, so passes repeat until no row widens.
+  const pending = new Set(clusters.filter((cluster) => cluster.mark));
+  for (let changed = true; changed;) {
+    changed = false;
+    for (const cluster of pending) {
+      if (includeMark(cluster)) { pending.delete(cluster); changed = true; }
+    }
+  }
+  return widened;
+  function includeMark(cluster) {
+    const rows = groups.main.filter((row) => band(row, cluster.baseline)).sort((a, b) => distance(a, cluster) - distance(b, cluster));
+    if (!rows.length) return false;
+    const [row] = rows;
+    const gap = distance(row, cluster);
+    if (cluster.left >= row.left - 0.1 && cluster.right <= row.right + 0.1) return true;
+    if (gap > mainPitch / 2) return false;
+    if (others.some((other) => band(other, cluster.baseline) && distance(other, cluster) <= gap)) return false;
+    const start = cluster.left > row.right - 0.1;
+    // Commentary or margin text set right after the mark means it opens that text, not the main line.
+    if (texts.some((text) => band(row, text.baseline)
+      && (start ? text.left >= cluster.right - 0.1 && text.left - cluster.right < 2 : text.right <= cluster.left + 0.1 && cluster.left - text.right < 2))) return false;
+    const left = Math.min(row.left, cluster.left), right = Math.max(row.right, cluster.right);
+    // Main rows of neighbouring lines touch by design (their pitch bands overlap slightly); only another main segment on
+    // the same line, or any commentary row, may not be overlapped.
+    const clash = [...groups.main.filter((other) => other !== row && band(other, row.baseline)), ...others].some((other) =>
+      Math.min(right, other.right) - Math.max(left, other.left) > 0.1
+      && Math.min(row.baseline + row.pitch / 2, other.baseline + other.pitch / 2) - Math.max(row.baseline - row.pitch / 2, other.baseline - other.pitch / 2) > 0.1);
+    if (clash) return false;
+    widened.push({ baseline: row.baseline, from: [row.left, row.right], text: cluster.parts.map((part) => decodePdfText(part.item.str)).join("") });
+    row.left = left;
+    row.right = right;
+    if (Number.isFinite(row.top)) for (const part of cluster.parts) {
+      row.top = Math.max(row.top, part.baseline + part.item.height);
+      row.bottom = Math.min(row.bottom, part.baseline - part.item.height / 4);
+    }
+    return true;
+  }
+}
+
 export async function processPage(definition, index, references, pdfBytes) {
   const daf = Math.floor(index / 2) + 2;
   const side = index % 2 ? "b" : "a";
@@ -1411,8 +1678,30 @@ export async function processPage(definition, index, references, pdfBytes) {
       }
       fragmentOwnership.push(...catchwords);
       frameRows.push(...catchwords.map((entry) => entry.frameRow));
+      // Opening words (dibbur hamatchil) printed on a commentary line join it; pinned reviewed pages keep their geometry.
+      if (!review && !reviewedSection && !gittinReview && !reviewedSmallTosafotBlocks[name]) {
+        const claimed = new Set([...streams.flatMap((stream) => stream.expanded), ...itemsOfSize(items, [definition.mainSize]), ...columnFragments,
+          ...bottomItems, ...headingItems, ...fragmentOwnership.map((entry) => items[entry.itemIndex]).filter(Boolean)]);
+        // Catchwords under a column stay recorded only: find them on the rows as measured so far and leave them out.
+        const provisional = { main, rashi: [], tosafot: [], other: [] };
+        const measured = streams.map((stream) => lines(stream.expanded, layout.rowPitchSizes ? sizedRowPitch(stream, layout.rowPitchSizes) : stream.pitch, stream.kind, 2, { bodyBaseline: Boolean(layout.bodyBaselineRows), spacing: true }));
+        streams.forEach((stream, index) => provisional[stream.kind].push(...measured[index]));
+        for (const entry of findCatchwordRows(items, provisional)) for (const index of entry.provenance.itemIndices) claimed.add(items[index]);
+        const blockers = [...main, ...frameRows, ...(bottomTosafot?.rows || [])];
+        // Column edges and the rows to widen are the stream's measured rows (gloss markers in its items do not widen its column).
+        const added = joinHeadwordFragments(items, streams, { claimed, blockers, pitch: definition.commentaryPitch, measured,
+          mainItems: itemsOfSize(items, [definition.mainSize]) });
+        streams.forEach((stream, index) => { stream.headwords = added[index]; });
+      }
       for (const stream of streams) {
         const rows = lines(stream.expanded, layout.rowPitchSizes ? sizedRowPitch(stream, layout.rowPitchSizes) : stream.pitch, stream.kind, 2, { bodyBaseline: Boolean(layout.bodyBaselineRows), spacing: true });
+        // Opening words widen the row they are printed on (its baseline and pitch unchanged) or form a row of their own
+        // at the pitch of the nearest row of the stream; the rows measured without them are otherwise left as they are.
+        if (stream.headwords?.length) {
+          rows.push(...headwordRows(stream.headwords, rows, definition.commentaryPitch, stream.kind, (row, item) => headwordGap(items, row, item, streamBodySize(stream))));
+          rows.sort((first, second) => second.baseline - first.baseline);
+          stream.expanded.push(...stream.headwords);
+        }
         stream.match.rows = rows.map(({ baseline, left, right }) => ({ baseline, left, right }));
         groups[stream.kind].push(...rows);
       }
@@ -1465,8 +1754,13 @@ export async function processPage(definition, index, references, pdfBytes) {
     }
     // Catchwords (the next side's first word under a column) are not text of this side: they are only recorded, so a
     // review can see them, and they are neither measured nor part of the fitted frame.
+    // After the pinned reviews above: they fix the classification, which widening a main row by its marks does not change.
+    includeReferenceMarks(items, groups, definition);
     const hadranRows = reassignHadranRows(items, groups);
-    const catchwordRows = findCatchwordRows(items, groups);
+    const removedCatchwords = removeCatchwordRows(items, groups, references);
+    const catchwordRows = findCatchwordRows(items, groups)
+      .filter((entry) => !removedCatchwords.some((removed) => removed.provenance.itemIndices.some((index) => entry.provenance.itemIndices.includes(index))));
+    catchwordRows.push(...removedCatchwords);
     return { name, sha256: createHash("sha256").update(bytes).digest("hex"), view: page.view, groups, matches,
       ...(fragmentOwnership.length ? { fragmentOwnership } : {}), ...(frameRows.length ? { frameRows } : {}),
       ...(reviewedBlock ? { reviewedCommentaryBlocks: [reviewedBlock.provenance] } : {}), ...(reviewedPageProvenance ? { reviewedPage: reviewedPageProvenance } : {}),
@@ -1919,7 +2213,9 @@ export async function processNedarimPage(definition, index, references, pdfBytes
     if (mainMatch.fragments < 2 || mainMatch.letters < 30) throw new Error(`${name}: insufficient main-text match`);
     const main = lines(mainItems, definition.mainPitch, "main");
     if (mainOnly) {
-      return { name, sha256: createHash("sha256").update(pdfBytes).digest("hex"), view: page.view, mainMatch, groups: { main, rashi: [], tosafot: [], other: [] } };
+      const groups = { main, rashi: [], tosafot: [], other: [] };
+      includeReferenceMarks(items, groups, definition);
+      return { name, sha256: createHash("sha256").update(pdfBytes).digest("hex"), view: page.view, mainMatch, groups };
     }
     const inWindow = (item) => item.transform[4] >= layout.window.left && item.transform[4] + item.width <= layout.window.right;
     const pitch = definition.commentaryPitch;
@@ -1957,6 +2253,7 @@ export async function processNedarimPage(definition, index, references, pdfBytes
         scores: { rashi: total("rashi"), tosafot: null, other: total("ran") },
         rows: rows.map(({ baseline, left, right }) => ({ baseline, left, right })) });
     }
+    includeReferenceMarks(items, groups, definition);
     const result = { name, sha256: createHash("sha256").update(pdfBytes).digest("hex"), view: page.view, groups, matches, mainMatch,
       commentaryAttribution: { version: nedarimAttributionVersion, layout: "nedarim-attributed-rashi-ran", tosafot: null,
         source: references.source || null, revision: references.revision || null, sourceSha256: references.sha256 || null,

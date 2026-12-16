@@ -7,14 +7,15 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { promisify } from "node:util";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
-import { applyReviewedGittin76bEvidence, calculateAreas, calculateFrame, checkOverlap, classifyHorayotTosafot, classifyMissingCategories, decodeMainGlyphText, decodePdfText, groupRows, identifyCommentaryRun, identifyRun, includeStreamFragments, isAmbiguousRetryCandidate, isCommentaryRetryCandidate, isLegacyCommentaryAuditCandidate, isOverlapRetryCandidate, loadTexts, matchMainGlyphs, matchScore, measuredRunPitch, normalizeHebrew, preserveRetryPage, preserveRetryTosafot, processPage, redistributeLeadingFragments, resolveCommentaryCatchwords, resolveMainStreamFragments, runPitch, sizedRowPitch, splitCommentaryRuns, splitRuns, verifyOverlapRetrySources } from "./measure-corpus.mjs";
+import { applyReviewedGittin76bEvidence, calculateAreas, calculateFrame, checkOverlap, classifyHorayotTosafot, classifyMissingCategories, decodeMainGlyphText, decodePdfText, groupRows, identifyCommentaryRun, identifyRun, includeReferenceMarks, includeStreamFragments, isAmbiguousRetryCandidate, isCommentaryRetryCandidate, isLegacyCommentaryAuditCandidate, isOverlapRetryCandidate, loadTexts, matchMainGlyphs, matchScore, measuredRunPitch, normalizeHebrew, preserveRetryPage, preserveRetryTosafot, processPage, redistributeLeadingFragments, resolveCommentaryCatchwords, resolveMainStreamFragments, runPitch, sizedRowPitch, splitCommentaryRuns, splitRuns, verifyOverlapRetrySources } from "./measure-corpus.mjs";
 
 // Catchwords are not text of the side: findCatchwordRows only records each column-ending catchword in page.catchwordRows
 // (provenance for review). The pinned tests check that record (kind, text) and that no measured row of any kind covers it.
 const assertCatchwordRows = (page, expected) => {
   assert.deepEqual((page.catchwordRows || []).map((entry) => [entry.kind, entry.text]), expected);
   for (const entry of page.catchwordRows || []) {
-    assert.equal(entry.basis, "isolated-word-under-column-bottom");
+    // A catchword a stream had made into a row is removed from the rows by its geometry (removeCatchwordRows).
+    assert.ok(["isolated-word-under-column-bottom", "measured-lone-word-row-under-column-bottom"].includes(entry.basis));
     assert.ok(!Object.values(page.groups).flat().some((row) => Math.abs(row.baseline - entry.row.baseline) < 1
       && row.left < entry.row.right && row.right > entry.row.left), `catchword ${entry.text} measured as a row`);
   }
@@ -30,6 +31,19 @@ const pinnedRetryEntry = async (slug, amud) => {
 // Removes the given frame rows (catchwords cleared from a stream) from a page's groups.
 const withoutRows = (page, boxes) => ({ ...page, groups: Object.fromEntries(Object.entries(page.groups).map(([kind, rows]) => [kind,
   rows.filter((row) => !boxes.some((box) => box.baseline === row.baseline && box.left === row.left && box.right === row.right))])) });
+// The PDF's text items as processPage reads them.
+const pdfItems = async (bytes) => {
+  const task = getDocument({ data: new Uint8Array(bytes) });
+  try { return (await (await (await task.promise).getPage(1)).getTextContent()).items.filter((item) => item.str?.trim() && item.width > 0 && item.height > 0); }
+  finally { await task.destroy(); }
+};
+// Main rows pinned before reference marks joined their line (includeReferenceMarks) are compared after the same widening:
+// the pinned rows are otherwise unchanged, and the marks that widened them are returned so a test can pin them.
+const withReferenceMarks = (items, groups, definition) => {
+  const marked = structuredClone(groups);
+  const widened = includeReferenceMarks(items, marked, definition);
+  return { main: marked.main, marks: widened.map((entry) => entry.text) };
+};
 
 test("measured run pitch takes the median line gap per column and refuses short runs", () => {
   const item = (x, y, height = 8.88) => ({ height, transform: [1, 0, 0, 1, x, y] });
@@ -491,9 +505,9 @@ test("cached Pesachim, Bava Batra and Arakhin regressions preserve main, bold fr
     ["pesachim", "119a", "62e0dcfcad65fd1a1b28c559322c17b5977eab9efcaa688319df046069335152", 1066338, [37, 27, 4, 31]],
     ["bava-basra", "29a", "c5f51accbda5f56bf3c870b877249f720e1281e393718d6a27bbc2ae08cead6b", 1180204, [38, 14, 39, 48]],
     ["bava-basra", "29b", "12d5ab7e9b4dcc4af6c6d8aa2f6ea3ebf0f222b66e6ece457b8535493670c1a4", 1180207, [27, 0, 66, 64]],
-    ["arachin", "2a", "d2ceda04982c9b7059fb567b3026a61e6f2a0838cf48d73a45f35428e9d63145", 1422501, [35, 57, 72, 0], "2b"],
-    ["arachin", "2b", "0cf92b0515e60277ab54c3077a765f78006c399fc8809e1e338fa2db293b1a6e", 1066024, [41, 42, 74, 0], "3a"],
-    ["arachin", "3b", "f32aa7068cb8af4fb76fa35ddc8af1a297c4f714a3ed8bbf9efecd93b7af9851", 1066026, [44, 45, 71, 0], "4a"],
+    ["arachin", "2a", "d2ceda04982c9b7059fb567b3026a61e6f2a0838cf48d73a45f35428e9d63145", 1422501, [35, 56, 71, 0], "2b"],
+    ["arachin", "2b", "0cf92b0515e60277ab54c3077a765f78006c399fc8809e1e338fa2db293b1a6e", 1066024, [41, 41, 73, 0], "3a"],
+    ["arachin", "3b", "f32aa7068cb8af4fb76fa35ddc8af1a297c4f714a3ed8bbf9efecd93b7af9851", 1066026, [44, 44, 72, 0], "4a"],
   ];
   const catchwords = {
     "pesachim 110a": [["main", "\u05d0\u05d9\u05d1\u05d3\u05d5\u05e8"], ["rashi", "\u05d0\u05d9\u05d1\u05d3\u05d5\u05e8"], ["tosafot", "\u05e0\u05e4\u05ea\u05d7"]],
@@ -504,9 +518,9 @@ test("cached Pesachim, Bava Batra and Arakhin regressions preserve main, bold fr
     "pesachim 119a": [["main", "\u05dc\u05db\u05e4\u05d5\u05dc"], ["rashi", "\u05dc\u05db\u05e4\u05d5\u05dc"], ["tosafot", "\u05d0\u05d1\u05dc"]],
     "bava-basra 29a": [["main", "\u05d5\u05de\u05d5\u05d3\u05d9"], ["tosafot", "\u05d0\u05e0\u05d5"]],
     "bava-basra 29b": [["main", "\u05d3\u05d0\"\u05dc"], ["tosafot", "\u05dc\u05d0\u05d5"]],
-    "arachin 2a": [["main", "\u05e2\u05d5\u05d1\u05d3"]],
-    "arachin 2b": [["main", "\u05de\u05d0\u05d9"]],
-    "arachin 3b": [["main", "\u05d5\u05d2\u05d5\u05d0\u05dc\u05d9\u05df"]],
+    "arachin 2a": [["main", "\u05e2\u05d5\u05d1\u05d3"], ["rashi", "\u05e2\u05d5\u05d1\u05d3"], ["tosafot", "\u05e2\u05d5\u05d1\u05d3"]],
+    "arachin 2b": [["main", "\u05de\u05d0\u05d9"], ["rashi", "\u05dc\u05d0\u05ea\u05d5\u05d9\u05d9"], ["tosafot", "\u05ea\u05e0\u05d9"]],
+    "arachin 3b": [["main", "\u05d5\u05d2\u05d5\u05d0\u05dc\u05d9\u05df"], ["rashi", "\u05e0\u05d4\u05d9"]],
   };
   for (const [slug, amud, sha256, revision, counts, nextAmud] of cases) await context.test(`${slug} ${amud}`, async (check) => {
     const definition = shasDefinition(tractates.find((tractate) => tractate.slug === slug));
@@ -532,9 +546,13 @@ test("cached Pesachim, Bava Batra and Arakhin regressions preserve main, bold fr
       ...(nextAmud ? { main: wiki[amud].mainText, nextMain: wiki[nextAmud].mainText } : {}) };
     const page = await processPage(definition, amudIndex(amud) - 4, references, bytes);
     verifyOverlapRetrySources({ page: { sha256 }, tosafotEvidence: { revision } }, page, wiki[amud]);
-    if (slug === "arachin" && amud === "2a") assert.throws(() => checkOverlap(page), /overlap between rashi and tosafot/);
-    else checkOverlap(page);
+    // Arakhin 2a's Rashi and Tosafot catchwords overlapped as rows; they are now taken out by their geometry.
+    checkOverlap(page);
     assert.deepEqual(["main", "rashi", "tosafot", "other"].map((kind) => page.groups[kind].length), counts);
+    // Arakhin 3b's 72nd Tosafot row is a printed line made only of an entry's opening words ("הואיל (ובני עבודה כו' מאן
+    // דלא)" in the headword type, before "אישתרו כלאים כו'."), which joinHeadwordFragments measures as a row of its own.
+    if (slug === "arachin" && amud === "3b") assert.ok(page.groups.tosafot.some((row) => Math.abs(row.baseline - 692.88) < 0.01
+      && Math.abs(row.left - 405.24) < 0.01 && Math.abs(row.right - 515.7) < 0.01), "Tosafot opening-word line measured");
     assertCatchwordRows(page, catchwords[`${slug} ${amud}`]);
     if (slug === "pesachim" || slug === "bava-basra") {
       const checkpoint = JSON.parse(await readFile(join("results", "shas-work", `${slug}.json`), "utf8")).pages[amud];
@@ -551,6 +569,8 @@ test("cached Pesachim, Bava Batra and Arakhin regressions preserve main, bold fr
       preserveRetryPage({ page: { groups: { main: savedMain } } }, { page });
       for (const item of items.filter((item) => definition.commentarySizes?.some((size) => Math.abs(item.height - size) < 0.02)
         || (!definition.commentarySizes && [11.16, 11.4].some((size) => Math.abs(item.height - size) < 0.02)))) {
+        // Catchwords in the commentary type are recorded, not measured.
+        if (page.catchwordRows?.some((entry) => entry.itemIndices.includes(items.indexOf(item)))) continue;
         assert.ok(["rashi", "tosafot", "other"].some((kind) => page.groups[kind].some((row) => Math.abs(row.baseline - item.transform[5]) < 2
           && row.left <= item.transform[4] + 0.02 && row.right >= item.transform[4] + item.width - 0.02)), "Regular commentary item lost");
       }
@@ -569,7 +589,8 @@ test("cached Pesachim, Bava Batra and Arakhin regressions preserve main, bold fr
         const streams = splitCommentaryRuns(items.filter((item) => commentarySizes.some((size) => Math.abs(item.height - size) < 0.02)), references, page.name);
         let start = 0;
         for (const run of streams) {
-          const excluded = new Set((page.fragmentOwnership || []).filter((entry) => entry.kind === "catchword").map((entry) => entry.itemIndex));
+          const excluded = new Set([...(page.fragmentOwnership || []).filter((entry) => entry.kind === "catchword").map((entry) => entry.itemIndex),
+            ...(page.catchwordRows || []).flatMap((entry) => entry.itemIndices)]);
           const rows = groupRows(run);
           const expanded = includeStreamFragments(items, run, boldSizes, start).filter((item) => !adjacentBoldSizes.some((size) => Math.abs(item.height - size) < 0.02)
             || rows.some((row) => Math.abs(row.baseline - item.transform[5]) < 2 && Math.max(0, row.left - item.transform[4] - item.width, item.transform[4] - row.right) < 20));
@@ -620,9 +641,16 @@ test("fingerprinted cached commentary catchwords clear only verified overlaps wi
     }
     const references = { rashi: commentarySources.rashi.current.text, tosafot: wiki[amud].text,
       ...(slug === "arachin" ? { main: wiki[amud].mainText, nextMain: wiki[nextAmud].mainText } : {}) };
-    const before = await processPage(definition, amudIndex(amud) - 4, references, bytes);
+    const measuredBefore = await processPage(definition, amudIndex(amud) - 4, references, bytes);
     const after = await processPage(definition, amudIndex(amud) - 4, { ...references, commentarySources }, bytes);
     const removed = after.fragmentOwnership.filter((entry) => entry.commentary);
+    // Without sources the catchword rows are now also taken out by their geometry; the page saved by the earlier
+    // classifier (with those rows) is rebuilt for the retry checks below.
+    for (const entry of removed) assert.ok(measuredBefore.catchwordRows?.some((catchword) => catchword.kind === entry.commentary
+      && catchword.basis === "measured-lone-word-row-under-column-bottom" && Math.abs(catchword.row.baseline - entry.frameRow.baseline) < 0.01), `${entry.text} not removed by geometry`);
+    checkOverlap(measuredBefore);
+    const before = structuredClone(measuredBefore);
+    for (const entry of removed) before.groups[entry.commentary].push(structuredClone(entry.frameRow));
     assert.deepEqual(removed.map((entry) => [entry.itemIndex, entry.commentary, entry.text]), expected);
     assert.equal(after.sha256, sha256);
     assert.equal(after.frameRows?.length || 0, expected.length);
@@ -675,7 +703,10 @@ test("fingerprinted cached commentary catchwords clear only verified overlaps wi
         { ...commentarySources, rashi: { ...commentarySources.rashi, current: { ...commentarySources.rashi.current, text: "" } } },
       ]) {
         const unverified = await processPage(definition, amudIndex(amud) - 4, { ...references, commentarySources: altered }, bytes);
-        assert.throws(() => checkOverlap(unverified), /overlap between rashi and tosafot/);
+        // Without verified sources the Rashi catchword is not cleared from the stream, but its geometry still takes it out of the rows.
+        assert.ok(!unverified.fragmentOwnership?.some((entry) => entry.commentary === "rashi"));
+        assert.ok(unverified.catchwordRows.some((entry) => entry.kind === "rashi" && entry.basis === "measured-lone-word-row-under-column-bottom"));
+        checkOverlap(unverified);
       }
     }
     if (amud === "3b") {
@@ -725,13 +756,25 @@ test("Megillah pinned cached Tosafot catchwords permit only exact protected Rash
       assert.equal(createHash("sha256").update(JSON.stringify([source.text, source.openingWord])).digest("hex"), source.sha256);
     }
     const references = { rashi: commentarySources.rashi.current.text, tosafot: wiki[amud].text, commentarySources };
-    const before = await processPage(definition, amudIndex(amud) - 4, { ...references, commentarySources: undefined }, bytes);
+    const measuredBefore = await processPage(definition, amudIndex(amud) - 4, { ...references, commentarySources: undefined }, bytes);
     const page = await processPage(definition, amudIndex(amud) - 4, references, bytes);
     assert.equal(page.sha256, sha256);
+    // Without sources the cleared catchword rows are now also taken out by their geometry (removeCatchwordRows); the page
+    // the earlier classifier measured without sources (with those rows) is rebuilt for the exclusion checks below.
+    const cleared = page.fragmentOwnership.filter((fragment) => fragment.commentary);
+    assert.equal(cleared.length, 2);
+    for (const fragment of cleared) assert.ok(measuredBefore.catchwordRows?.some((entry) => entry.kind === fragment.commentary
+      && entry.basis === "measured-lone-word-row-under-column-bottom" && Math.abs(entry.row.baseline - fragment.frameRow.baseline) < 0.01), `${fragment.text} not removed by geometry`);
+    checkOverlap(measuredBefore);
+    const before = structuredClone(measuredBefore);
+    for (const fragment of cleared) before.groups[fragment.commentary].push(structuredClone(fragment.frameRow));
     // The current checkpoint, whatever its retry history, holds these rows.
     if (saved.pages[amud]?.page) assert.deepEqual(saved.pages[amud].page.groups, page.groups);
     // Catchwords are recorded, not counted: main and Rashi share the next side's opening word; the Tosafot one is the target catchword.
-    assert.deepEqual(["main", "rashi", "tosafot", "other"].map((kind) => page.groups[kind].length), amud === "10b" ? [51, 39, 8, 0] : [50, 26, 5, 0]);
+    // 16a's sixth Tosafot row (baseline 824.52) is the line holding only the opening words "ודחי עשרה אלפי ככרי כספא.".
+    assert.deepEqual(["main", "rashi", "tosafot", "other"].map((kind) => page.groups[kind].length), amud === "10b" ? [51, 39, 8, 0] : [50, 26, 6, 0]);
+    if (amud === "16a") assert.ok(page.groups.tosafot.some((row) => Math.abs(row.baseline - 824.52) < 0.01 && Math.abs(row.left - 113.22) < 0.01
+      && Math.abs(row.right - 218.28) < 0.01), "Tosafot opening-word line measured");
     assertCatchwordRows(page, amud === "10b" ? [["main", "\u05db\u05d9"], ["rashi", "\u05db\u05d9"], ["tosafot", text]]
       : [["main", "\u05d9\u05db\u05e9\u05dc"], ["rashi", "\u05d9\u05db\u05e9\u05dc"], ["tosafot", text]]);
     const targetCatchword = (candidate) => candidate.fragmentOwnership.find((fragment) => fragment.commentary === "tosafot" && fragment.text === text);
@@ -747,7 +790,10 @@ test("Megillah pinned cached Tosafot catchwords permit only exact protected Rash
     assert.equal(catchword.previousKind, "rashi");
     const original = checkpoint.pages[amud].page.groups.rashi.find((row) => row.baseline === catchword.frameRow.baseline);
     assert.deepEqual(catchword.previousRow, original);
-    assert.deepEqual(page.groups.main, checkpoint.pages[amud].page.groups.main);
+    // The pinned main rows predate reference marks joining their line; they match once those marks widen them.
+    const pinnedMain = withReferenceMarks(await pdfItems(bytes), checkpoint.pages[amud].page.groups, definition);
+    assert.equal(pinnedMain.marks.length, amud === "10b" ? 8 : 3);
+    assert.deepEqual(page.groups.main, pinnedMain.main);
     for (const kind of ["rashi", "tosafot"]) {
       const excluded = page.fragmentOwnership.filter((fragment) => fragment.commentary === kind);
       assert.deepEqual(page.groups[kind], before.groups[kind].filter((row) => !excluded.some((fragment) =>
@@ -828,12 +874,17 @@ test("Megillah pinned cached Tosafot catchwords permit only exact protected Rash
         assert.equal(fragments.length, count);
         for (const fragment of fragments.filter((candidate) => !excluded.has(items.indexOf(candidate)))) assert.ok(covered(fragment, kind), `${size}: ${kind} body item lost or relabeled`);
       }
-      const retainedBold = items.filter((fragment) => Math.abs(fragment.height - 11.34) < 0.02 && covered(fragment, "tosafot"));
+      // The opening words of a Tosafot entry (a 15.60-point headword and the quoted words after it on its line) are part of
+      // that entry (joinHeadwordFragments): 10b "שאר" widens its row and "רבה" "בר" theirs; 16a's line "ודחי עשרה אלפי
+      // ככרי כספא." is a row of its own. They were left out before.
+      const openingWords = amud === "10b" ? [149, 165, 168] : [162, 163, 164];
+      for (const index of openingWords) assert.ok(covered(items[index], "tosafot"), `opening word ${index} not measured with its Tosafot entry`);
+      const retainedBold = items.filter((fragment) => Math.abs(fragment.height - 11.34) < 0.02 && covered(fragment, "tosafot") && !openingWords.includes(items.indexOf(fragment)));
       assert.deepEqual(retainedBold.map((fragment) => items.indexOf(fragment)), amud === "10b" ? [150, 151, 166, 167] : []);
       for (const fragment of retainedBold) assert.ok(items.some((anchor) => Math.abs(anchor.height - 10.61997) < 0.00001
         && Math.abs(anchor.transform[5] - fragment.transform[5]) < 2
         && Math.max(0, anchor.transform[4] - fragment.transform[4] - fragment.width, fragment.transform[4] - anchor.transform[4] - anchor.width) < 20));
-      for (const index of amud === "10b" ? [149, 165, 168, 415, 2223] : [162, 163, 164, 330, 1344]) {
+      for (const index of amud === "10b" ? [415, 2223] : [330, 1344]) {
         assert.ok(!["rashi", "tosafot", "other"].some((kind) => covered(items[index], kind)), "Detached heading or marginal bold item admitted without adjacency");
       }
       assert.ok(!definition.boldSizes.includes(15.6), "Separate 15.60-point heading rows have not met the same-line adjacency guard");
@@ -2123,7 +2174,8 @@ test("Nedarim pinned conflicting headings resolve only through unique source con
   let wikiPages, checkpoint;
   try {
     wikiPages = JSON.parse(await readFile(new URL("../results/wikisource-cache/nedarim.json", import.meta.url), "utf8"));
-    checkpoint = JSON.parse(await readFile(new URL("../results/shas-work/nedarim.json", import.meta.url), "utf8"));
+    // The checkpoint of the run under test, read from the working folder like the other shas-work fixtures.
+    checkpoint = JSON.parse(await readFile(join("results", "shas-work", "nedarim.json"), "utf8"));
     for (const fixture of fixtures) fixture.bytes = (await getCachedPdf(definition, fixture.amud, { expectedHash: fixture.pdf, cacheOnly: true,
       fetcher: () => { throw new Error("Fixture network access forbidden"); } })).bytes;
   } catch (error) {
@@ -2185,7 +2237,8 @@ test("Nedarim cached Ran fragments retain main and exclude marginal material on 
   let wikiPages, checkpoint;
   try {
     wikiPages = JSON.parse(await readFile(new URL("../results/wikisource-cache/nedarim.json", import.meta.url), "utf8"));
-    checkpoint = JSON.parse(await readFile(new URL("../results/shas-work/nedarim.json", import.meta.url), "utf8"));
+    // The checkpoint of the run under test, read from the working folder like the other shas-work fixtures.
+    checkpoint = JSON.parse(await readFile(join("results", "shas-work", "nedarim.json"), "utf8"));
     for (const fixture of fixtures) fixture.bytes = (await getCachedPdf(definition, fixture.amud, { expectedHash: fixture.pdfSha256, cacheOnly: true,
       fetcher: () => { throw new Error("Fixture network access forbidden"); } })).bytes;
   } catch (error) {
@@ -2224,7 +2277,8 @@ test("Nedarim cached source continuations recover top and short terminal rows", 
   let wikiPages, checkpoint;
   try {
     wikiPages = JSON.parse(await readFile(new URL("../results/wikisource-cache/nedarim.json", import.meta.url), "utf8"));
-    checkpoint = JSON.parse(await readFile(new URL("../results/shas-work/nedarim.json", import.meta.url), "utf8"));
+    // The checkpoint of the run under test, read from the working folder like the other shas-work fixtures.
+    checkpoint = JSON.parse(await readFile(join("results", "shas-work", "nedarim.json"), "utf8"));
     for (const fixture of fixtures) fixture.bytes = (await getCachedPdf(definition, fixture.amud, { expectedHash: fixture.pdf, cacheOnly: true,
       fetcher: () => { throw new Error("Fixture network access forbidden"); } })).bytes;
   } catch (error) {
@@ -2395,7 +2449,8 @@ test("Nedarim pinned 40b/45b/86b recover main and commentary, and alignment need
     for (const [amud, pin] of Object.entries(pins)) bytes[amud] = (await getCachedPdf(definition, amud, { expectedHash: pin.pdfSha256, cacheOnly: true,
       fetcher: () => { throw new Error("Fixture network access forbidden"); } })).bytes;
     wikiPages = JSON.parse(await readFile(new URL("../results/wikisource-cache/nedarim.json", import.meta.url), "utf8"));
-    checkpoint = JSON.parse(await readFile(new URL("../results/shas-work/nedarim.json", import.meta.url), "utf8"));
+    // The checkpoint of the run under test, read from the working folder like the other shas-work fixtures.
+    checkpoint = JSON.parse(await readFile(join("results", "shas-work", "nedarim.json"), "utf8"));
   } catch (error) {
     if (error.message.includes("not available in the local cache") || error.code === "ENOENT") { context.skip("Pinned Nedarim fixtures unavailable"); return; }
     throw error;
@@ -2682,7 +2737,11 @@ test("Gittin 76b pinned Sefaria Tosafot reproduces historical boxes and fails cl
   // Historical boxes; the catchword under each column is recorded, not counted.
   assert.deepEqual([page.groups.main.length, page.groups.rashi.length, page.groups.tosafot.length, page.groups.other.length], [44, 65, 21, 0]);
   assertCatchwordRows(page, [["main", "\u05dc\u05db\u05d9"], ["rashi", "\u05dc\u05db\u05d9"], ["tosafot", "\u05dc\u05d0\u05d7\u05e8"]]);
-  for (const kind of ["main", "rashi", "tosafot"]) assert.deepEqual(page.groups[kind], previous.page.groups[kind]);
+  for (const kind of ["rashi", "tosafot"]) assert.deepEqual(page.groups[kind], previous.page.groups[kind]);
+  // The historical main rows predate reference marks joining their line: two rows end in a mark and are widened by it.
+  const historicalMain = withReferenceMarks(await pdfItems(bytes), previous.page.groups, definition);
+  assert.equal(historicalMain.marks.length, 2);
+  assert.deepEqual(page.groups.main, historicalMain.main);
   if (saved?.page) assert.deepEqual(saved.page.groups, page.groups);
   assert.deepEqual(page.matches.map(({ kind, scores }) => ({ kind, scores })), [
     { kind: "rashi", scores: { rashi: 3938, tosafot: 16, other: 0 } },
