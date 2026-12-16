@@ -31,9 +31,9 @@ export function categorize(before, after) {
   if (measured(before) && !measured(after)) return "after-failed";
   if (!measured(before) && measured(after)) return "after-resolved";
   const delta = Object.fromEntries(kinds.map((kind) => [kind, (after?.fractions?.[kind] ?? 0) - (before?.fractions?.[kind] ?? 0)]));
-  const largest = Math.max(...Object.values(delta).map(Math.abs));
-  if (Math.abs(delta.main) > 0.0005) return largest > 0.02 ? "main-large" : "main-small";
-  return largest > 0.02 ? "commentary-large" : "commentary-small";
+  // Named after the text whose fraction changes most, so a large Tosafot change is not listed as a Gemara change.
+  const [kind, value] = Object.entries(delta).reduce((best, entry) => Math.abs(entry[1]) > Math.abs(best[1]) ? entry : best);
+  return `${kind === "main" ? "main" : "commentary"}-${Math.abs(value) > 0.02 ? "large" : "small"}`;
 }
 
 const sameValues = (first, second) => JSON.stringify(first?.fractions) === JSON.stringify(second?.fractions)

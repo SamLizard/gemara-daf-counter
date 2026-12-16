@@ -1,1 +1,82 @@
-[]
+[
+ {
+  "id": "knownmxq4lstztwe1",
+  "tractate": "berachos",
+  "amud": "11a",
+  "note": "Main text: the large opening words גמ' and מתני' are outside the red boxes (main rows are built from the main size only). About 1,450 glyphs on about 1,145 sides in the whole Shas.",
+  "rect": null,
+  "status": "open",
+  "source": "found during the December 2026 review",
+  "createdAt": "2026-12-16T12:48:03.381Z"
+ },
+ {
+  "id": "knownmxq4lstzjsld",
+  "tractate": "shekalim",
+  "amud": "8b",
+  "note": "A catchword is still boxed: Shekalim is measured by processMainPage, which does not call removeCatchwordRows.",
+  "rect": null,
+  "status": "open",
+  "source": "found during the December 2026 review",
+  "createdAt": "2026-12-16T12:48:03.381Z"
+ },
+ {
+  "id": "knownmxq4lstz52lr",
+  "tractate": "niddah",
+  "amud": "13a",
+  "note": "Reported by Samuel: the second Tosafot of the side, printed smaller and in [ ], is not detected at all.",
+  "rect": null,
+  "status": "open",
+  "source": "found during the December 2026 review",
+  "createdAt": "2026-12-16T12:48:03.381Z"
+ },
+ {
+  "id": "knownmxq4lstzs61c",
+  "tractate": "arachin",
+  "amud": "24a",
+  "note": "Reported by Samuel: two Tosafot lines just after the הדרן עלך line are missing.",
+  "rect": null,
+  "status": "open",
+  "source": "found during the December 2026 review",
+  "createdAt": "2026-12-16T12:48:03.381Z"
+ },
+ {
+  "id": "knownmxq4lstzgy0r",
+  "tractate": "nedarim",
+  "amud": "60a",
+  "note": "Borderline reference mark: the main row at baseline 1021.02 was widened by a 9.96pt '$' on the baseline next to two raised marks. Probably right, to check.",
+  "rect": null,
+  "status": "open",
+  "source": "found during the December 2026 review",
+  "createdAt": "2026-12-16T12:48:03.381Z"
+ },
+ {
+  "id": "knownmxq4lstzqb4j",
+  "tractate": "shabbos",
+  "amud": "75b",
+  "note": "Reference marks: 36 marks next to a Gemara line are still outside it in the whole Shas, mostly a '$' glyph of 8.96-11.88pt (above the size limit of fix 7). Example side only; list from results/review/lab-refletter2.",
+  "rect": null,
+  "status": "open",
+  "source": "found during the December 2026 review",
+  "createdAt": "2026-12-16T12:48:03.381Z"
+ },
+ {
+  "id": "knownmxq4lstzdiue",
+  "tractate": "megillah",
+  "amud": "30b",
+  "note": "The Tosafot heading line 'ושאר' is not boxed (seen in the first review). Check whether fix 8 covers it.",
+  "rect": null,
+  "status": "open",
+  "source": "found during the December 2026 review",
+  "createdAt": "2026-12-16T12:48:03.381Z"
+ },
+ {
+  "id": "knownmxq4lstzkxmc",
+  "tractate": "menachos",
+  "amud": "3b",
+  "note": "After fix 8, about 401 commentary glyphs are still in no row in the surveyed tractates: mostly margin headings (e.g. שיטה מקובצת) and catchwords, which are excluded on purpose; the rest were not checked one by one.",
+  "rect": null,
+  "status": "open",
+  "source": "found during the December 2026 review",
+  "createdAt": "2026-12-16T12:48:03.381Z"
+ }
+]

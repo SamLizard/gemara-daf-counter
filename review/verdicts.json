@@ -267,5 +267,163 @@
    "comment": "",
    "at": "2026-12-15T13:12:47.089Z"
   }
+ },
+ "fix6-catchwords-left": {
+  "menachos:28a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:35:55.989Z"
+  },
+  "menachos:72a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:36:00.824Z"
+  },
+  "megillah:12b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:36:04.992Z"
+  },
+  "megillah:5a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:36:12.480Z"
+  },
+  "bechoros:8a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:36:16.622Z"
+  },
+  "bechoros:20a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:36:20.383Z"
+  }
+ },
+ "fix7-reference-marks": {
+  "chullin:122b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:36:52.043Z"
+  },
+  "kesubos:83a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:37:23.449Z"
+  },
+  "shekalim:10a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:37:34.983Z"
+  },
+  "shabbos:138a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:37:45.178Z"
+  },
+  "pesachim:72b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:37:52.143Z"
+  },
+  "berachos:35b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:38:01.475Z"
+  }
+ },
+ "fix8-opening-words": {
+  "menachos:61b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:38:22.033Z"
+  },
+  "niddah:13a": {
+   "verdict": "after",
+   "comment": "here there is a whole tossefot part that is written smaller, and is not detected. It is a tossefot in [] (the second of the page).",
+   "at": "2026-12-16T12:39:32.725Z"
+  },
+  "megillah:14a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:39:38.672Z"
+  },
+  "shabbos:111b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:39:43.989Z"
+  },
+  "kiddushin:20a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:40:05.449Z"
+  },
+  "arachin:24a": {
+   "verdict": "after",
+   "comment": "still two lines of tossefot missing, just after the הדרן הלך line.",
+   "at": "2026-12-16T12:40:44.463Z"
+  }
+ },
+ "round2-vs-published": {
+  "bava-metzia:118a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:41:05.611Z"
+  },
+  "pesachim:103a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:44:00.853Z"
+  },
+  "shabbos:6b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:44:07.534Z"
+  },
+  "berachos:56a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:44:26.863Z"
+  },
+  "gittin:48a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:44:38.373Z"
+  },
+  "chagigah:18b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:44:48.546Z"
+  },
+  "moed-katan:15b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:44:58.498Z"
+  },
+  "yevamos:16b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:45:05.603Z"
+  },
+  "taanis:26a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:45:15.650Z"
+  },
+  "megillah:10a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:45:30.142Z"
+  },
+  "kesubos:3b": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:45:39.438Z"
+  },
+  "eruvin:93a": {
+   "verdict": "after",
+   "comment": "",
+   "at": "2026-12-16T12:46:17.691Z"
+  }
  }
 }

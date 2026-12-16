@@ -59,6 +59,14 @@ Until December 2026 the published data came from a first whole-Shas pass (run `s
 - **Separated commentary blocks.** A block that continues a commentary under the main text is given to that commentary when the reference texts, the column side and the stream continuity agree (`continuesOwner`, `insidePreviousColumn`) instead of failing; this measures 48 sides (41 in Eruvin) and corrects Rashi continuations counted as Tosafot in Eruvin.
 - **Chapter ends.** A "הדרן עלך" line belongs to the column it ends (`reassignHadranRows`; 9 Menachot sides had it as Gemara).
 
+A second round of the same review added:
+
+- **Catchwords still boxed.** A lone word row under a column bottom, with the geometry of a catchword, is removed from the measured rows even when the next side's source cannot confirm it (`removeCatchwordRows`; 192 rows in Menachot, Bekhorot, Arakhin, Megillah and Temurah).
+- **All reference marks.** Every small mark at the start or end of a Gemara line (smaller than ¾ of the main size, within half a main pitch, not nearer a commentary row, not reaching margin text) widens that line (`includeReferenceMarks`; about 13,000 rows on 4,762 sides, median 4.7pt).
+- **Opening words of Rashi and Tosafot.** Unclaimed opening words of an entry (0.92 to 1.8 times the commentary's body size, on a row's baseline band, inside its column) widen that row, and a printed line made only of opening words becomes a row of that commentary.
+
+Known small problems left for later are recorded as flags in `review/flags.json` (shown in the review page under "My flags").
+
 ### Reproduce The Export
 
 The legacy calibrated corpus can be generated with the corpus commands below. Shas runs use independently cached Wikisource page texts under ignored `results/wikisource-cache/`, except for Horayot, which uses the pinned Sefaria archive. Missing Wikisource pages are fetched even when Sefaria data is available. PDFs are fetched up to four at a time and cached under ignored `results/pdf-cache/`; matching PDFs in `results/pdfs/` are also reused. Add `--cached-pdfs-only` to fail on missing PDFs instead of downloading them; this does not disable Wikisource or Sefaria requests. Retries verify saved fingerprints before replacing results. Compact checkpoints are written under ignored `results/shas-work/` for resuming a run. Confirm permission and applicable source terms before bulk downloads. The runner stops on PDF HTTP 403, 429, and server errors and preserves previously recovered measurements as unknown where appropriate.
