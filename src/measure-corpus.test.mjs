@@ -19,6 +19,14 @@ const assertCatchwordRows = (page, expected) => {
       && row.left < entry.row.right && row.right > entry.row.left), `catchword ${entry.text} measured as a row`);
   }
 };
+// Pre-retry checkpoint entries pinned from the replay build (see the fixture's source hashes). A from-scratch build
+// rewrites results/shas-work without retry history, so retry tests read the historical entry from this fixture.
+const pinnedRetryEntry = async (slug, amud) => {
+  const fixture = JSON.parse(await readFile(new URL("fixtures/pinned-retry-checkpoints.json", import.meta.url), "utf8"));
+  const entry = fixture.entries[slug]?.[amud];
+  assert.ok(entry, `pinned pre-retry entry ${slug} ${amud} is required`);
+  return entry;
+};
 // Removes the given frame rows (catchwords cleared from a stream) from a page's groups.
 const withoutRows = (page, boxes) => ({ ...page, groups: Object.fromEntries(Object.entries(page.groups).map(([kind, rows]) => [kind,
   rows.filter((row) => !boxes.some((box) => box.baseline === row.baseline && box.left === row.left && box.right === row.right))])) });
@@ -696,11 +704,11 @@ test("Megillah pinned cached Tosafot catchwords permit only exact protected Rash
     "16b": ["f7b9b0b57ecac7c1c41162df218ce8a597b556e93e7c1e38fef373a9ddcba54a", "166ca09c4e546aadb45e542994ebdfba2f7804fd6599a0920fd08900a2fbe300"],
   };
   const definition = shasDefinition(tractates.find((tractate) => tractate.slug === "megillah"));
-  const checkpoint = JSON.parse(await readFile("results/shas-work/megillah.json", "utf8"));
+  const saved = JSON.parse(await readFile("results/shas-work/megillah.json", "utf8"));
+  const checkpoint = { pages: {} };
   for (const [amud, nextAmud, sha256, revision, nextRevision, text, left, right, baseline] of cases) await context.test(amud, async () => {
-    let previous = checkpoint.pages[amud];
-    while (previous && !previous.page?.groups?.rashi?.some((row) => Math.abs(row.baseline - baseline) < 0.001)) previous = previous.previousClassification;
-    assert.ok(previous, "The prior Rashi-owned catchword checkpoint is required");
+    const previous = await pinnedRetryEntry("megillah", amud);
+    assert.ok(previous.page.groups.rashi.some((row) => Math.abs(row.baseline - baseline) < 0.001), "The prior Rashi-owned catchword checkpoint is required");
     checkpoint.pages[amud] = previous;
     const bytes = (await getCachedPdf(definition, amud, { expectedHash: sha256, cacheOnly: true,
       fetcher: () => { throw new Error("Fixture network access forbidden"); } })).bytes;
@@ -720,6 +728,8 @@ test("Megillah pinned cached Tosafot catchwords permit only exact protected Rash
     const before = await processPage(definition, amudIndex(amud) - 4, { ...references, commentarySources: undefined }, bytes);
     const page = await processPage(definition, amudIndex(amud) - 4, references, bytes);
     assert.equal(page.sha256, sha256);
+    // The current checkpoint, whatever its retry history, holds these rows.
+    if (saved.pages[amud]?.page) assert.deepEqual(saved.pages[amud].page.groups, page.groups);
     // Catchwords are recorded, not counted: main and Rashi share the next side's opening word; the Tosafot one is the target catchword.
     assert.deepEqual(["main", "rashi", "tosafot", "other"].map((kind) => page.groups[kind].length), amud === "10b" ? [51, 39, 8, 0] : [50, 26, 5, 0]);
     assertCatchwordRows(page, amud === "10b" ? [["main", "\u05db\u05d9"], ["rashi", "\u05db\u05d9"], ["tosafot", text]]
@@ -961,8 +971,8 @@ test("Nazir 33b and Zevachim 51b/71a pinned pages measure with empty Sefaria Ras
     const wiki = await loadWikisourcePages(definition, { selectedAmudim: [amud, nextAmud], cacheDirectory: "results/wikisource-cache", cacheOnly: true, fetcher: offline });
     const commentarySources = Object.fromEntries(["rashi", "tosafot"].map((kind) => [kind, { current: wiki[amud].commentarySources[kind], next: wiki[nextAmud].commentarySources[kind] }]));
     const saved = checkpoint.pages[amud];
-    // Entries rewritten by the pinned retry keep the pre-retry entry as previousClassification.
-    const entry = saved.page?.reviewedPage ? saved.previousClassification : saved;
+    // The retry runs against the pinned pre-retry entry (an error entry for Nazir 33b and Zevachim 71a).
+    const entry = await pinnedRetryEntry(slug, amud);
     const references = { rashi: "", tosafot: wiki[amud].text, commentarySources };
     const measure = (changed = references, changedBytes = bytes) => processPage(definition, amudIndex(amud) - 4, changed, changedBytes);
     return { definition, bytes, wiki, saved, entry, references, measure };
@@ -1030,6 +1040,7 @@ test("Nazir 33b and Zevachim 51b/71a pinned pages measure with empty Sefaria Ras
     assert.deepEqual([page.reviewedPage.sources.rashi.current.revision, page.reviewedPage.sources.rashi.current.sha256], [rashi.revision, rashi.sha256]);
     assert.ok(page.matches.some((match) => match.kind === "rashi" && match.scores.rashi >= 2 * match.scores.tosafot));
     if (fixture.saved.page?.reviewedPage) assert.deepEqual(fixture.saved.page.groups, page.groups);
+    assert.equal(Boolean(fixture.entry.page), amud === "51b", "only 51b had saved pre-review rows; 71a was an error entry");
     if (fixture.entry.page) {
       assert.deepEqual(counts(fixture.entry.page), [3, 0, 64, 0], "saved pre-review 51b rows");
       assert.deepEqual(page.groups.main, fixture.entry.page.groups.main);
@@ -2644,7 +2655,9 @@ test("Gittin 76b pinned Sefaria Tosafot reproduces historical boxes and fails cl
   const offline = () => { throw new Error("PDF and Wikisource fixture network access forbidden"); };
   const checkpoint = JSON.parse(await readFile("results/shas-work/gittin.json", "utf8"));
   const saved = checkpoint.pages["76b"];
-  const previous = saved.page?.reviewedGittin76b ? saved.previousClassification : saved;
+  // Historical pre-retry boxes (an ambiguous-stream error entry that kept its rows), pinned from the replay build.
+  const previous = await pinnedRetryEntry("gittin", "76b");
+  assert.deepEqual(previous.commentaryRetry?.state, "error");
   const bytes = (await getCachedPdf(tractate, "76b", { expectedHash: "ecabe93ef0a62c88fc211c182e4d30c92086b96e6c19eb92321da0f1512c6c3c", cacheOnly: true, fetcher: offline })).bytes;
   const wiki = await loadWikisourcePages(tractate, { selectedAmudim: ["76b", "77a"], cacheDirectory: "results/wikisource-cache", cacheOnly: true, fetcher: offline });
   const texts = await loadTexts(tractate);
@@ -2670,6 +2683,7 @@ test("Gittin 76b pinned Sefaria Tosafot reproduces historical boxes and fails cl
   assert.deepEqual([page.groups.main.length, page.groups.rashi.length, page.groups.tosafot.length, page.groups.other.length], [44, 65, 21, 0]);
   assertCatchwordRows(page, [["main", "\u05dc\u05db\u05d9"], ["rashi", "\u05dc\u05db\u05d9"], ["tosafot", "\u05dc\u05d0\u05d7\u05e8"]]);
   for (const kind of ["main", "rashi", "tosafot"]) assert.deepEqual(page.groups[kind], previous.page.groups[kind]);
+  if (saved?.page) assert.deepEqual(saved.page.groups, page.groups);
   assert.deepEqual(page.matches.map(({ kind, scores }) => ({ kind, scores })), [
     { kind: "rashi", scores: { rashi: 3938, tosafot: 16, other: 0 } },
     { kind: "tosafot", scores: { rashi: 0, tosafot: 827, other: 0 } },
