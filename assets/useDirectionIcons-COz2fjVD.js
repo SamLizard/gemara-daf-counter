@@ -1,0 +1,1 @@
+import{Ft as e,wr as t}from"./VAlert-CkMnbY6v.js";function n(){let{isRtl:n}=e();return{backIcon:t(()=>n.value?`$next`:`$prev`),forwardIcon:t(()=>n.value?`$prev`:`$next`)}}export{n as t};

@@ -1,0 +1,1 @@
+import{Tt as e,o as t}from"./VAlert-CkMnbY6v.js";function n(e){return e.normalize(`NFD`).replace(/[\u0300-\u036f\u0591-\u05C7]/g,``).replace(/[\s'"\-–.·״׳]/g,``).toLowerCase()}function r(n){let r=`tractate.${n}`;return[e(r),e(r,{},{locale:`en`}),t(n)]}function i(e,t){let i=n(t??``);return!i||r(e).some(e=>n(e).includes(i))}export{i as t};
