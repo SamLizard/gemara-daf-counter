@@ -1,5 +1,5 @@
 <template>
-  <div class="d-flex flex-wrap align-center ga-4">
+  <div class="d-flex flex-wrap align-end ga-4">
     <v-text-field
       v-model="query"
       class="control-field"
@@ -19,17 +19,22 @@
       density="comfortable"
       hide-details
     />
-    <v-btn-toggle
-      v-model="mode"
-      mandatory
-      divided
-      variant="outlined"
-      density="comfortable"
-      :aria-label="$t('masechtot.mode.label')"
-    >
-      <v-btn value="absolute">{{ $t('masechtot.mode.absolute') }}</v-btn>
-      <v-btn value="percent">{{ $t('masechtot.mode.percent') }}</v-btn>
-    </v-btn-toggle>
+    <div class="d-flex flex-column ga-1">
+      <span class="text-label-medium">{{ $t('masechtot.mode.label') }}</span>
+      <v-btn-toggle
+        v-model="mode"
+        mandatory
+        divided
+        variant="outlined"
+        color="primary"
+        density="comfortable"
+        role="group"
+        :aria-label="$t('masechtot.mode.label')"
+      >
+        <v-btn value="absolute" :aria-pressed="mode === 'absolute'">{{ $t('masechtot.mode.absolute') }}</v-btn>
+        <v-btn value="percent" :aria-pressed="mode === 'percent'">{{ $t('masechtot.mode.percent') }}</v-btn>
+      </v-btn-toggle>
+    </div>
   </div>
 </template>
 
@@ -50,6 +55,6 @@ const sortItems = computed(() => MASECHTOT_SORTS.map((item) => ({ value: item.va
 <style scoped>
 .control-field {
   flex: 1 1 220px;
-  min-width: 200px;
+  min-inline-size: min(100%, 200px);
 }
 </style>

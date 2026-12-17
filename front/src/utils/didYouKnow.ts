@@ -26,31 +26,23 @@ const link = (id: string, amud?: string): RouteLocationRaw => ({
 })
 
 /** Pair with about the same Gemara and the largest gap in printed length. */
-function printedVsGemara(tractates: readonly Tractate[]): Fact | null {
-  let best: { long: Tractate; short: Tractate; gap: number } | null = null
-  const big = tractates.filter((t) => t.printedSides >= MIN_PRINTED_SIDES && total(t, 'main') !== null)
+export function printedVsGemara(tractates: readonly Tractate[]) {
+  const big = tractates.flatMap((tractate) => {
+    const main = total(tractate, 'main')
+    return tractate.printedSides >= MIN_PRINTED_SIDES && main !== null && main > 0
+      ? [{ id: tractate.id, printed: printedDafim(tractate), main }]
+      : []
+  })
+  type Example = (typeof big)[number]
+  let best: { long: Example; short: Example; gap: number } | null = null
   for (const long of big) {
     for (const short of big) {
-      const a = total(long, 'main') as number
-      const b = total(short, 'main') as number
-      if (Math.abs(a - b) / Math.max(a, b) > SAME_LENGTH) continue
-      const gap = long.printedSides / short.printedSides
+      if (Math.abs(long.main - short.main) / Math.max(long.main, short.main) > SAME_LENGTH) continue
+      const gap = long.printed / short.printed
       if (!best || gap > best.gap) best = { long, short, gap }
     }
   }
-  if (!best || best.gap <= 1) return null
-  const { long, short } = best
-  return {
-    key: 'home.facts.printedVsGemara',
-    tractates: { long: long.id, short: short.id },
-    values: {
-      longPrinted: formatNumber(printedDafim(long)),
-      shortPrinted: formatNumber(printedDafim(short)),
-      longMain: formatNumber(total(long, 'main') as number),
-      shortMain: formatNumber(total(short, 'main') as number),
-    },
-    to: link(long.id),
-  }
+  return best && best.gap > 1 ? best : null
 }
 
 function tosafotRatio(tractates: readonly Tractate[]): Fact | null {
@@ -116,7 +108,6 @@ function highestGemaraShare(tractates: readonly Tractate[]): Fact | null {
 /** "Did you know" facts computed from the data; facts that cannot be computed are left out. */
 export function didYouKnow(tractates: readonly Tractate[]): Fact[] {
   return [
-    printedVsGemara(tractates),
     tosafotRatio(tractates),
     densestAmud(tractates, 'main', 'home.facts.densestGemara'),
     densestAmud(tractates, 'tosafot', 'home.facts.densestTosafot'),

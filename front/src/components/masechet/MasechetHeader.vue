@@ -1,53 +1,42 @@
 <template>
-  <section v-if="current" class="d-flex flex-column ga-4">
-    <div>
-      <TractateName :id="tractateId" tag="h1" class="text-display-small" />
-      <div class="d-flex flex-wrap ga-2 mt-2">
-        <v-chip size="small" variant="tonal" prepend-icon="mdi-bookshelf">{{ $t(`order.${current.order}`) }}</v-chip>
-        <v-chip size="small" variant="tonal" prepend-icon="mdi-book-open-page-variant">
-          {{ $t('unit.printedDafimValue', { value: formatNumber(printedDafim(current)) }) }}
-        </v-chip>
-        <v-chip size="small" variant="tonal">
-          {{ $t('masechet.amudRange', { first: current.firstAmud, last: current.lastAmud }) }}
-        </v-chip>
-        <v-chip size="small" variant="tonal" color="primary">{{ rankLabel }}</v-chip>
+  <section v-if="current">
+    <header class="masechet-header d-flex align-center justify-space-between flex-wrap ga-4 mb-5">
+      <div>
+        <div class="text-label-large text-primary mb-1">{{ $t(`order.${current.order}`) }}</div>
+        <TractateName :id="tractateId" tag="h1" class="text-display-small" />
       </div>
-    </div>
+      <div class="d-flex align-center flex-wrap ga-2">
+        <v-btn :to="compareTarget(tractateId)" variant="tonal" color="primary" prepend-icon="mdi-compare-horizontal">
+          {{ $t('compare.withAnother') }}
+        </v-btn>
+        <v-btn v-if="amud" variant="tonal" color="primary" append-icon="mdi-arrow-down" @click="emit('viewAmud')">
+          {{ $t('masechet.amud.view', { amud }) }}
+        </v-btn>
+        <MasechetShare :tractate-id="tractateId" />
+      </div>
+    </header>
     <TextStatCards :tractate-id="tractateId" />
-    <v-row>
-      <v-col cols="12" md="5">
-        <TextList :tractate-id="tractateId" />
-      </v-col>
-      <v-col cols="12" md="7">
-        <MasechetExtremes :tractate-id="tractateId" @select="emit('select', $event)" />
-      </v-col>
-    </v-row>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
 import { useMetrics } from '@/composables/useMetrics'
-import { usePreferences } from '@/composables/usePreferences'
-import { printedDafim } from '@/utils/metrics'
-import { formatNumber } from '@/utils/format'
-import { lengthRank } from '@/utils/rank'
+import { compareTarget } from '@/utils/compare'
 import TractateName from '@/components/common/TractateName.vue'
+import MasechetShare from './MasechetShare.vue'
 import TextStatCards from './TextStatCards.vue'
-import TextList from './TextList.vue'
-import MasechetExtremes from './MasechetExtremes.vue'
 
-const props = defineProps<{ tractateId: string }>()
-const emit = defineEmits<{ select: [amud: string] }>()
+const props = defineProps<{ tractateId: string; amud: string | null }>()
+const emit = defineEmits<{ viewAmud: [] }>()
 
-const { t } = useI18n()
-const { tractate, tractates } = useMetrics()
-const { enabledTexts } = usePreferences()
-
+const { tractate } = useMetrics()
 const current = computed(() => tractate(props.tractateId))
-const rankLabel = computed(() => {
-  const rank = lengthRank(tractates.value, props.tractateId, enabledTexts.value)
-  return rank ? t('masechet.rank', { rank: rank.rank, count: rank.count }) : t('masechet.rankUnknown')
-})
 </script>
+
+<style scoped>
+.masechet-header {
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid rgb(var(--v-theme-secondary));
+}
+</style>

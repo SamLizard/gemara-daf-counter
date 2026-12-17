@@ -10,12 +10,12 @@
     <div v-for="row in rows" :key="row.id" class="mb-3">
       <div class="d-flex justify-space-between flex-wrap ga-2 text-body-medium">
         <TextName :id="row.id" dot />
-        <span v-if="row.done === null || row.total === null" class="text-medium-emphasis">
+        <span v-if="row.done === null || row.total === null || row.share === null" class="text-medium-emphasis">
           {{ $t('value.notCalculated') }}
         </span>
         <span v-else>
-          {{ $t('progress.value', { done: formatNumber(row.done), total: formatNumber(row.total) }) }}
-          <span class="text-medium-emphasis">({{ formatPercent(row.share ?? 0) }})</span>
+          {{ $t('progress.value', { done: amount(row.done), total: amount(row.total) }) }}
+          <bdi dir="ltr" class="text-medium-emphasis">({{ progressPercent(row.share) }})</bdi>
         </span>
       </div>
       <v-progress-linear
@@ -49,6 +49,16 @@ const { tractate } = useMetrics()
 const { enabledTexts } = usePreferences()
 const current = computed(() => tractate(props.tractateId))
 const printed = computed(() => (current.value ? formatNumber(printedDafim(current.value)) : ''))
+
+function amount(value: number) {
+  return formatNumber(value, value < 0.1 ? 3 : 1)
+}
+
+function progressPercent(share: number) {
+  if (share > 0 && share < 0.01) return '<1%'
+  if (share > 0.99 && share < 1) return '>99%'
+  return formatPercent(share)
+}
 
 const rows = computed(() => {
   const value = current.value

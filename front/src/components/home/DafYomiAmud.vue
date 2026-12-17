@@ -17,7 +17,7 @@
       <v-list-item v-for="row in rows" :key="row.id" class="px-0" min-height="28">
         <TextName :id="row.id" dot />
         <template #append>
-          <span class="text-body-medium">{{ row.display }}</span>
+          <span class="text-body-medium text-end text-wrap">{{ row.display }}</span>
         </template>
       </v-list-item>
     </v-list>
@@ -30,8 +30,8 @@ import { useMetrics } from '@/composables/useMetrics'
 import { usePreferences } from '@/composables/usePreferences'
 import { useDirectionIcons } from '@/composables/useDirectionIcons'
 import { formatAmud, formatFraction } from '@/utils/format'
-import { pageIndex, pageValues, visibleTexts } from '@/utils/metrics'
-import { amudSegments } from '@/utils/dafYomiStats'
+import { pageIndex, visibleTexts } from '@/utils/metrics'
+import { amudSegments, amudValue } from '@/utils/masechet'
 import StackedBar from '@/components/charts/StackedBar.vue'
 import TextName from '@/components/common/TextName.vue'
 
@@ -42,17 +42,15 @@ const { enabledTexts } = usePreferences()
 const { forwardIcon } = useDirectionIcons()
 const current = computed(() => tractate(props.tractateId))
 
-const segments = computed(() =>
-  current.value ? amudSegments(current.value, props.amud, enabledTexts.value) : [],
-)
+const index = computed(() => current.value ? pageIndex(current.value, props.amud) : -1)
+const segments = computed(() => current.value ? amudSegments(current.value, index.value, enabledTexts.value) : [])
 
 const rows = computed(() => {
   const value = current.value
   if (!value) return []
-  const values = pageValues(value, pageIndex(value, props.amud))
   return visibleTexts(value, enabledTexts.value).map((text) => ({
     id: text.id,
-    display: formatFraction(values[text.id]),
+    display: formatFraction(amudValue(value, index.value, text.id)),
   }))
 })
 </script>

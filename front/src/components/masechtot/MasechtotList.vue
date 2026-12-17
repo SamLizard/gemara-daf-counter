@@ -1,13 +1,13 @@
 <template>
   <div class="d-flex flex-column ga-4">
     <v-card v-for="group in groups" :key="group.order ?? 'all'" variant="outlined">
-      <v-card-title v-if="group.order" class="text-title-medium">
+      <v-card-title v-if="group.order" tag="h3" class="text-title-medium bg-surface-variant">
         {{ $t(`order.${group.order}`) }}
       </v-card-title>
       <v-list density="compact" bg-color="transparent" class="py-0">
         <template v-for="(row, index) in group.rows" :key="row.id">
           <v-divider v-if="index > 0" />
-          <MasechetRowItem :tractate-id="row.id" :mode="mode" :max="max" />
+          <MasechetRowItem :tractate-id="row.id" :mode="mode" :max="max" :show-ratio="sort === 'ratio'" />
         </template>
       </v-list>
     </v-card>

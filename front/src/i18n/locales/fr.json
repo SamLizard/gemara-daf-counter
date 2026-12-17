@@ -39,6 +39,23 @@
     "otherCommentariesNotCalculated": "Commentaires : pas encore calculés",
     "rest": "Reste de la page"
   },
+  "share": {
+    "open": "Partager",
+    "heading": "Partager cette vue",
+    "close": "Fermer la fenêtre de partage",
+    "preview": "Image à partager",
+    "loading": "Préparation de l’image…",
+    "imageUnavailable": "Impossible de créer l’image. Vous pouvez toujours partager le lien.",
+    "link": "Lien de partage",
+    "copy": "Copier le lien",
+    "copied": "Lien copié.",
+    "copyManually": "La copie automatique est indisponible. Copiez le lien sélectionné manuellement.",
+    "native": "Partager via…",
+    "nativeFailed": "Impossible d’ouvrir le partage. Essayez de copier le lien ou d’enregistrer l’image.",
+    "nativeLinkFailed": "Impossible d’ouvrir le partage. Essayez de copier le lien.",
+    "save": "Enregistrer le PNG",
+    "downloadStarted": "Téléchargement du PNG demandé."
+  },
   "viewer": {
     "sefaria": "Sefaria",
     "hebrewbooks": "HebrewBooks",
@@ -106,20 +123,32 @@
     "shasBar": "Part du corps de texte de tout le Chass par texte"
   },
   "home": {
-    "title": "La longueur réelle de chaque massekhet",
-    "intro": "Le nombre de dafim imprimés ne dit pas combien il y a à apprendre. Voici combien de pages pleines chaque texte remplirait s'il était imprimé seul.",
+    "title": "Quelle place occupe la Guemara dans une massekhet ?",
+    "collection": "Chass de Vilna · {count} massekhtot",
+    "intro": "Imaginez la Guemara et la Michna imprimées sans les commentaires. Deux faces remplies de ce seul texte forment un daf plein.",
+    "compare": "Comparer les massekhtot",
+    "example": "Deux longueurs, presque autant de Guemara",
+    "exampleTitle": "{long} et {short}",
+    "exampleBar": "{main} dafim pleins de Guemara et de Michna sur {printed} dafim imprimés",
+    "exampleLegend": "Guemara et Michna en dafim pleins",
+    "tractateSummary": "Sur {printed} dafim imprimés, la Guemara et la Michna seules rempliraient {main} dafim pleins ({share} de la surface du texte).",
+    "amudSummary": "{text} : {share} de la surface du texte sur cet amoud, contre {average} en moyenne dans {tractate}.",
     "unitLink": "Qu'est-ce qu'un daf plein ?",
     "dafYomi": {
       "title": "Daf Yomi",
       "previousDay": "Jour précédent",
       "nextDay": "Jour suivant",
       "today": "Aujourd'hui",
+      "density": "Guemara et Michna sur ce daf",
+      "average": "Moyenne de la massekhet",
+      "summary": "La Guemara et la Michna occupent {share} de la surface du texte sur ce daf, contre {average} en moyenne dans {tractate}.",
+      "rest": "Le gris inclut les autres textes, les titres et les espaces. Les pourcentages estiment la place occupée, pas le temps d’étude.",
       "daf": "{tractate} {daf}",
       "amud": "Amoud {amud}",
       "openAmud": "Ouvrir l'amoud {amud} dans la page de la massekhet",
       "details": "Détails",
       "barLabel": "Part du corps de texte de l'amoud {amud} par texte",
-      "noEnabledText": "Aucun texte n'est sélectionné. Choisissez des textes dans les préférences.",
+      "noEnabledText": "Sélectionnez un texte ci-dessus pour voir sa part sur chaque amoud.",
       "unavailable": "Le Daf Yomi de ce jour n'est pas disponible."
     },
     "shas": {
@@ -141,33 +170,52 @@
     }
   },
   "about": {
-    "title": "À propos",
-    "intro": "Comment le site mesure la longueur réelle d'une massekhet, et ce que les chiffres peuvent dire ou non.",
+    "title": "Que contient un daf ?",
+    "intro": "Comparez les massekhtot par la longueur des textes à étudier, pas par le nombre de dafim imprimés.",
+    "eyebrow": "À propos des mesures",
+    "cta": "Comparer ces massekhtot",
     "unit": {
-      "title": "L'unité : les dafim pleins",
-      "definition": "Prenez un seul texte, par exemple la Guemara, et imaginez-le imprimé sans rien autour, remplissant tout le corps de texte de chaque page. Le nombre de dafim qu'il remplirait est sa longueur en dafim pleins. Un daf plein correspond à deux corps de texte complets (les deux amoudim) de ce seul texte.",
-      "examplePrinted": "{tractate} : dafim imprimés",
-      "example": "{tractate} compte {printed} dafim imprimés, mais sa Guemara seule remplirait {main} dafim pleins : {share} de son corps de texte. Le reste, ce sont Rachi, les Tossefot, les titres et les espaces.",
-      "units": "Dans les préférences, vous pouvez aussi afficher des amoudim pleins (un demi-daf plein) ou la part du corps de texte en pourcentage."
+      "title": "Deux façons de compter un daf",
+      "printedTitle": "Dafim imprimés",
+      "printedDefinition": "Un daf imprimé est un feuillet à deux faces, appelées amoudim : a et b.",
+      "definition": "Un seul texte qui remplit la zone de texte des deux faces forme un daf plein.",
+      "exampleTitle": "Similaires sur le papier ?",
+      "example": "Comparez le nombre de dafim imprimés à la place que prendraient la Guemara et la Michna seules.",
+      "takeaway": "Le nombre de dafim imprimés est presque le même, mais en dafim pleins, {berachos} contient environ {ratio} fois la quantité de Guemara et de Michna que l’on trouve dans {nazir}.",
+      "mainLength": "{text} · dafim pleins",
+      "scale": "Échelle commune : de {min} à {max} dafim",
+      "unavailable": "Données de comparaison indisponibles.",
+      "units": "Dans les préférences, vous pouvez aussi choisir les amoudim pleins (chacun vaut un demi-daf plein) ou la part du corps de texte en pourcentage.",
+      "daily": "Le Daf Yomi compare la place occupée par la Guemara et la Michna sur ce daf à la moyenne de la massekhet. Seuls les amoudim de cette massekhet sont pris en compte. Les deux dates correspondent au même jour civil, sans changement au coucher du soleil. Un lien partagé ouvre ce jour précis, même si on le consulte plus tard."
     },
     "method": {
-      "title": "Comment c'est mesuré",
-      "stepPdf": "Les pages du Shas de Vilna sont lues à partir des PDF publiés par Shas.org.",
-      "stepMatch": "Chaque ligne de texte de la page est comparée aux textes de Sefaria et de Wikisource, pour savoir si elle appartient à la Guemara, à Rachi, aux Tossefot ou à un autre commentaire.",
-      "stepArea": "Pour chaque texte, la surface de ses boîtes de lignes est additionnée puis divisée par le corps de texte ajusté sur les pages de la massekhet. On obtient ainsi la part de chaque amoud qu'occupe le texte.",
-      "stepTotal": "Ces parts sont additionnées sur la massekhet puis divisées par deux pour obtenir des dafim pleins.",
-      "notCalculatedTitle": "Pas encore calculé",
-      "notCalculatedNedarim": "Les Tossefot sur Nedarim.",
-      "notCalculatedSmall": "Les commentaires de Shekalim, Kinnim, Tamid et Middot."
+      "title": "Comment mesure-t-on ?",
+      "stepPdfTitle": "Lire la page.",
+      "stepPdf": "Dans les PDF de Vilna sur Shas.org, on relève les lignes et leur emplacement.",
+      "stepMatchTitle": "Identifier les textes.",
+      "stepMatch": "On compare les lignes aux textes de Sefaria et de Wikisource.",
+      "stepAreaTitle": "Mesurer la surface.",
+      "stepArea": "On mesure la part de chaque texte dans le cadre de texte, pas dans la page entière.",
+      "stepTotalTitle": "Passer aux dafim pleins.",
+      "stepTotal": "On additionne les parts de tous les amoudim de la massekhet et on divise par deux.",
+      "detailsTitle": "Détails techniques et note sur les données",
+      "lineBoxes": "Pour chaque texte, on divise la surface totale des rectangles de ses lignes par celle du cadre ajusté. Ces rectangles dépendent de la largeur des lignes et de l’écart entre leurs lignes de base, pas de la surface encrée. Chaque amoud de Kinim a son propre cadre. Les cadres provisoires peuvent changer.",
+      "separateCommentaries": "La Guemara et la Michna sont comptées ensemble. Lorsqu’ils sont mesurés, le Ran et le Rashbam sont comptés séparément de Rachi et des Tossefot.",
+      "coverageTitle": "Quels commentaires sont couverts ?",
+      "notCalculatedNedarim": "Les Tossefot de Nedarim sont indiqués, mais n’ont pas été mesurés.",
+      "notCalculatedSmall": "Dans Kinim, Tamid et Midot, seul le texte principal a été mesuré ; les mesures des commentaires ne sont pas disponibles.",
+      "shekalim": "Dans Chekalim, Rachi et les Tossefot ne sont pas affichés : un utilisateur a signalé qu’ils sont absents des pages imprimées. Le texte principal est mesuré ; les autres commentaires ne le sont pas."
     },
     "caveats": {
-      "title": "Précautions",
-      "estimate": "Chaque valeur est une estimation automatique. Elle n'a pas été vérifiée à la main.",
-      "frames": "Chaque massekhet a son propre cadre de texte ajusté : les comparaisons entre massekhtot sont donc approximatives.",
-      "unknown": "« Non calculé » signifie inconnu, jamais zéro. Les valeurs inconnues ne sont jamais ajoutées à un total."
+      "title": "Lire les estimations",
+      "scope": "Les chiffres estiment la surface imprimée, pas le nombre de mots, la difficulté ni le temps d’étude.",
+      "estimate": "Les estimations sont automatiques et n’ont pas toutes été vérifiées à la main. Les cadres varient selon la massekhet : les comparaisons sont approximatives et les résultats peuvent changer d’une édition à l’autre.",
+      "unknown": "« {notCalculated} » signifie inconnu, pas zéro. Les textes absents de la massekhet ne sont pas affichés.",
+      "zero": "Pour un texte mesuré, zéro s’affiche comme « {noneOnAmud} »."
     },
     "sources": {
       "title": "Sources et attribution",
+      "detailsTitle": "Liens et crédits complets",
       "warningTitle": "Note du traitement des données (en anglais)",
       "shasOrgApi": "API PDF de Shas.org",
       "shasOrgApiUse": "Images des pages du Shas de Vilna",
@@ -175,52 +223,117 @@
       "sefariaExportUse": "Textes de la Guemara, de Rachi et des Tossefot utilisés pour reconnaître les lignes",
       "wikisource": "Wikisource en hébreu",
       "wikisourceUse": "Textes complémentaires utilisés pour reconnaître les lignes",
-      "hebcal": "{'@'}hebcal/learning",
       "hebcalUse": "Calendrier du Daf Yomi",
       "attributionTitle": "Attribution",
-      "pdfAttribution": "Pages PDF :",
-      "hebcalCredit": "Le Daf Yomi de la page d'accueil est calculé avec la bibliothèque {'@'}hebcal/learning (Hebcal, GPL-2.0)."
+      "pdfAttribution": "Pages PDF : {credit}",
+      "hebcalCredit": "Le Daf Yomi de la page d'accueil est calculé avec la bibliothèque {packageName} {license}."
     }
   },
   "masechet": {
-    "texts": "Textes de la page",
-    "amudRange": "Amudim {first} à {last}",
-    "rank": "Rang {rank} sur {count} par longueur réelle des textes affichés",
-    "rankUnknown": "Rang par longueur réelle : pas encore calculé",
+    "texts": "Longueur imprimée et longueur par texte",
+    "printed": "Édition de Vilna",
+    "lengthHint": "Les dafim imprimés correspondent à l’édition de Vilna. Les dafim pleins indiquent combien de dafim chaque texte remplirait seul, à raison de deux amoudim par daf.",
+    "amudRange": "Amoudim {first} à {last}",
+    "rank": "Longueur sélectionnée : {rank} sur {count} massekhtot classées",
+    "rankUnknown": "Pas de classement pour cette sélection",
+    "rankHint": "La même sélection s’applique à tout le Shas. Le classement va du plus grand au plus petit nombre de dafim pleins et exclut les massekhtot sans total pour cette sélection.",
     "shareHint": "{share} du corps de texte",
     "shareRatioHint": "{share} du corps de texte · × {ratio} la Guemara",
     "extremes": {
-      "title": "Amud le plus dense et le plus léger",
+      "title": "Amoud le plus dense et le plus léger",
       "densest": "Le plus dense : {amud} ({value})",
       "lightest": "Le plus léger : {amud} ({value})",
-      "densestAria": "Afficher l’amud le plus dense, {amud} ({value})",
-      "lightestAria": "Afficher l’amud le plus léger, {amud} ({value})"
+      "densestAria": "Afficher l’amoud le plus dense, {amud} ({value})",
+      "lightestAria": "Afficher l’amoud le plus léger, {amud} ({value})"
     },
     "strip": {
-      "title": "Amud par amud",
-      "ariaLabel": "Part du corps de texte de chaque texte sur chaque amud de {tractate}",
-      "summary": "{count} amudim de {tractate}, de {first} à {last}. Chaque colonne montre la part de la page occupée par chaque texte. Sélectionnez une colonne pour voir l’amud.",
+      "title": "Amoud par amoud",
+      "texts": "Textes pour le graphique et le classement",
+      "noMeasured": "Sélectionnez au moins un texte mesuré pour afficher le graphique.",
+      "ariaLabel": "Place de chaque texte sur chaque amoud de {tractate}",
+      "summary": "{count} amoudim de {tractate}, de {first} à {last}. Chaque colonne montre la part de la page occupée par chaque texte. Sélectionnez une colonne, puis utilisez le bouton pour voir le détail de l’amoud.",
       "showAll": "Toute la massekhet",
       "zoomIn": "Zoomer",
       "zoomOut": "Dézoomer"
     },
     "heatmap": {
       "title": "Carte de densité",
+      "hint": "Plus la couleur d’une case est intense, plus le texte choisi occupe de place. Sélectionnez une case, puis utilisez le bouton pour voir le détail de l’amoud.",
       "pickText": "Texte affiché sur la carte",
-      "ariaLabel": "Densité de {text} sur chaque amud de {tractate}",
-      "summary": "{text} : amud le plus dense {max} ({maxValue}), amud le plus léger {min} ({minValue})."
+      "ariaLabel": "Densité de {text} sur chaque amoud de {tractate}",
+      "summary": "{text} : amoud le plus dense {max} ({maxValue}), amoud le plus léger {min} ({minValue})."
     },
     "amud": {
-      "title": "Amud sélectionné",
-      "previous": "Amud précédent",
-      "next": "Amud suivant",
-      "barLabel": "Part du corps de texte de chaque texte sur l’amud {amud}",
+      "title": "Amoud sélectionné",
+      "view": "Aller à l’amoud {amud}",
+      "jump": "Aller à un amoud",
+      "noMatch": "Aucun amoud correspondant",
+      "breakdown": "Part du corps de texte",
+      "previous": "Amoud précédent",
+      "next": "Amoud suivant",
+      "barLabel": "Place de chaque texte sur l’amoud {amud}",
       "open": "Ouvrir sur {viewer}"
+    }
+  },
+  "compare": {
+    "eyebrow": "Comparaison des longueurs",
+    "browseAll": "Parcourir toutes les massekhtot",
+    "title": "Comparer deux massekhtot",
+    "start": "Comparer deux massekhtot",
+    "withAnother": "Comparer avec une autre",
+    "openExample": "Ouvrir cette comparaison",
+    "pick": {
+      "a": "1re massekhet",
+      "b": "2e massekhet"
+    },
+    "clear": {
+      "a": "Effacer la première massekhet",
+      "b": "Effacer la deuxième massekhet"
+    },
+    "swap": "Inverser les massekhtot",
+    "noMatches": "Aucune massekhet correspondante",
+    "texts": "Textes à comparer",
+    "pickHint": "Choisissez deux massekhtot différentes pour voir leurs longueurs côte à côte.",
+    "invalid": "Une partie de ce lien est inutilisable. Choisissez deux massekhtot différentes ou ajustez les textes pour corriger la comparaison.",
+    "loadError": "Impossible de charger les mesures. Essayez de recharger la page : votre lien de comparaison restera le même.",
+    "outcome": "L’essentiel",
+    "difference": "{name} compte environ {value} dafim pleins de plus",
+    "tie": "Les textes choisis ont à peu près la même longueur",
+    "unavailable": "Pas de comparaison globale",
+    "noTexts": "Aucun texte sélectionné",
+    "noTextsHint": "Choisissez un texte pour comparer sa longueur.",
+    "partialHint": "Voir le détail pour les mesures disponibles.",
+    "notPrintedHint": "Essayez un texte imprimé dans les deux massekhtot.",
+    "approximation": "La surface mesurée peut varier selon la massekhet.",
+    "scaleHint": "Même échelle pour toutes les barres. Les dafim pleins estiment la place des textes imprimés seuls.",
+    "selectedTotal": "Total des textes choisis",
+    "printed": "Édition de Vilna",
+    "printedUnit": "Dafim imprimés",
+    "totalStatus": {
+      "complete": "Mesuré",
+      "partial": "Mesure incomplète",
+      "empty": "Aucun texte sélectionné",
+      "not-printed": "Aucun texte imprimé"
+    },
+    "byText": "Texte par texte",
+    "byTextHint": "Mesures en dafim pleins.",
+    "textColumn": "Texte",
+    "notPrinted": "Non imprimé",
+    "unmeasured": "Non mesuré",
+    "share": {
+      "title": "{a} et {b}",
+      "example": "Édition de Vilna : {longPrinted} contre {shortPrinted} dafim. Guemara + Michna : {longMain} contre {shortMain} dafim pleins.",
+      "totals": "Textes : {texts}. {a} contre {b} dafim pleins.",
+      "oneTotal": "Textes : {texts}. Seule {name} a un total : {value} dafim pleins.",
+      "unavailable": "Textes : {texts}. Pas de total comparable.",
+      "empty": "Aucun texte sélectionné."
     }
   },
   "masechtot": {
     "title": "Comparer les massekhtot",
-    "intro": "Longueur réelle de chaque massekhet pour les textes choisis, à côté de sa longueur imprimée. Touchez une massekhet pour l'ouvrir.",
+    "intro": "Les dafim imprimés sont les pages réelles de l’édition de Vilna. Les dafim pleins estiment le nombre de pages que les textes choisis rempliraient seuls.",
+    "texts": "Textes à comparer",
+    "textsHint": "Choisissez ce que vous souhaitez étudier. Les textes absents ne comptent pas ; si une mesure manque, le total est inconnu, pas nul.",
     "search": {
       "label": "Rechercher une massekhet",
       "none": "Aucune massekhet ne correspond à cette recherche."
@@ -228,27 +341,38 @@
     "sort": {
       "label": "Trier par",
       "shas": "Ordre du Shas",
-      "real": "Longueur réelle",
-      "printed": "Longueur imprimée",
-      "ratio": "Commentaires ÷ Guemara"
+      "real": "Textes choisis (les plus longs d’abord)",
+      "printed": "Longueur imprimée (les plus longues d’abord)",
+      "ratio": "Commentaires choisis ÷ Guemara"
     },
     "mode": {
-      "label": "Échelle des barres",
-      "absolute": "Absolue",
-      "percent": "100 %"
+      "label": "Les barres montrent",
+      "absolute": "Longueur",
+      "percent": "Répartition"
     },
     "similar": {
-      "title": "Longueur réelle semblable",
-      "intro": "Choisissez une massekhet pour lister les massekhtot dont la longueur réelle, pour les textes affichés, est à 15 % près la même.",
+      "title": "Trouver une longueur similaire",
+      "intro": "Choisissez une massekhet pour trouver d’autres massekhtot dont les textes sélectionnés occupent à peu près autant de dafim pleins (à 15 % près).",
       "pick": "Massekhet",
-      "target": "Longueur réelle : {value}",
+      "target": "Longueur des textes choisis : {value}",
       "unknown": "La longueur réelle de cette massekhet n'est pas encore calculée, elle ne peut donc pas être comparée.",
       "none": "Aucune autre massekhet n'est à moins de 15 %."
     },
     "list": {
-      "hint": "Chaque barre montre la longueur réelle des textes choisis ci-dessus, sur une même échelle. Le trait fin dessous est la longueur imprimée.",
-      "hintPercent": "Chaque barre montre la part de chaque texte choisi parmi les textes choisis de la massekhet.",
-      "mainShare": "Guemara : {share}"
+      "title": "Résultats de la comparaison",
+      "count": "{count} massekhet | {count} massekhtot",
+      "hint": "Les barres colorées montrent les textes mesurés à la même échelle. Le trait fin indique la longueur imprimée. Ouvrez une massekhet pour voir le détail.",
+      "hintBody": "L’unité choisie est la part du corps de texte. Le trait fin représente 100 % du corps de texte imprimé de chaque massekhet.",
+      "hintPercent": "Toutes les barres ont la même largeur : les couleurs montrent la répartition des textes choisis et mesurés, pas le nombre de pages.",
+      "noSelection": "Sélectionnez au moins un texte pour comparer les longueurs estimées.",
+      "estimated": "Textes choisis",
+      "printed": "Longueur imprimée",
+      "noneHere": "Aucun texte choisi n’est imprimé ici",
+      "notMeasured": "Non calculé : {texts}",
+      "ratio": "Commentaires choisis ÷ Guemara : {value}",
+      "multiplier": "×{value}",
+      "segment": "{text} : {value}",
+      "mainShare": "Guemara + Michna : {share} du total affiché"
     }
   },
   "progress": {

@@ -1,5 +1,14 @@
 import type { Viewer } from '@/types/metrics'
 import { amudDaf, amudSide } from '@/utils/format'
+import { router } from '@/router'
+import { i18n } from '@/i18n'
+import type { RouteLocationRaw } from 'vue-router'
+
+export function shareUrl(target: RouteLocationRaw): string {
+  const { path, query, hash } = router.resolve(target)
+  const { href } = router.resolve({ path, query: { ...query, lang: i18n.global.locale.value }, hash })
+  return new URL(href, window.location.origin + window.location.pathname).href
+}
 
 // Names used by each external site, keyed by our tractate id.
 const sefariaNames: Record<string, string> = {

@@ -1,16 +1,18 @@
 <template>
-  <div class="d-flex flex-wrap ga-2" role="group" :aria-label="$t('prefs.texts')">
-    <v-chip
+  <div class="d-flex flex-wrap ga-2" role="group" :aria-label="label ?? $t('prefs.texts')">
+    <v-btn
       v-for="id in shown"
       :key="id"
-      :color="`text-${id}`"
-      :variant="model.includes(id) ? 'flat' : 'outlined'"
-      :prepend-icon="model.includes(id) ? 'mdi-check' : undefined"
+      size="small"
+      rounded="pill"
+      color="primary"
+      :variant="model.includes(id) ? 'tonal' : 'outlined'"
       :aria-pressed="model.includes(id)"
       @click="toggle(id)"
     >
-      <TextName :id="id" />
-    </v-chip>
+      <TextName :id="id" dot />
+      <v-icon v-if="model.includes(id)" icon="mdi-check" size="small" class="ms-1" aria-hidden="true" />
+    </v-btn>
   </div>
 </template>
 
@@ -19,9 +21,8 @@ import { computed } from 'vue'
 import { TEXT_IDS, type TextId } from '@/types/metrics'
 import TextName from './TextName.vue'
 
-// Chips are toggled one by one instead of through v-chip-group, which would drop from the model
-// the texts that are not offered here (e.g. Tosafot hidden on Shekalim).
-const props = defineProps<{ available?: readonly TextId[] }>()
+// Preserve any selected texts that aren't offered on the current masechet.
+const props = defineProps<{ available?: readonly TextId[]; label?: string }>()
 const model = defineModel<TextId[]>({ required: true })
 
 const shown = computed(() => TEXT_IDS.filter((id) => !props.available || props.available.includes(id)))

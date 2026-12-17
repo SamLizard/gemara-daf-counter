@@ -1,6 +1,7 @@
 import { ref, watch } from 'vue'
 import { i18n, isLocale, RTL_LOCALES, type LocaleCode } from '@/i18n'
 import { TEXT_IDS, type TextId, type ThemeName, type Unit, type Viewer } from '@/types/metrics'
+import { router } from '@/router'
 
 const STORAGE_KEY = 'gemara-daf-counter:preferences'
 
@@ -23,8 +24,9 @@ const defaults: Stored = {
 function read(): Stored {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') as Partial<Stored>
+    const lang = router.resolve(window.location.hash.slice(1) || '/').query.lang
     return {
-      locale: isLocale(raw.locale) ? raw.locale : defaults.locale,
+      locale: isLocale(raw.locale) ? raw.locale : isLocale(lang) ? lang : defaults.locale,
       theme: raw.theme === 'night' || raw.theme === 'parchment' ? raw.theme : defaults.theme,
       unit: raw.unit && ['dafim', 'amudim', 'percent'].includes(raw.unit) ? raw.unit : defaults.unit,
       enabledTexts: Array.isArray(raw.enabledTexts)

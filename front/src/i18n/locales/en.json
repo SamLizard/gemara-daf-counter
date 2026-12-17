@@ -39,6 +39,23 @@
     "otherCommentariesNotCalculated": "Commentaries: not calculated for the moment",
     "rest": "Rest of the page"
   },
+  "share": {
+    "open": "Share",
+    "heading": "Share this view",
+    "close": "Close sharing dialog",
+    "preview": "Share image",
+    "loading": "Preparing the image…",
+    "imageUnavailable": "The image couldn’t be created. You can still share the link.",
+    "link": "Share link",
+    "copy": "Copy link",
+    "copied": "Link copied.",
+    "copyManually": "Automatic copying is unavailable. Copy the selected link manually.",
+    "native": "Share via…",
+    "nativeFailed": "Couldn’t open sharing. Try copying the link or saving the image instead.",
+    "nativeLinkFailed": "Couldn’t open sharing. Try copying the link instead.",
+    "save": "Save PNG",
+    "downloadStarted": "PNG download requested."
+  },
   "viewer": {
     "sefaria": "Sefaria",
     "hebrewbooks": "HebrewBooks",
@@ -106,20 +123,32 @@
     "shasBar": "Share of the whole Shas text body per text"
   },
   "home": {
-    "title": "The real length of each masechet",
-    "intro": "Printed dafim do not tell how much there is to learn. Here is how many full pages each text would fill if it were printed alone.",
+    "title": "How much Gemara is in a masechet?",
+    "collection": "Vilna Shas · {count} masechtot",
+    "intro": "Imagine printing just the Gemara and Mishnah, without the commentaries. Two sides filled with that text make one full daf.",
+    "compare": "Compare masechtot",
+    "example": "Different lengths, almost the same Gemara",
+    "exampleTitle": "{long} vs. {short}",
+    "exampleBar": "{main} full dafim of Gemara and Mishnah out of {printed} printed dafim",
+    "exampleLegend": "Gemara + Mishnah in full dafim",
+    "tractateSummary": "Out of {printed} printed dafim, the Gemara and Mishnah alone would fill {main} full dafim ({share} of the page area).",
+    "amudSummary": "{text}: {share} of the text area on this amud, compared with {average} on average in {tractate}.",
     "unitLink": "What is a full daf?",
     "dafYomi": {
       "title": "Daf Yomi",
       "previousDay": "Previous day",
       "nextDay": "Next day",
       "today": "Today",
+      "density": "Gemara + Mishnah on this daf",
+      "average": "Masechet average",
+      "summary": "Gemara and Mishnah fill {share} of the text area on this daf, compared with {average} across {tractate}.",
+      "rest": "Gray includes other texts, headings and spacing. Percentages are estimates of page area, not study time.",
       "daf": "{tractate} {daf}",
       "amud": "Amud {amud}",
       "openAmud": "Open amud {amud} in the masechet page",
       "details": "Details",
       "barLabel": "Share of the text body of amud {amud} per text",
-      "noEnabledText": "No text is selected. Choose texts in the preferences.",
+      "noEnabledText": "Select a text above to see its share on each amud.",
       "unavailable": "The Daf Yomi of this day is not available."
     },
     "shas": {
@@ -141,33 +170,52 @@
     }
   },
   "about": {
-    "title": "About",
-    "intro": "How the site measures the real length of a masechet, and what the numbers can and cannot tell.",
+    "title": "What’s in a daf?",
+    "intro": "Compare masechtot by the length of the texts you want to study, not by printed page count.",
+    "eyebrow": "About the measurements",
+    "cta": "Compare these masechtot",
     "unit": {
-      "title": "The unit: full dafim",
-      "definition": "Take one text alone, for example the Gemara, and imagine it printed with nothing else around it, filling the whole text body of each page. The number of dafim it would fill is its length in full dafim. One full daf is two complete text bodies (both amudim) of that single text.",
-      "examplePrinted": "{tractate}: printed dafim",
-      "example": "{tractate} has {printed} printed dafim, but its Gemara alone would fill {main} full dafim: {share} of its text body. The rest is Rashi, Tosfos, headings and spacing.",
-      "units": "In the preferences you can also show full amudim (half a full daf) or the share of the text body in percent."
+      "title": "Two ways to count a daf",
+      "printedTitle": "Printed dafim",
+      "printedDefinition": "One printed daf is a leaf with two sides, called amudim: a and b.",
+      "definition": "One text filling the text area on both sides makes one full daf.",
+      "exampleTitle": "Similar on paper?",
+      "example": "Compare the printed count with the space Gemara and Mishnah would fill on their own.",
+      "takeaway": "The printed lengths are close, but in full dafim, {berachos} has about {ratio} times as much Gemara and Mishnah as {nazir}.",
+      "mainLength": "{text} · full dafim",
+      "scale": "Shared scale: {min}–{max} dafim",
+      "unavailable": "Comparison data unavailable.",
+      "units": "In preferences, you can also use full amudim (half a full daf each) or a percentage of the text body.",
+      "daily": "Daf Yomi compares the space occupied by Gemara and Mishnah on that daf with the average across the masechet. Only sides belonging to that masechet count. Both dates refer to the same civil day, without a sunset adjustment. A shared link opens that day even if you read it later."
     },
     "method": {
-      "title": "How it is measured",
-      "stepPdf": "The pages of the Vilna Shas are read from the PDFs published by Shas.org.",
-      "stepMatch": "Each line of text on the page is matched against the texts of Sefaria and Wikisource, to know whether it belongs to the Gemara, Rashi, Tosfos or another commentary.",
-      "stepArea": "For each text, the area of its line boxes is added up and divided by the text body fitted on the masechet's pages. This gives the share of each amud that the text fills.",
-      "stepTotal": "These shares are added up over the masechet and divided by two to get full dafim.",
-      "notCalculatedTitle": "Not calculated yet",
-      "notCalculatedNedarim": "Tosfos on Nedarim.",
-      "notCalculatedSmall": "The commentaries of Shekalim, Kinnim, Tamid and Middos."
+      "title": "How we measure",
+      "stepPdfTitle": "Read the page.",
+      "stepPdf": "We take the lines and their positions from Shas.org’s Vilna PDFs.",
+      "stepMatchTitle": "Identify each text.",
+      "stepMatch": "We match the lines to Sefaria and Wikisource.",
+      "stepAreaTitle": "Measure the space.",
+      "stepArea": "We measure each text’s share of the text frame, not the whole sheet.",
+      "stepTotalTitle": "Convert to full dafim.",
+      "stepTotal": "We add the shares across the masechet and divide by two.",
+      "detailsTitle": "Technical details and data note",
+      "lineBoxes": "For each text, we add the areas of its line boxes and divide by the fitted frame area. The boxes use line width and baseline spacing, not ink area. Kinnim uses a frame per amud. Provisional frames may change.",
+      "separateCommentaries": "Gemara and Mishnah are counted together. Where measured, Ran and Rashbam are counted separately from Rashi and Tosfos.",
+      "coverageTitle": "What the commentary data covers",
+      "notCalculatedNedarim": "Tosfos on Nedarim are listed but not measured.",
+      "notCalculatedSmall": "In Kinnim, Tamid and Middos, only the main text was measured; commentary measurements are not available.",
+      "shekalim": "In Shekalim, Rashi and Tosfos are omitted as absent from the printed pages, based on user attestation. The main text is measured; other commentaries are not."
     },
     "caveats": {
-      "title": "Caveats",
-      "estimate": "Every value is an automatic estimate. It has not been checked by hand.",
-      "frames": "Each masechet has its own fitted text frame, so comparisons between masechtot are approximate.",
-      "unknown": "\"Not calculated\" means unknown, never zero. Unknown values are never added into a total."
+      "title": "Reading the estimates",
+      "scope": "The numbers estimate printed area, not word count, difficulty or study time.",
+      "estimate": "The estimates are automatic and not fully checked by hand. Frames differ across masechtot, so comparisons are approximate. Other editions may give different results.",
+      "unknown": "“{notCalculated}” means unknown, not zero. Texts absent from the masechet aren’t listed.",
+      "zero": "For a measured text, a zero is shown as “{noneOnAmud}”."
     },
     "sources": {
       "title": "Sources and attribution",
+      "detailsTitle": "Source links and full credits",
       "warningTitle": "Note from the data pipeline (in English)",
       "shasOrgApi": "Shas.org PDF API",
       "shasOrgApiUse": "Page images of the Vilna Shas",
@@ -175,18 +223,20 @@
       "sefariaExportUse": "Texts of the Gemara, Rashi and Tosfos used to recognize the lines",
       "wikisource": "Hebrew Wikisource",
       "wikisourceUse": "Additional texts used to recognize the lines",
-      "hebcal": "{'@'}hebcal/learning",
       "hebcalUse": "Daf Yomi calendar",
       "attributionTitle": "Attribution",
-      "pdfAttribution": "PDF pages:",
-      "hebcalCredit": "The Daf Yomi of the home page is computed with the {'@'}hebcal/learning library (Hebcal, GPL-2.0)."
+      "pdfAttribution": "PDF pages: {credit}",
+      "hebcalCredit": "The Daf Yomi of the home page is computed with the {packageName} library {license}."
     }
   },
   "masechet": {
-    "texts": "Texts on the page",
+    "texts": "Printed length and length by text",
+    "printed": "Vilna edition",
+    "lengthHint": "Printed dafim are the actual dafim in the Vilna edition. Full dafim estimate how much space each text would fill on its own. Each daf has two amudim (sides).",
     "amudRange": "Amudim {first} to {last}",
-    "rank": "Rank {rank} of {count} by real length of the texts shown",
-    "rankUnknown": "Rank by real length: not calculated for the moment",
+    "rank": "Selected length: #{rank} of {count} ranked masechtot",
+    "rankUnknown": "No rank for this selection",
+    "rankHint": "The same selection applies across Shas. Ranking is by total full dafim, longest first, and excludes masechtot with no total for the selection.",
     "shareHint": "{share} of the text body",
     "shareRatioHint": "{share} of the text body · × {ratio} the Gemara",
     "extremes": {
@@ -198,29 +248,92 @@
     },
     "strip": {
       "title": "Amud by amud",
+      "texts": "Texts for the chart and rank",
+      "noMeasured": "Select at least one measured text to see the chart.",
       "ariaLabel": "Share of the text body per text on each amud of {tractate}",
-      "summary": "{count} amudim of {tractate}, from {first} to {last}. Each column shows the share of the page taken by each text. Select a column to see the amud.",
+      "summary": "{count} amudim of {tractate}, from {first} to {last}. Each column shows how much of the page each text fills. Select a column, then use the amud button for its breakdown.",
       "showAll": "Whole masechet",
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out"
     },
     "heatmap": {
       "title": "Density map",
+      "hint": "Stronger color means the chosen text fills more of that amud. Select a square, then use the amud button for its breakdown.",
       "pickText": "Text shown on the map",
       "ariaLabel": "Density of {text} on each amud of {tractate}",
       "summary": "{text}: densest amud {max} ({maxValue}), lightest amud {min} ({minValue})."
     },
     "amud": {
       "title": "Selected amud",
+      "view": "Go to amud {amud}",
+      "jump": "Jump to amud",
+      "noMatch": "No matching amud",
+      "breakdown": "Share of the text body",
       "previous": "Previous amud",
       "next": "Next amud",
       "barLabel": "Share of the text body per text on amud {amud}",
       "open": "Open on {viewer}"
     }
   },
+  "compare": {
+    "eyebrow": "Length comparison",
+    "browseAll": "Browse all masechtot",
+    "title": "Compare two masechtot",
+    "start": "Compare two masechtot",
+    "withAnother": "Compare with another",
+    "openExample": "Open this comparison",
+    "pick": {
+      "a": "First masechet",
+      "b": "Second masechet"
+    },
+    "clear": {
+      "a": "Clear first masechet",
+      "b": "Clear second masechet"
+    },
+    "swap": "Swap masechtot",
+    "noMatches": "No matching masechtot",
+    "texts": "Texts to compare",
+    "pickHint": "Choose two different masechtot to see their lengths side by side.",
+    "invalid": "Part of this link couldn’t be used. Choose two different masechtot or adjust the texts to repair the comparison.",
+    "loadError": "The measurements couldn’t be loaded. Try reloading this page; your comparison link will stay the same.",
+    "outcome": "The takeaway",
+    "difference": "{name} has about {value} more full dafim",
+    "tie": "The selected texts are about the same length",
+    "unavailable": "No overall comparison",
+    "noTexts": "No texts selected",
+    "noTextsHint": "Select a text to compare its length.",
+    "partialHint": "Some selected texts aren’t measured. See the breakdown for available values.",
+    "notPrintedHint": "Try selecting a text printed in both masechtot.",
+    "approximation": "Measured text areas can vary by masechet.",
+    "scaleHint": "Bars share one scale. Full dafim estimate how much space the texts would fill on their own.",
+    "selectedTotal": "Selected total",
+    "printed": "Vilna edition",
+    "printedUnit": "Printed dafim",
+    "totalStatus": {
+      "complete": "Measured",
+      "partial": "Not all measured",
+      "empty": "No texts selected",
+      "not-printed": "None printed"
+    },
+    "byText": "Text by text",
+    "byTextHint": "Values in full dafim.",
+    "textColumn": "Text",
+    "notPrinted": "Not printed",
+    "unmeasured": "Not measured",
+    "share": {
+      "title": "{a} vs {b}",
+      "example": "Printed: {longPrinted} vs {shortPrinted} dafim. Gemara + Mishnah: {longMain} vs {shortMain} full dafim.",
+      "totals": "Texts: {texts}. {a} vs {b} full dafim.",
+      "oneTotal": "Texts: {texts}. Only {name} has a total: {value} full dafim.",
+      "unavailable": "Texts: {texts}. No comparable total.",
+      "empty": "No texts selected."
+    }
+  },
   "masechtot": {
     "title": "Compare the masechtot",
-    "intro": "Real length of each masechet for the selected texts, next to its printed length. Tap a masechet to open it.",
+    "intro": "Printed dafim are the actual dafim in the Vilna edition. Full dafim estimate how many dafim the selected texts would fill on their own.",
+    "texts": "Texts to compare",
+    "textsHint": "Choose what you plan to learn. Texts not printed in a masechet do not count; missing measurements leave a total unknown, not zero.",
     "search": {
       "label": "Search a masechet",
       "none": "No masechet matches this search."
@@ -228,27 +341,38 @@
     "sort": {
       "label": "Sort by",
       "shas": "Shas order",
-      "real": "Real length",
-      "printed": "Printed length",
-      "ratio": "Commentary ÷ Gemara"
+      "real": "Selected text length (longest first)",
+      "printed": "Printed length (longest first)",
+      "ratio": "Selected commentary ÷ Gemara"
     },
     "mode": {
-      "label": "Bar scale",
-      "absolute": "Absolute",
-      "percent": "100 %"
+      "label": "Bars show",
+      "absolute": "Length",
+      "percent": "Text mix"
     },
     "similar": {
-      "title": "Similar real length",
-      "intro": "Pick a masechet to list the masechtot whose real length, for the texts shown, is within 15 % of it.",
+      "title": "Find a similar length",
+      "intro": "Pick a masechet to find others whose selected texts fill about the same number of full dafim (within 15 %).",
       "pick": "Masechet",
-      "target": "Real length: {value}",
+      "target": "Selected text length: {value}",
       "unknown": "The real length of this masechet is not calculated for the moment, so it cannot be compared.",
       "none": "No other masechet is within 15 %."
     },
     "list": {
-      "hint": "Each bar shows the real length of the texts selected above, on one common scale. The thin line under it is the printed length.",
-      "hintPercent": "Each bar shows the share of each selected text among the selected texts of the masechet.",
-      "mainShare": "Gemara: {share}"
+      "title": "Comparison results",
+      "count": "{count} masechet | {count} masechtot",
+      "hint": "Colored bars show the measured texts on a common scale. The thin line shows printed length. Open any masechet for its breakdown.",
+      "hintBody": "Your unit is share of the text body. The thin line represents 100 % of the printed text body for each masechet.",
+      "hintPercent": "All bars fill the same width: colors show the mix of selected, measured texts, not page count.",
+      "noSelection": "Select at least one text to compare estimated lengths.",
+      "estimated": "Selected texts",
+      "printed": "Printed length",
+      "noneHere": "No selected text is printed here",
+      "notMeasured": "Not calculated: {texts}",
+      "ratio": "Selected commentary ÷ Gemara: {value}",
+      "multiplier": "×{value}",
+      "segment": "{text}: {value}",
+      "mainShare": "Gemara + Mishnah: {share} of this mix"
     }
   },
   "progress": {

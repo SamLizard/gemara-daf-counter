@@ -90,7 +90,6 @@ export function pageHeatmapOption(input: HeatmapInput, context: ChartContext): E
     },
     visualMap: {
       type: 'continuous',
-      seriesIndex: 0,
       dimension: 2,
       min: 0,
       max,
@@ -113,7 +112,10 @@ export function pageHeatmapOption(input: HeatmapInput, context: ChartContext): E
       },
       {
         type: 'heatmap',
-        data: unknown.map((cell) => (selected(cell) ? { value: cell, itemStyle: selectedStyle } : cell)),
+        // Both heatmap series need a visualMap, but unknown cells must not use the color for zero.
+        data: unknown.map((cell) => ({
+          value: cell, visualMap: false, itemStyle: selected(cell) ? selectedStyle : undefined,
+        })),
         itemStyle: { color: context.muted, borderColor: context.foreground, borderWidth: 1, borderType: 'dashed' },
       },
     ],

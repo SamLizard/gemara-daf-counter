@@ -2,7 +2,7 @@
   <section :aria-label="$t('home.shas.title')">
     <h2 class="text-title-large mb-3">{{ $t('home.shas.title') }}</h2>
     <v-row>
-      <v-col v-for="row in texts" :key="row.id" cols="12" sm="6" md="3">
+      <v-col v-for="row in texts" :key="row.id" cols="12" sm="6" md="4">
         <StatCard
           :text-id="row.id"
           :value="row.total"
@@ -11,7 +11,7 @@
           :hint="missingNote(row.missing)"
         />
       </v-col>
-      <v-col cols="12" sm="6" md="3">
+      <v-col cols="12" sm="6" md="4">
         <v-card variant="outlined" class="pa-4 h-100">
           <div class="text-label-large text-medium-emphasis">{{ $t('home.shas.printed') }}</div>
           <div class="text-headline-medium mt-1">{{ formatNumber(shasTotals.printedSides / 2) }}</div>

@@ -28,7 +28,7 @@ export function formatFraction(value: number | null | undefined): string {
 }
 
 export function formatPercent(fraction: number, digits = 0): string {
-  return `${formatNumber(fraction * 100, digits)} %`
+  return `${formatNumber(fraction * 100, digits)}%`
 }
 
 /** "2a" → "2a" in en/fr, "ב." / "ב:" style is not used: Western amud labels everywhere. */

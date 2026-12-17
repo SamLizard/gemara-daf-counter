@@ -38,4 +38,8 @@ watch(theme, (name) => vuetifyTheme.change(name), { immediate: true })
 .page-container {
   max-width: 1100px;
 }
+.page-container :deep(.v-card--variant-outlined) {
+  border-color: rgba(var(--v-border-color), var(--v-border-opacity));
+  background: rgb(var(--v-theme-surface));
+}
 </style>
